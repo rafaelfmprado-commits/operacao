@@ -21,6 +21,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--warn);outline-o
 header{background:var(--brand);color:var(--on);padding-block:22px 26px}
 .top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.logo{display:flex;align-items:center;gap:12px;margin-right:auto}.logo img{width:58px;height:58px}
 .wm{font-weight:800;font-size:26px;letter-spacing:.02em;line-height:1}.wm small{display:block;font-weight:500;font-size:13px;letter-spacing:.18em;opacity:.8}
+.sel{display:flex;flex-direction:column;gap:2px}.sel label{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.85}.sel select{font:inherit;font-weight:600;font-size:15px;min-height:44px;border:0;border-radius:999px;padding:8px 14px;background:var(--on);color:#1E1D19}
 .seg{display:inline-flex;background:rgba(0,0,0,.18);border-radius:999px;padding:4px;gap:4px}
 .seg button{border:0;background:transparent;color:inherit;border-radius:999px;padding:10px 18px;min-height:44px;font-weight:600;font-size:15px}
 .seg button[aria-pressed=true]{background:var(--on);color:var(--brand)}body.mesh .seg button[aria-pressed=true]{color:#1E1D19}
@@ -76,10 +77,12 @@ input[type=range]{width:100%;accent-color:var(--brand);height:32px}
 <body>
 <header class="band"><div class="wrap">
  <div class="top"><div class="logo" id="logo"></div>
+  <div class="sel"><label for="s-mes">Mês</label><select id="s-mes"><option value="out">Outubro</option><option value="nov">Novembro</option><option value="dez" selected>Dezembro (1 a 16)</option></select></div>
+  <div class="sel"><label for="s-loja">Loja</label><select id="s-loja"></select></div>
   <div class="seg" role="group" aria-label="Marca"><button id="b-usina" aria-pressed="true">Usina</button><button id="b-mesh" aria-pressed="false">Mesh</button></div></div>
- <p class="tg">Só 99 · pedidos de 1 a 16/12/2026</p>
+ <p class="tg" id="tg">Só 99</p>
  <h1>Como cada loja opera no 99, e o que a 99 enxerga</h1>
- <p>Escolha a loja. Os números do 99 de 1 a 16/12 aparecem ao lado do padrão da rede, que é a operação da Usina Tijuca, e dos mesmos dias de novembro. Embaixo, a mesma loja entregando com motoboy próprio e com o da 99, lado a lado.</p>
+ <p>Escolha o mês e a loja. Os números do 99 aparecem ao lado do padrão da rede, que é a operação da Usina Tijuca, e do período anterior. Embaixo, a mesma loja entregando com motoboy próprio e com o da 99, lado a lado.</p>
 </div></header>
 <main class="band"><div class="wrap grid">
  <nav class="menu" aria-label="Lojas"><h2>Lojas</h2><div id="list"></div></nav>
@@ -89,7 +92,6 @@ input[type=range]{width:100%;accent-color:var(--brand);height:32px}
   <div class="kp rs" id="rs"></div>
   <div class="kp" id="kp"></div>
   <div class="box" id="prep"></div>
-  <div class="col mmw"><h3>Outubro, novembro e dezembro</h3><p class="sub">Meses fechados de outubro e novembro, e dezembro até o dia 16. Compare pedidos por dia, não o total, porque dezembro tem só 16 dias.</p><div class="tw"><table class="mm" id="mm"></table></div><p class="sub">Em 20/10, a exposição de todas as lojas da rede no 99 caiu cerca de 90% de um dia para o outro, sem mudança na operação. Parte da queda de pedidos depois de outubro vem disso.</p></div>
   <div class="cols"><div class="col" id="c-prop"></div><div class="col" id="c-99"></div></div>
   <div class="ctl">
    <h3>Quanto custa o motoboy da loja</h3>
@@ -117,7 +119,10 @@ const D=[{"b": "usina", "p": "Tijuca", "mod": "Flex (os dois)", "ped": 221, "pla
 const NET={usina:{pc:1.64,pp:0.22,tp:61.66,t9:51.27,rp:60.03,r9:43.29,lg:6.32,fg:5.46,np:2.0,n9:9.6,fp:135,f9:29,nn:'25',big:'A Usina Nova Iguaçu, maior loja da rede no 99 (550 pedidos em 16 dias), entrega 97% com motoboy próprio e tem nota 4,7. É onde a troca tem mais a perder.'},
  mesh:{pc:1.38,pp:0.17,tp:49.23,t9:43.37,rp:47.93,r9:36.23,lg:5.75,fg:4.98,np:5.0,n9:20.6,fp:143,f9:29,nn:'25',big:'Na Mesh, 2 de cada 3 pedidos já saem com o motoboy da 99. A troca mexe pouco no volume.'}};
 const TIJ=D.find(x=>x.b==='usina'&&x.p==='Tijuca');
-const S={b:'usina',i:null,m:10,n:15};
+const MES={out:'outubro',nov:'novembro',dez:'1 a 16/12'};
+function view(o,m){const x=Object.assign({},o.mm[m]||{});x.ped=x.okn||0;x.plat=x.plat||0;x.prop=x.prop||0;x.pv=m==='dez'?o.pv:m==='nov'?o.mm.out:null;x.pvl=m==='dez'?'1 a 16/11':m==='nov'?'outubro':'';return x}
+function modelo(x){const n=x.prop+x.plat;if(!n)return 'sem pedidos';if(x.plat===0)return 'marketplace';if(x.prop===0)return 'full service';return 'híbrida'}
+const S={b:'usina',i:null,m:10,n:15,mes:'dez'};
 const br=v=>v==null?'–':v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const pc=(v,d=1)=>v==null?'–':(Math.round(v*10)/10===Math.round(v)?String(Math.round(v)):v.toFixed(d)).replace('.',',')+'%';
 const mn=v=>v==null?'–':v.toFixed(1).replace('.',',')+' min';
@@ -136,18 +141,19 @@ const GOOD={on:1,canc:-1,atr:-1,pronto:1,err:-1,ver:1,esp:-1,esp5:-1,pch:0,prep:
 function dl(o,f,fmt){const p=o.pv;if(!p||p[f]==null||o[f]==null)return '';const a=o[f],b=p[f];const g=GOOD[f];
  const d=a-b;const cls=Math.abs(d)<1e-9||g===0?'eq':((d>0)===(g>0)?'up':'dn');const ar=Math.abs(d)<1e-9?'=':(d>0?'▲':'▼');
  const rel=(f==='gmv'||f==='okn'||f==='tic')&&b?' ('+(d>0?'+':'')+(100*d/b).toFixed(1).replace('.',',')+'%)':'';
- const w=rel?rel:(cls==='up'?' (melhorou)':cls==='dn'?' (piorou)':'');return `<em class="${cls}">Era ${fmt(b)} em 1 a 16/11${w}</em>`}
+ const w=rel?rel:(cls==='up'?' (melhorou)':cls==='dn'?' (piorou)':'');return `<em class="${cls}">Era ${fmt(b)} em ${o.pvl}${w}</em>`}
 function enough(o,ap){if(o.ped<20)return false;if(ap==='99')return o.plat>=20;if(ap==='prop')return o.prop>=20;return true}
 function list(){
  const L=D.filter(x=>x.b===S.b).sort((a,b)=>(b.p==='Tijuca')-(a.p==='Tijuca')||b.ped-a.ped);
  if(S.i==null||D[S.i].b!==S.b)S.i=D.indexOf(L[0]);
- document.getElementById('list').innerHTML=L.map(o=>{const i=D.indexOf(o);const fs=KP.filter(k=>k.meta!=null&&enough(o,k.ap));const okk=fs.filter(k=>ok(o,k)).length;
+ document.getElementById('s-loja').innerHTML=L.map(o=>`<option value="${D.indexOf(o)}" ${D.indexOf(o)===S.i?'selected':''}>${o.p}</option>`).join('');
+ document.getElementById('list').innerHTML=L.map(o0=>{const i=D.indexOf(o0);const o=view(o0,S.mes);o.p=o0.p;o.b=o0.b;o.tag=S.mes==='dez'?o0.tag:modelo(o);const fs=KP.filter(k=>k.meta!=null&&enough(o,k.ap));const okk=fs.filter(k=>ok(o,k)).length;
   return `<button class="st" data-i="${i}" aria-current="${i===S.i}"><b>${o.p}${o.b==='usina'&&o.p==='Tijuca'?'<span class="pd">Padrão</span>':''}</b><i>${o.okn} pedidos · ${o.tag.toLowerCase()}</i><span class="sc">${o.ped<20?'<strong>–</strong>poucos pedidos':`<strong>${okk} de ${fs.length}</strong>no padrão`}</span></button>`}).join('');
  document.querySelectorAll('.st').forEach(b=>b.onclick=()=>{S.i=+b.dataset.i;render()});
 }
 function ok(o,k){const v=o[k.f];if(v==null||k.meta==null)return null;return k.s==='>='?v>=k.meta:v<=k.meta}
 function col(o,m){
- const c=o.c[m];const name=m==='prop'?'Motoboy da loja':'Motoboy da 99';
+ const c=o.c[m];const name=(m==='prop'?'Motoboy da loja':'Motoboy da 99')+' · 1 a 16/12';
  if(!c)return `<h3>${name}</h3><p class="sub">Não usou no período.</p>`;
  const few=c.n<20?'<p class="sub">Poucos pedidos: veja só como referência.</p>':'';
  const custo=m==='prop'?S.m:0;const fica=c.real-custo;
@@ -184,20 +190,21 @@ function render(){
  document.body.className=S.b==='mesh'?'mesh':'';
  document.getElementById('logo').innerHTML=S.b==='usina'?`<img src="${LOGO}" alt="Usina Burger">`:`<img src="${LOGO_MESH}" alt="Mesh Burger">`;
  document.getElementById('b-usina').setAttribute('aria-pressed',S.b==='usina');document.getElementById('b-mesh').setAttribute('aria-pressed',S.b==='mesh');
- list();const o=D[S.i];
- document.getElementById('d-nome').textContent=(o.b==='usina'?'Usina ':'Mesh ')+o.p;
- document.getElementById('d-sub').textContent=`${o.okn} pedidos entregues de 1 a 16/12 · ${o.prop} com motoboy da loja, ${o.plat} com motoboy da 99`;
- document.getElementById('obs').innerHTML=`<b>Modelo de entrega</b><p>${o.obs}</p>`;
- document.getElementById('rs').innerHTML=`<div class="k"><small>Vendas</small><strong>R$ ${br(o.gmv)}</strong><span>pedidos entregues, 1 a 16/12</span>${dl(o,'gmv',v=>'R$ '+br(v))}</div><div class="k"><small>Pedidos</small><strong>${o.okn}</strong><span>sem contar cancelados</span>${dl(o,'okn',v=>v)}</div><div class="k"><small>Ticket médio</small><strong>R$ ${br(o.tic)}</strong><span>pago pelo cliente</span>${dl(o,'tic',v=>'R$ '+br(v))}</div><div class="k"><small>Horas abertas</small><strong>${o.horas==null?'–':o.horas.toFixed(1).replace('.',',')+' h'}</strong><span>por dia, em média</span>${dl(o,'horas',v=>v.toFixed(1).replace('.',',')+' h')}</div>`;
+ list();const o0=D[S.i];const o=view(o0,S.mes);const TV=view(TIJ,S.mes);
+ document.getElementById('tg').textContent='Só 99 · '+(S.mes==='dez'?'pedidos de 1 a 16/12/2026':MES[S.mes]+' de 2026');document.getElementById('s-mes').value=S.mes;
+ document.getElementById('d-nome').textContent=(o0.b==='usina'?'Usina ':'Mesh ')+o0.p;
+ document.getElementById('d-sub').textContent=`${o.okn||0} pedidos entregues em ${MES[S.mes]} · ${o.prop} com motoboy da loja, ${o.plat} com motoboy da 99`;
+ const pp=o.prop+o.plat?Math.round(100*o.prop/(o.prop+o.plat)):0;
+ document.getElementById('obs').innerHTML=`<b>Modelo de entrega</b><p>${S.mes==='dez'?o0.obs:(o.prop+o.plat?`Em ${MES[S.mes]}: ${modelo(o)==='marketplace'?'100% marketplace (motoboy próprio)':modelo(o)==='full service'?'100% full service (entrega da 99)':'híbrida, '+pp+'% dos pedidos com motoboy da loja e '+(100-pp)+'% com o da 99'}.`:'Sem pedidos no mês.')+' Em 20/10, a exposição de todas as lojas da rede no 99 caiu cerca de 90% de um dia para o outro, sem mudança na operação. Compare pedidos com isso em mente.'}</p>`;
+ document.getElementById('rs').innerHTML=`<div class="k"><small>Vendas</small><strong>R$ ${br(o.gmv)}</strong><span>pedidos entregues</span>${dl(o,'gmv',v=>'R$ '+br(v))}</div><div class="k"><small>Pedidos</small><strong>${o.okn}</strong><span>${(o.okn/{out:31,nov:30,dez:16}[S.mes]).toFixed(1).replace('.',',')} por dia</span>${dl(o,'okn',v=>v)}</div><div class="k"><small>Ticket médio</small><strong>R$ ${br(o.tic)}</strong><span>pago pelo cliente</span>${dl(o,'tic',v=>'R$ '+br(v))}</div><div class="k"><small>Horas abertas</small><strong>${o.horas==null?'–':o.horas.toFixed(1).replace('.',',')+' h'}</strong><span>por dia, em média</span>${dl(o,'horas',v=>v.toFixed(1).replace('.',',')+' h')}</div>`;
  document.getElementById('kp').innerHTML=KP.map(k=>{const v=o[k.f];const e=enough(o,k.ap);const r=e?ok(o,k):null;
-  const tj=TIJ[k.f];const cmp=(o===TIJ||tj==null)?'':` · Tijuca: ${k.fmt(tj)}`;
+  const tj=TV[k.f];const cmp=(o0===TIJ||tj==null)?'':` · Tijuca: ${k.fmt(tj)}`;
   return `<div class="k ${!e||v==null?'na':r===true?'ok':r===false?'bad':''}"><small>${k.t}</small><strong>${v==null||(k.ap==='99'&&o.plat===0)?'–':k.fmt(v)}</strong><span>${!e&&v!=null?'poucos pedidos para avaliar':k.txt}${cmp}</span>${e&&!(k.ap==='99'&&o.plat===0)?dl(o,k.f,k.fmt):''}</div>`}).join('');
- const p=document.getElementById('prep');
- p.innerHTML=o.sug?`<b>Tempo de preparo para cadastrar no portal: ${o.sug} min</b><p>8 de cada 10 pedidos ficam prontos em até ${o.sug} min. No 99, o prazo que o cliente vê é o preparo mais a entrega. Tempo curto demais gera atraso; tempo longo demais faz o cliente desistir.</p>`
-  :o.flag==='cedo'?`<b>Tempo de preparo: conferir antes de mexer</b><p>Metade dos pedidos marca Pronto em ${mn(o.prep)}, rápido demais para hambúrguer. O botão deve estar sendo apertado no aceite. Apertar só com o saco fechado por uma semana e medir de novo.</p>`
+ const p=document.getElementById('prep');const o1=o0;
+ p.innerHTML=o1.sug?`<b>Tempo de preparo para cadastrar no portal: ${o1.sug} min</b><p>Medido de 1 a 16/12: 8 de cada 10 pedidos ficam prontos em até ${o1.sug} min. No 99, o prazo que o cliente vê é o preparo mais a entrega. Tempo curto demais gera atraso; tempo longo demais faz o cliente desistir.</p>`
+  :o1.flag==='cedo'?`<b>Tempo de preparo: conferir antes de mexer</b><p>De 1 a 16/12, metade dos pedidos marca Pronto em ${mn(o1.prep)}, rápido demais para hambúrguer. O botão deve estar sendo apertado no aceite. Apertar só com o saco fechado por uma semana e medir de novo.</p>`
   :`<b>Tempo de preparo: sem medida</b><p>Sem o botão Pronto, não dá para medir o preparo nem acertar o tempo no portal.</p>`;
- document.getElementById('mm').innerHTML=mmt(o);
- document.getElementById('c-prop').innerHTML=col(o,'prop');document.getElementById('c-99').innerHTML=col(o,'99');
+ document.getElementById('c-prop').innerHTML=col(o0,'prop');document.getElementById('c-99').innerHTML=col(o0,'99');
  document.getElementById('m-v').textContent='R$ '+br(S.m);document.getElementById('n-v').textContent=S.n+' entregas';
  const cn=(72+6*S.n)/S.n;const N=NET[S.b];const c99=N.lg+N.fg;
  document.getElementById('calc').innerHTML=`Com diária de R$ 72 mais R$ 6 por entrega, um motoboy que faz <b>${S.n} entregas</b> no dia custa <b>R$ ${br(cn)} por entrega</b>. O motoboy da 99 sai em média por <b>R$ ${br(c99)}</b> (entrega mais frete grátis bancado pela loja). ${cn>c99?'Nesse volume, o motoboy da 99 sai mais barato.':'Nesse volume, o motoboy da loja sai mais barato.'} <button id="use" style="margin-left:6px;border:1px solid currentColor;background:transparent;border-radius:999px;padding:4px 12px">Usar R$ ${br(cn)} na conta acima</button>`;
@@ -220,6 +227,8 @@ function ext(){
  <li><b>No iFood a conta é outra.</b> A entrega do iFood sobe a comissão de 12% para 23% do pedido.</li></ul>`;
  document.getElementById('vd').innerHTML=`<b>O que os números dizem</b>Loja com poucas entregas por dia e com cancelamento por demora tende a ganhar com o motoboy da 99: cancela menos e paga parecido. Loja com motoboy cheio e nota boa, como Nova Iguaçu e Méier, deixa mais dinheiro por pedido com a entrega própria, desde que passe a confirmar a entrega no app.`;
 }
+document.getElementById('s-mes').onchange=e=>{S.mes=e.target.value;render()};
+document.getElementById('s-loja').onchange=e=>{S.i=+e.target.value;render()};
 document.getElementById('b-usina').onclick=()=>{S.b='usina';S.i=null;render()};
 document.getElementById('b-mesh').onclick=()=>{S.b='mesh';S.i=null;render()};
 document.getElementById('r-m').oninput=e=>{S.m=+e.target.value;render()};
