@@ -21,7 +21,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--warn);outline-o
 header{background:var(--brand);color:var(--on);padding-block:22px 26px}
 .top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.logo{display:flex;align-items:center;gap:12px;margin-right:auto}.logo img{width:58px;height:58px}
 .wm{font-weight:800;font-size:26px;letter-spacing:.02em;line-height:1}.wm small{display:block;font-weight:500;font-size:13px;letter-spacing:.18em;opacity:.8}
-.sel{display:flex;flex-direction:column;gap:2px}.sel label{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.85}.sel select{font:inherit;font-weight:600;font-size:15px;min-height:44px;border:0;border-radius:999px;padding:8px 14px;background:var(--on);color:#1E1D19}
+.sel{display:flex;flex-direction:column;gap:2px}.sel label{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.85}.sel select{-webkit-appearance:none;appearance:none;font:inherit;font-weight:600;font-size:15px;height:52px;width:200px;border:0;border-radius:999px;padding:0 44px 0 18px;background:var(--on) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231E1D19' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 18px center;color:#1E1D19;cursor:pointer}.sel.lj select{width:180px}.top .seg{height:52px;align-items:center}.ctrls{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}.sel.br label{visibility:hidden}
+@media(max-width:620px){.ctrls{width:100%}.sel{flex:1 1 100%}.sel select,.sel.lj select{width:100%}.sel.br{flex:1 1 100%}.sel.br .seg{width:100%}.sel.br .seg button{flex:1}}
 .seg{display:inline-flex;background:rgba(0,0,0,.18);border-radius:999px;padding:4px;gap:4px}
 .seg button{border:0;background:transparent;color:inherit;border-radius:999px;padding:10px 18px;min-height:44px;font-weight:600;font-size:15px}
 .seg button[aria-pressed=true]{background:var(--on);color:var(--brand)}body.mesh .seg button[aria-pressed=true]{color:#1E1D19}
@@ -77,9 +78,9 @@ input[type=range]{width:100%;accent-color:var(--brand);height:32px}
 <body>
 <header class="band"><div class="wrap">
  <div class="top"><div class="logo" id="logo"></div>
-  <div class="sel"><label for="s-mes">Mês</label><select id="s-mes"><option value="out">Outubro</option><option value="nov">Novembro</option><option value="dez" selected>Dezembro (1 a 16)</option></select></div>
-  <div class="sel"><label for="s-loja">Loja</label><select id="s-loja"></select></div>
-  <div class="seg" role="group" aria-label="Marca"><button id="b-usina" aria-pressed="true">Usina</button><button id="b-mesh" aria-pressed="false">Mesh</button></div></div>
+  <div class="ctrls"><div class="sel"><label for="s-mes">Mês</label><select id="s-mes"><option value="out">Outubro</option><option value="nov">Novembro</option><option value="dez" selected>Dezembro (1 a 16)</option></select></div>
+  <div class="sel lj"><label for="s-loja">Loja</label><select id="s-loja"></select></div>
+  <div class="sel br"><label>Marca</label><div class="seg" role="group" aria-label="Marca"><button id="b-usina" aria-pressed="true">Usina</button><button id="b-mesh" aria-pressed="false">Mesh</button></div></div></div></div>
  <p class="tg" id="tg">Só 99</p>
  <h1>Como cada loja opera no 99, e o que a 99 enxerga</h1>
  <p>Escolha o mês e a loja. Os números do 99 aparecem ao lado do padrão da rede, que é a operação da Usina Tijuca, e do período anterior. Embaixo, a mesma loja entregando com motoboy próprio e com o da 99, lado a lado.</p>
