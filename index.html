@@ -334,6 +334,7 @@ document.getElementById('b-usina').onclick=()=>{S.b='usina';S.i=null;render()};
 document.getElementById('b-mesh').onclick=()=>{S.b='mesh';S.i=null;render()};
 document.getElementById('r-m').oninput=e=>{S.m=+e.target.value;render()};
 document.getElementById('r-n').oninput=e=>{S.n=+e.target.value;render()};
+{const q=new URLSearchParams(location.search),l=q.get('loja'),sl=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ /g,'-');if(q.get('app')==='ifood')S.app='if';if(l){const k=D.findIndex(o=>sl(o.b+'-'+o.p)===l);if(k>=0){S.b=D[k].b;S.i=k}}}
 render();
 </script>
 </body>

@@ -551,6 +551,7 @@ $('q-moto').oninput=()=>{S.q.moto=+$('q-moto').value;renderPromo()};
 $('q-fg').onchange=()=>{S.q.fg=$('q-fg').checked;renderPromo()};
 $('q-frete').oninput=()=>{S.q.frete=+$('q-frete').value;renderPromo()};
 const h=location.hash.slice(1);if(h==='promo')S.tab='promo';
+{const q=new URLSearchParams(location.search),l=q.get('loja'),sl=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ /g,'-');if(q.get('aba')==='promo')S.tab='promo';if(l){const r=ROWS.find(r=>sl(r.b+'-'+r.p)===l);if(r){S.p=r.p;S.b=r.b}}}
 reset();render();renderGl();renderSteps();
 </script>
 </body></html>
