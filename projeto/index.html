@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Projeto Usina e Mesh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--r:#CD1517;--cr:#FCE5B3;--bg:#FFF6E3;--g:#1E1D19;--mut:#6f6656;--line:#eadfc6;--card:#fff;--ok:#1f6b3a;--okbg:#e3f3e8;--amb:#8a5a00;--ambbg:#fff1d6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--g);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1}
+a{color:var(--r)}
+.in{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+header{background:var(--r);color:#fff;padding:22px 0 30px}
+.tag{font-size:13px;font-weight:600;opacity:.9}
+header h1{font-size:clamp(30px,4.4vw,46px);font-weight:800;margin:6px 0 14px}
+.tese{background:rgba(0,0,0,.18);border-radius:16px;padding:18px 20px;max-width:820px;font-size:clamp(17px,1.8vw,20px);font-weight:500;line-height:1.45}
+.tese b{color:var(--cr)}
+nav{position:sticky;top:0;z-index:5;background:var(--g)}
+nav .in{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
+nav a{flex:none;color:#fff;text-decoration:none;font-size:14px;font-weight:600;padding:8px 13px;border-radius:999px;background:rgba(255,255,255,.1)}
+nav a:hover,nav a:focus-visible{background:var(--r);outline:none}
+section{padding:36px 0}
+section+section{border-top:1px solid var(--line)}
+h2{font-size:clamp(24px,3vw,32px);font-weight:800}
+.sub{color:var(--mut);margin:6px 0 20px;max-width:72ch}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px}
+.box{background:var(--card);border-radius:16px;padding:20px 22px;box-shadow:0 2px 10px rgba(30,29,25,.06)}
+.box h3{font-size:18px;font-weight:700;margin-bottom:10px}
+.sit{display:flex;gap:12px;align-items:flex-start;border-left:6px solid var(--amb);background:var(--card);border-radius:16px;padding:18px 20px;box-shadow:0 2px 10px rgba(30,29,25,.06);margin-bottom:18px}
+.sit b{display:inline-block;background:var(--ambbg);color:var(--amb);border-radius:999px;padding:3px 12px;font-size:14px;flex:none}
+.sit p{margin:0;font-size:17px;font-weight:500}
+ul.clean{list-style:none;margin:0;padding:0}
+ul.clean li{padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+ul.clean li:first-child{border-top:0;padding-top:0}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:4px}
+.steps div{background:var(--bg);border-radius:12px;padding:12px}
+.steps b{display:block;color:var(--r);font-size:18px}
+.steps span{font-size:14px}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+.dec{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.d{background:var(--card);border-radius:16px;padding:18px 20px;box-shadow:0 2px 10px rgba(30,29,25,.06);border-top:5px solid var(--r);display:flex;flex-direction:column;gap:8px}
+.d .n{font-size:13px;font-weight:700;color:var(--r)}
+.d h3{font-size:18px;font-weight:700}
+.d p{margin:0;font-size:15px}
+.d .se{font-size:14px;color:var(--mut)}
+.d .qd{font-size:13px;font-weight:600;background:var(--cr);border-radius:999px;padding:3px 10px;align-self:flex-start}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.num{background:var(--card);border-radius:16px;padding:20px;box-shadow:0 2px 10px rgba(30,29,25,.06)}
+.num small{display:block;font-size:13px;font-weight:600;color:var(--mut)}
+.num b{display:block;font-size:clamp(30px,4vw,42px);font-weight:800;color:var(--r);line-height:1.1;margin:6px 0}
+.num p{margin:0;font-size:14px}
+.ok li::before{content:"✓ ";color:var(--ok);font-weight:800}
+.pk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.c{background:var(--card);border-radius:16px;padding:18px 20px;box-shadow:0 2px 10px rgba(30,29,25,.06);display:flex;flex-direction:column;gap:8px}
+.c h3{font-size:18px;font-weight:700}
+.c p{margin:0;font-size:15px}
+.c .se{font-size:14px;color:var(--mut)}
+.st{font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 10px;align-self:flex-start}
+.st.ok2{background:var(--okbg);color:var(--ok)}.st.an{background:var(--ambbg);color:var(--amb)}
+.bt{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+.bt a{font-size:14px;font-weight:600;text-decoration:none;border:2px solid var(--r);border-radius:10px;padding:7px 12px;min-height:40px;display:inline-flex;align-items:center}
+.bt a.p{background:var(--r);color:#fff}
+.bt a:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.pr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:10px}
+.pr div{background:var(--card);border-radius:14px;padding:14px 16px;box-shadow:0 2px 10px rgba(30,29,25,.06)}
+.pr b{display:block;font-size:17px;margin-bottom:8px}
+.pr a{display:block;font-size:14px;font-weight:600;text-decoration:none;padding:4px 0}
+.pr a.p{color:#fff;background:var(--r);border-radius:8px;padding:7px 10px;margin-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut)}
+footer{background:var(--g);color:#cfc8b8;font-size:13px;padding:24px 0}
+@media(max-width:860px){.two,.nums{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <div class="tag">Projeto Usina e Mesh · Semana 1 de 6 · atualizado em 18/12/2026</div>
+  <h1>Sala do projeto</h1>
+  <div class="tese">Hoje a Usina gasta perto de <b>R$ 1 a cada R$ 3</b> vendidos no 99 para o pedido acontecer. Para hambúrguer, o saudável é até <b>R$ 7 a cada R$ 100</b>. O projeto ataca essa diferença por três caminhos: cardápio e preço certos, promoção que se paga e operação que não derruba a nota da loja.</div>
+</div></header>
+
+<nav><div class="in">
+  <a href="#semana">Esta semana</a><a href="#decisoes">O que precisamos de vocês</a><a href="#hoje">Onde estamos</a><a href="#combinado">O que já foi combinado</a><a href="#cardapio">Cardápio e preço</a><a href="#operacao">Operação e avaliações</a><a href="#dinheiro">Dinheiro e portal 99</a><a href="#pracas">As 10 praças</a><a href="#mais">Concorrência, antes e proposta</a>
+</div></nav>
+
+<section id="semana"><div class="in">
+  <h2>Esta semana</h2>
+  <p class="sub">A semana 1 começou na reunião com os franqueados, em 17/12.</p>
+  <div class="sit"><b>Atenção</b><p>O nosso lado está no prazo. Duas definições da rede travam o começo da implantação nas lojas: quem sobe as mudanças nos apps e quem é o dono do projeto aqui dentro.</p></div>
+  <div class="two">
+    <div class="box ok"><h3>O que ficou pronto</h3><ul class="clean">
+      <li>Cardápio da Usina fechado com a lista do Usina +10 e a ficha técnica de 18/12, já no link do cardápio e na planilha de implantação.</li>
+      <li>Um link por praça, com resumo, cardápio, operação, financeiro do 99 e o passo a passo do portal do 99.</li>
+      <li>Financeiro 99: cada franqueado importa a própria fatura e vê quanto vendeu, quanto saiu no caminho e quanto caiu na conta.</li>
+      <li>Avaliações dos clientes em PDF, da rede e de cada praça, com de quem é cada reclamação.</li>
+    </ul></div>
+    <div class="box"><h3>Próximos passos</h3>
+      <div class="steps">
+        <div><b>09/01</b><span>Cardápio e promoções fechados</span></div>
+        <div><b>16/01</b><span>Mudanças no ar nos apps, em todas as lojas</span></div>
+        <div><b>23/01</b><span>Rotina com o franqueado rodando</span></div>
+        <div><b>30/01</b><span>Antes e depois de cada loja</span></div>
+      </div>
+      <p class="note">Datas propostas. Dependem das definições abaixo.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="decisoes"><div class="in">
+  <h2>O que precisamos de vocês</h2>
+  <p class="sub">Cada item tem o que decidir, até quando e o que acontece se ficar sem resposta.</p>
+  <div class="dec" id="dec"></div>
+</div></section>
+
+<section id="hoje"><div class="in">
+  <h2>Onde estamos</h2>
+  <p class="sub">O ponto de partida, congelado antes de qualquer mudança. É contra estes números que cada loja vai ser medida no fim.</p>
+  <div class="nums">
+    <div class="num"><small>Quanto a Usina gasta para vender no 99</small><b>R$ 1 a cada R$ 3</b><p>Promoção e frete grátis bancados pela loja, de setembro a novembro. O saudável é até R$ 7 a cada R$ 100.</p></div>
+    <div class="num"><small>Quanto sobra por pedido da Usina</small><b>R$ 32,61</b><p>No 99, depois de app, promoção e custo do lanche. No iFood sobram R$ 40,66. Antes do motoboy e dos custos fixos.</p></div>
+    <div class="num"><small>Reclamações respondidas no 99</small><b>0 de 227</b><p>Notas de 1 a 3, de outubro a dezembro, nas 20 lojas. No iFood foram 7 de 208. Reclamação sem resposta pesa na vitrine.</p></div>
+  </div>
+</div></section>
+
+<section id="combinado"><div class="in">
+  <h2>O que já foi combinado</h2>
+  <p class="sub">Registro das decisões tomadas até aqui, para ninguém depender da memória de uma conversa.</p>
+  <div class="box" style="padding:8px 12px"><table class="stack"><thead><tr><th>Decisão</th><th>Quando</th></tr></thead><tbody id="comb"></tbody></table></div>
+</div></section>
+
+<section id="cardapio"><div class="in">
+  <h2>Cardápio e preço</h2>
+  <p class="sub">Mexe no custo do que sai da cozinha e em quanto o cliente coloca a mais no pedido.</p>
+  <div class="pk" id="pk-cardapio"></div>
+</div></section>
+
+<section id="operacao"><div class="in">
+  <h2>Operação e avaliações</h2>
+  <p class="sub">Nota baixa tira a loja da vitrine e obriga a pagar mais promoção para vender o mesmo. Por isso a operação entra na conta.</p>
+  <div class="pk" id="pk-operacao"></div>
+</div></section>
+
+<section id="dinheiro"><div class="in">
+  <h2>Dinheiro e portal 99</h2>
+  <p class="sub">A maior reclamação do fórum foi o 99. Estas telas mostram para onde vai cada real e como fazer o dia a dia no portal.</p>
+  <div class="pk" id="pk-dinheiro"></div>
+</div></section>
+
+<section id="pracas"><div class="in">
+  <h2>As 10 praças</h2>
+  <p class="sub">Cada franqueado recebe só o link da praça dele. Aqui estão todos, com os dois PDFs de cada praça.</p>
+  <div class="pr" id="pr"></div>
+</div></section>
+
+<section id="mais"><div class="in">
+  <h2>Concorrência, antes e proposta</h2>
+  <div class="pk" id="pk-mais" style="margin-top:16px"></div>
+</div></section>
+
+<footer><div class="in">Projeto Usina e Mesh. Números de setembro a dezembro de 2026, tirados dos portais do 99 e do iFood e da ficha técnica de 18/12. As planilhas baixam ao clicar.</div></footer>
+
+<script>
+{
+const D=[
+ {t:'Quem sobe as mudanças nos apps',p:'Nome de quem faz as mudanças no portal do iFood e no portal do 99, loja a loja, seguindo a planilha de implantação.',se:'Sem esse nome, as cerca de 200 horas de portal da implantação não têm quem execute, e a data de 16/01 escorrega.',q:'Até 23/12'},
+ {t:'Quem é o dono do projeto na rede',p:'Uma pessoa que recebe o status toda sexta, destrava o que parar e aprova qualquer mudança de escopo.',se:'Sem dono, cada pendência depende de uma conversa diferente e demora mais para fechar.',q:'Até 23/12'},
+ {t:'Ficha técnica do Turbo',p:'A ficha do Turbo (antigo Turbinado), com os ingredientes e o peso de cada um.',se:'Hoje usamos um custo provisório de R$ 14,29. O preço sugerido do Turbo pode mudar quando a ficha chegar.',q:'Até 23/12'},
+ {t:'Fichas do Cheeseburger e do Bacontime duplos',p:'As duas fichas que faltaram no arquivo de 18/12.',se:'Por enquanto o custo é estimado (simples mais uma carne). O preço sugerido dos duplos fica como provisório.',q:'Até 23/12'},
+ {t:'Custos fixos por loja',p:'Aluguel, mão de obra e royalties de cada loja, para montar o resultado do mês por loja.',se:'Sem esses números, o resultado por loja sai da entrega. O resto do projeto não depende dele.',q:'Até 30/12'}
+];
+const C=[
+ ['Um cardápio só para toda a rede, com o mesmo preço no 99 e no iFood.','15/12'],
+ ['O preço sugerido vale onde a franqueadora der o ok.','15/12'],
+ ['A parte das campanhas paga pelo parceiro sai do caixa de cada franqueado. Por isso o limite de gasto com promoção é loja a loja.','15/12'],
+ ['Não há loja piloto: a mudança vai para todas as lojas de uma vez, e cada loja é comparada com ela mesma, antes e depois.','17/12'],
+ ['Nada muda nos apps antes do alinhamento com os franqueados.','17/12'],
+ ['Cardápio sugerido da Usina = lista do Usina +10, mais Usina Brie e Dupla Quarteiraço. Saem Chicken BBQ, Smash Onion BBQ, onion rings e gouda.','18/12'],
+ ['Usina Brie a R$ 59,90 no preço cheio. O desconto segue a mesma regra dos outros itens.','18/12'],
+ ['O tráfego pago do iFood que já roda nas lojas é decisão da rede. Ele aparece na medição separado do que o projeto mudou.','18/12']
+];
+const P={
+cardapio:[
+ {t:'Cardápio interativo',st:'ok',p:'O cardápio dentro de um celular, hoje x sugerido, com quanto sobra por pedido no 99 e no iFood e o que sai do cardápio.',l:[['Abrir','https://rafaelfmprado-commits.github.io/cardapio-proposta/',1]]},
+ {t:'Sugestão de cardápio da Usina',st:'ok',p:'O que mais vende em cada app, as categorias, o preço sugerido e os complementos, com a lista do Usina +10.',l:[['Abrir','arquivos/cardapio-usina.html',1],['PDF','arquivos/cardapio-usina.pdf']]},
+ {t:'Sugestão de cardápio da Mesh',st:'ok',p:'Mesma lógica da Usina. O refrigerante vira adicional pago e o preço do combo fica igual.',l:[['Abrir','arquivos/cardapio-mesh.html',1],['PDF','arquivos/cardapio-mesh.pdf']]},
+ {t:'Planilha de implantação',st:'an',p:'Loja a loja e app a app: o que tirar, renomear, incluir e mudar de preço, com o texto pronto para copiar e o tempo de cada tarefa.',se:'Espera o nome de quem sobe as mudanças nos apps.',l:[['Baixar planilha','arquivos/planilha-implantacao-cardapio.xlsx',1]]},
+ {t:'Custo por item',st:'an',p:'Custo de cada lanche e combo da Usina e da Mesh, pela ficha técnica de 18/12.',se:'Turbo e duplos ainda com custo estimado.',l:[['Baixar planilha','arquivos/custo-por-item-dez26.xlsx',1]]}
+],
+operacao:[
+ {t:'Tela de operação',st:'ok',p:'Escolha a loja e o mês: loja aberta, cancelamento, atraso, clique em Pronto, motoboy da loja x entregador do app e as avaliações, com de quem é cada reclamação. A Usina Tijuca é o padrão da rede.',l:[['Abrir','../',1]]},
+ {t:'Avaliações dos clientes da rede',st:'ok',p:'O que o cliente reclama, de quem é a culpa (cozinha, motoboy, app ou rede), as 10 lojas lado a lado e uma página por loja.',l:[['PDF','arquivos/avaliacoes-rede.pdf',1]]}
+],
+dinheiro:[
+ {t:'Financeiro 99',st:'ok',p:'O franqueado importa a fatura do 99 e vê o fechamento do mês, os pedidos que deram prejuízo, a busca por número do pedido e a conferência com o banco. Tem também a simulação de promoção.',se:'O arquivo é lido no navegador e não sai do computador.',l:[['Abrir','../financeiro/',1]]},
+ {t:'Passo a passo do portal do 99',st:'ok',p:'As 10 tarefas do dia a dia no portal, clicáveis, com um número da própria loja: pausar, clicar Pronto, contestar, responder avaliação, baixar a fatura, conferir o repasse e mais.',l:[['Abrir','../guia/',1]]},
+ {t:'Conferência do 99, setembro a novembro',st:'ok',p:'Para o time da franqueadora: o caminho do dinheiro e cada pedido contra o extrato, loja a loja.',l:[['Baixar planilha','arquivos/conferencia-99-set-nov.xlsx',1]]}
+],
+mais:[
+ {t:'Concorrência: amostra de Vila Valqueire',st:'an',p:'Quem está ao redor, preço, promoção e posição no app. É o modelo que vai para cada praça.',se:'A coleta das outras praças está em andamento.',l:[['Abrir','arquivos/concorrencia-vila-valqueire.html',1],['PDF','arquivos/concorrencia-vila-valqueire.pdf']]},
+ {t:'O cardápio de cada loja antes do projeto',st:'ok',p:'Como estava o cardápio de cada loja em 11/12, nos dois apps. É a foto do "antes".',l:[['Abrir','arquivos/antes/index.html',1]]},
+ {t:'Proposta e apresentação de 17/12',st:'ok',p:'O que foi contratado e o que foi apresentado aos franqueados.',l:[['PDF','arquivos/proposta-usina-mesh.pdf',1]]}
+]};
+const PR=[['Botafogo','botafogo'],['Campo Grande','campo-grande'],['Freguesia','freguesia'],['Méier','meier'],['Nilópolis','nilopolis'],['Nova Iguaçu','nova-iguacu'],['Recreio','recreio'],['Rio 2','rio-2'],['Tijuca','tijuca'],['Vila Valqueire','vila-valqueire']];
+const ST={ok:['ok2','Pronto'],an:['an','Em andamento']};
+const $=i=>document.getElementById(i);
+$('dec').innerHTML=D.map((d,i)=>`<article class="d"><span class="n">${i+1} de ${D.length}</span><h3>${d.t}</h3><p>${d.p}</p><p class="se"><b>Se ficar sem resposta:</b> ${d.se}</p><span class="qd">${d.q}</span></article>`).join('');
+$('comb').innerHTML=C.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('');
+Object.entries(P).forEach(([k,a])=>{$('pk-'+k).innerHTML=a.map(c=>`<article class="c"><span class="st ${ST[c.st][0]}">${ST[c.st][1]}</span><h3>${c.t}</h3><p>${c.p}</p>${c.se?`<p class="se">${c.se}</p>`:''}<div class="bt">${c.l.map(([t,h,p])=>`<a class="${p?'p':''}" href="${h}" target="_blank" rel="noopener">${t}</a>`).join('')}</div></article>`).join('')});
+$('pr').innerHTML=PR.map(([n,s])=>`<div><b>${n}</b><a class="p" href="../${s}/" target="_blank" rel="noopener">Link da praça</a><a href="../docs/praca-${s}.pdf" target="_blank" rel="noopener">PDF: como está a praça</a><a href="../docs/avaliacoes-${s}.pdf" target="_blank" rel="noopener">PDF: avaliações</a></div>`).join('');
+}
+</script>
+</body>
+</html>
