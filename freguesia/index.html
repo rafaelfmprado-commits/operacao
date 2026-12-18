@@ -82,7 +82,8 @@ const SLUG='freguesia',LOGO='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAA
 const TABS=[
  {id:'resumo',t:'Resumo',s:'como está a praça'},
  {id:'cardapio',t:'Cardápio',s:'99 e iFood · preço',u:b=>'https://rafaelfmprado-commits.github.io/cardapio-proposta/',loja:false},
- {id:'operacao',t:'Operação',s:'99 e iFood · avaliações',u:b=>'../?loja='+b+'-'+SLUG},
+ {id:'operacao',t:'Operação',s:'99 e iFood · indicadores',u:b=>'../?loja='+b+'-'+SLUG},
+ {id:'avaliacoes',t:'Avaliações',s:'99 e iFood · o que o cliente diz',u:b=>'../projeto/arquivos/avaliacoes-clientes.html?m='+b+'#b='+b+'&app=both&l='+encodeURIComponent(PRACA)},
  {id:'financeiro',t:'Financeiro 99',s:'só 99 · repasse e promoções',u:b=>'../financeiro/?loja='+b+'-'+SLUG},
  {id:'portal',t:'Portal da 99',s:'só 99 · passo a passo',u:b=>'../guia/?loja='+b+'-'+SLUG}];
 const h=new URLSearchParams(location.hash.slice(1));
