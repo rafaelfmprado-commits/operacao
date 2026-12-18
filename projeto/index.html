@@ -97,7 +97,8 @@ footer{background:var(--g);color:#cfc8b8;font-size:13px;padding:24px 0}
   <div class="two">
     <div class="box ok"><h3>O que ficou pronto</h3><ul class="clean">
       <li>Cardápio da Usina fechado com a lista do Usina +10 e a ficha técnica de 18/12, já no link do cardápio e na planilha de implantação.</li>
-      <li>Um link por praça, com resumo, cardápio, operação, financeiro do 99 e o passo a passo do portal do 99.</li>
+      <li>Um link por praça, com resumo, cardápio, operação, avaliações dos clientes, financeiro do 99 e o passo a passo do portal do 99.</li>
+      <li>Extras e acompanhamentos: o que o cliente leva junto em cada tipo de pedido, loja a loja, e as perguntas novas dos combos (bebida, porção e sobremesa), já no cardápio e na planilha.</li>
       <li>Financeiro 99: cada franqueado importa a própria fatura e vê quanto vendeu, quanto saiu no caminho e quanto caiu na conta.</li>
       <li>Avaliações dos clientes em PDF, da rede e de cada praça, com de quem é cada reclamação.</li>
     </ul></div>
@@ -108,7 +109,7 @@ footer{background:var(--g);color:#cfc8b8;font-size:13px;padding:24px 0}
         <div><b>23/01</b><span>Rotina com o franqueado rodando</span></div>
         <div><b>30/01</b><span>Antes e depois de cada loja</span></div>
       </div>
-      <p class="note">Datas propostas. Dependem das definições abaixo.</p>
+      <p class="note">Datas combinadas. Para valerem, as definições abaixo precisam chegar até 23/12.</p>
     </div>
   </div>
 </div></section>
@@ -187,10 +188,10 @@ const C=[
 ];
 const P={
 cardapio:[
- {t:'Cardápio interativo',st:'ok',p:'O cardápio dentro de um celular, hoje x sugerido, com quanto sobra por pedido no 99 e no iFood e o que sai do cardápio.',l:[['Abrir','https://rafaelfmprado-commits.github.io/cardapio-proposta/',1]]},
+ {t:'Cardápio interativo',st:'ok',p:'O cardápio dentro de um celular, hoje x sugerido, com quanto sobra por pedido no 99 e no iFood, o que sai do cardápio e quanto cada tipo de pedido rende em extras, loja a loja.',l:[['Abrir','https://rafaelfmprado-commits.github.io/cardapio-proposta/',1]]},
  {t:'Sugestão de cardápio da Usina',st:'ok',p:'O que mais vende em cada app, as categorias, o preço sugerido e os complementos, com a lista do Usina +10.',l:[['Abrir','arquivos/cardapio-usina.html',1],['PDF','arquivos/cardapio-usina.pdf']]},
  {t:'Sugestão de cardápio da Mesh',st:'ok',p:'Mesma lógica da Usina. O refrigerante vira adicional pago e o preço do combo fica igual.',l:[['Abrir','arquivos/cardapio-mesh.html',1],['PDF','arquivos/cardapio-mesh.pdf']]},
- {t:'Planilha de implantação',st:'an',p:'Loja a loja e app a app: o que tirar, renomear, incluir e mudar de preço, com o texto pronto para copiar e o tempo de cada tarefa.',se:'Espera o nome de quem sobe as mudanças nos apps.',l:[['Baixar planilha','arquivos/planilha-implantacao-cardapio.xlsx',1]]},
+ {t:'Planilha de implantação',st:'an',p:'Loja a loja e app a app: o que tirar, renomear, incluir e mudar de preço, com o texto pronto para copiar e o tempo de cada tarefa. Inclui as perguntas novas dos combos e onde cada loja oferece menos extras que a rede.',se:'Espera o nome de quem sobe as mudanças nos apps. Os preços dos extras novos são de exemplo e esperam o ok da rede.',l:[['Baixar planilha','arquivos/planilha-implantacao-cardapio.xlsx',1]]},
  {t:'Custo por item',st:'an',p:'Custo de cada lanche e combo da Usina e da Mesh, pela ficha técnica de 18/12.',se:'Turbo e duplos ainda com custo estimado.',l:[['Baixar planilha','arquivos/custo-por-item-dez26.xlsx',1]]}
 ],
 operacao:[
