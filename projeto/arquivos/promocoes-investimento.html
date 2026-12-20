@@ -183,7 +183,8 @@ footer{padding-block:20px 40px;color:var(--mute);font-size:13px}
 .esc .row.on{outline:2px solid var(--brand);outline-offset:4px;border-radius:8px}
 @media(max-width:560px){.esc .row{grid-template-columns:62px minmax(0,1fr)}.esc .vl{grid-column:2;text-align:left;white-space:normal}.esc .vl small{display:block}}
 .empty{background:var(--card);border-radius:18px;padding:24px;color:var(--mute)}
-</style></head>
+</style><link rel="stylesheet" href="/operacao/ux/padrao.css">
+</head>
 <body>
 <header class="band"><div class="wrap">
  <div class="top"><div class="logo" id="logo"></div>
@@ -191,9 +192,9 @@ footer{padding-block:20px 40px;color:var(--mute);font-size:13px}
    <div class="sel" id="w-loja"><label for="s-loja">Loja</label><select id="s-loja"></select></div>
    <div class="sel br"><label>Marca</label><div class="seg" role="group" aria-label="Marca"><button id="b-usina" aria-pressed="true">Usina</button><button id="b-mesh" aria-pressed="false">Mesh</button></div></div>
   </div></div>
- <p class="tg">99 e iFood · números de novembro de 2026</p>
+ <p class="tg">99 + iFood · novembro de 2026</p>
  <h1>Promoções e investimento</h1>
- <p>Quanto cada loja gasta em promoção para vender um pedido, o que fica, o que sai e quando ligar mais. A régua desce mês a mês, de 15% em janeiro até 7% do valor do pedido.</p>
+ <p>Quanto cada loja gasta em promoção para vender um pedido, o que fica, o que sai e quando ligar mais. Meta de janeiro: até 15% do pedido. Destino: 7%.</p>
  <div class="tabs" role="tablist">
   <button role="tab" id="t-sem" aria-selected="true">Semáforo</button>
   <button role="tab" id="t-alv" aria-selected="false">Cada alavanca</button>
@@ -564,4 +565,5 @@ const q=new URLSearchParams(location.search);
 if(q.get('marca')==='mesh')S.b='Mesh';if(q.get('praca')&&PR.includes(q.get('praca')))S.pr=q.get('praca');
 renderReg();renderCal();tab(q.get('aba')||'sem');
 </script>
+<script src="/operacao/ux/padrao.js"></script>
 </body></html>

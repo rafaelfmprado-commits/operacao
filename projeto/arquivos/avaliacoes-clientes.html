@@ -59,7 +59,8 @@ table.rk{width:100%;border-collapse:collapse;font-size:14px}.rk th,.rk td{paddin
 .mr{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.mr span{font-size:14px;font-weight:600}.mr span i{display:block;font-style:normal;font-weight:400;font-size:12.5px;color:var(--mute)}.mr b{font-size:24px}.mr.bad b{color:var(--bad)}
 .nc{background:var(--card);border-radius:18px;padding:16px 20px;font-size:14px;color:var(--mute)}.nc h3{color:var(--ink);font-size:16px;margin:0 0 4px}.nc ul{margin:0;padding-left:18px}
 .lg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute)}.lg span{display:flex;align-items:center;gap:6px}.lg i{width:12px;height:12px;border-radius:3px}
-</style></head><body>
+</style><meta name="ux-selo" content="Avaliações de 1/10 a 14/12"><link rel="stylesheet" href="/operacao/ux/padrao.css">
+</head><body>
 <header class="band"><div class="wrap">
  <div class="top"><div class="logo" id="logo"></div>
   <div class="ctrls">
@@ -179,4 +180,5 @@ function draw(){logo();list();const d=document.getElementById('det');d.innerHTML
 document.getElementById('s-loja').onchange=e=>{S.l=e.target.value||null;S.f=null;draw()};
 const hp=new URLSearchParams(location.hash.slice(1));if(hp.get('b'))S.b=hp.get('b');if(hp.get('app'))S.app=hp.get('app');if(hp.get('l'))S.l=hp.get('l');
 draw();
-</script></body></html>
+</script><script src="/operacao/ux/padrao.js"></script>
+</body></html>

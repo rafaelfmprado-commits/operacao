@@ -149,14 +149,15 @@ body.mesh .bw .tr i{background:#1E1D19}
 .nc{font-size:13px;color:var(--mute)}
 svg text{font-family:Poppins,sans-serif}
 </style>
+<link rel="stylesheet" href="/operacao/ux/padrao.css">
 </head>
 <body>
 <header class="band"><div class="wrap">
  <div class="top"><div class="logo" id="logo"></div>
   <div class="ctrls"><div class="sel"><label for="s-loja">Loja</label><select id="s-loja"></select></div>
   <div class="sel"><label>Marca</label><div class="seg" role="group" aria-label="Marca"><button id="b-usina" aria-pressed="true">Usina</button><button id="b-mesh" aria-pressed="false">Mesh</button></div></div></div></div>
- <p class="tg">Só 99 · portal do parceiro (merchant.99app.com) e app Restaurantes · não vale para o iFood</p>
- <h1>Guia do portal da 99</h1>
+ <p class="tg">Só 99 · não vale para o iFood</p>
+ <h1>Como fazer no portal da 99</h1>
  <p>As 10 tarefas que a loja faz no portal da 99, passo a passo. Escolha a tarefa, clique nos passos (ou onde está piscando na tela) e veja, logo acima, o número da sua loja que mostra por que aquilo importa.</p>
  <div class="prog"><span id="pg-t"></span><div class="tr"><i id="pg-b"></i></div></div>
 </div></header>
@@ -466,5 +467,6 @@ document.getElementById('s-loja').onchange=e=>{S.i=+e.target.value;render()};
  const k=l?G.findIndex(o=>slug(o)===l):-1;if(k>=0){S.i=k;S.b=G[k].b}else{S.i=G.findIndex(o=>o.b==='usina'&&o.p==='Tijuca')}
  const tt=+q.get('tarefa');if(tt>=1&&tt<=10)S.t=tt-1;render()})();
 </script>
+<script src="/operacao/ux/padrao.js"></script>
 </body>
 </html>
