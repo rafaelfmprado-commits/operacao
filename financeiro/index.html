@@ -128,7 +128,7 @@ footer{padding-block:20px 40px;color:var(--mute);font-size:13px}
 .app a,.app span{border-radius:999px;padding:8px 18px;font-weight:700;font-size:14px;color:inherit;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
 .app span{background:var(--on);color:var(--brand)}body.mesh .app span{color:#1E1D19}
 .app a:hover{background:rgba(255,255,255,.12)}
-</style><meta name="ux-selo" content="Fatura de novembro de 2026"><link rel="stylesheet" href="/operacao/ux/padrao.css">
+</style><meta name="ux-selo" content="Fatura de novembro · a de dezembro sai depois que o mês fechar"><link rel="stylesheet" href="/operacao/ux/padrao.css">
 </head>
 <body>
 <header class="band"><div class="wrap">
@@ -360,7 +360,7 @@ function renderConta(){
  <div class="k"><small>Cai na conta</small><strong>${c.pag==='on'?'Quarta, '+dd:'Já recebeu'}</strong><span>${c.pag==='on'?(real?'Data marcada no extrato da 99.':'Se o pedido fosse hoje. Vendas de segunda a domingo caem na quarta seguinte.'):(c.pag==='vr'?'O vale paga pela operadora, não pela 99.':'O dinheiro ficou com você na entrega.')}</span></div>
  <div class="k ${o.cmv?(o.sobra<=0?'bad':'hero'):''}"><small>Sobra para a loja</small><strong>${o.cmv?R(o.sobra):'—'}</strong><span>${o.cmv?`${P1(pctS)} do preço do cardápio. Ainda paga aluguel, equipe e royalties.`:'Digite o custo do lanche ao lado.'}</span></div>`;
  const inv=o.dLoja+o.frete, invP=o.preco?inv/o.preco*100:0;
- $('c-note').innerHTML=inv>0.01?`Neste pedido a loja investiu <b>${R(inv)}</b> em desconto e frete, ou <b>${P1(invP)}</b> do preço. Meta de janeiro: até 15%. Destino: 7%. ${invP>15?`Acima da meta, cada pedido custa caro: veja a aba <b>Promoções</b>`:invP>7?'Está dentro da meta de janeiro e ainda acima do destino.':'Está dentro do destino.'}`:`Sem desconto e sem frete grátis, quase tudo o que o cliente paga fica com você. A 99 só tira a taxa de pagamento${o.log>0?' e o entregador':''}.`;
+ $('c-note').innerHTML=inv>0.01?`Neste pedido a loja investiu <b>${R(inv)}</b> em desconto e frete, ou <b>${P1(invP)}</b> do preço. Meta da 99 em janeiro: até 22% (18% em fevereiro, 15% em março). Destino: 7%. ${invP>22?`Acima da meta, cada pedido custa caro: veja a aba <b>Promoções</b>`:invP>7?'Está dentro da meta de janeiro e ainda acima do destino.':'Está dentro do destino.'}`:`Sem desconto e sem frete grátis, quase tudo o que o cliente paga fica com você. A 99 só tira a taxa de pagamento${o.log>0?' e o entregador':''}.`;
 }
 function renderMes(){
  const l=L(),m=mesCalc(),b=m.preco||1;
@@ -416,11 +416,11 @@ function mesCalc(){const rs=LR(),g=rs.filter(r=>r.tp==='Ganhos do pedido'),s=(a,
 function sobraRow(r){return r.g-r.pr*S.cmvp/100-(r.me==='loja'?S.moto:0)}
 function renderAlertas(){const g=GR(),rs=LR();
  $('a-cmv').value=S.cmvp;$('ao-cmv').textContent=S.cmvp+'%';$('a-moto').value=S.moto;$('ao-moto').textContent=R(S.moto);
- const sb=g.map(r=>({r,s:sobraRow(r),inv:r.dl+r.fl-r.f9}));const neg=sb.filter(x=>x.s<0),acima=sb.filter(x=>x.r.pr>0&&x.inv/x.r.pr>0.15);
+ const sb=g.map(r=>({r,s:sobraRow(r),inv:r.dl+r.fl-r.f9}));const neg=sb.filter(x=>x.s<0),acima=sb.filter(x=>x.r.pr>0&&x.inv/x.r.pr>0.22);
  const ree=rs.filter(r=>/^Reembolso/.test(r.tp)),rv=-ree.reduce((a,r)=>a+r.cob,0),te=rs.reduce((a,r)=>a+r.te,0);
  const pc=n=>g.length?Math.round(n/g.length*100)+'%':'0%';
  $('al-kp').innerHTML=`<div class="k ${neg.length?'bad':'ok'}"><small>Pedidos no prejuízo</small><strong>${neg.length}</strong><span>${pc(neg.length)} dos pedidos. Juntos, perderam ${R(-neg.reduce((a,x)=>a+x.s,0))} depois do lanche${S.moto?' e do motoboy':''}.</span></div>
- <div class="k ${acima.length?'bad':'ok'}"><small>Acima da meta de janeiro (15%)</small><strong>${pc(acima.length)}</strong><span>${acima.length} pedidos em que a loja investiu mais de 15% do preço em desconto e frete grátis. Destino: 7%.</span></div>
+ <div class="k ${acima.length?'bad':'ok'}"><small>Acima da meta de janeiro (22%)</small><strong>${pc(acima.length)}</strong><span>${acima.length} pedidos em que a loja investiu mais de 22% do preço em desconto e frete grátis. A meta cai para 18% em fevereiro e 15% em março. Destino: 7%.</span></div>
  <div class="k ${ree.length?'bad':'ok'}"><small>Reembolsos</small><strong>${R(rv)}</strong><span>${ree.length} devoluções tiradas do depósito.${te>1?` E ${R(te)} de motoboy da 99 chamado avulso (Taxa do Entrega).`:''}</span></div>`;
  $('al-pior').innerHTML=sb.sort((a,b)=>a.s-b.s).slice(0,10).map(x=>`<tr class="go" data-id="${x.r.id}"><td>${(x.r.dt||'').slice(0,5)}</td><td>${x.r.ret||x.r.id.slice(-6)}</td><td class="r">${R(x.r.pr)}</td><td class="r">${R(x.inv)}</td><td class="r ${x.s<0?'bad-t':''}"><b>${R(x.s)}</b></td></tr>`).join('')||'<tr><td colspan="5">Sem pedidos.</td></tr>';
  $('al-pior').querySelectorAll('tr.go').forEach(tr=>tr.onclick=()=>abrirPedido(tr.dataset.id));
@@ -507,9 +507,9 @@ function renderPromo(){
  const perda=a.s-b.s;
  $('q-kp').innerHTML=k1+`<div class="k ${b.s<a.s?'bad':''}"><small>Cada pedido com promoção</small><strong>${q.cmv?(perda>=0?'− ':'+ ')+R(Math.abs(perda)):'—'}</strong><span>de sobra, comparado ao preço cheio.</span></div>
  <div class="k"><small>Em 100 pedidos no mês</small><strong>${R0(b.dL*100+b.fr*100)}</strong><span>é o que a loja põe em desconto e frete grátis.</span></div>`;
- const inv=b.dL+b.fr,ip=q.preco?inv/q.preco*100:0,lim=q.preco*0.15,w=Math.min(100,ip/40*100);
- $('q-reg').innerHTML=`<h3>Investimento por pedido</h3><p class="sub">Desconto pago pela loja mais o frete grátis, dividido pelo preço cheio. Meta de janeiro: até 15%, o que neste item dá até ${R(lim)} por pedido. Destino: 7%.</p>
- <div class="gauge"><i style="width:${w}%;background:${ip>7?'var(--bad)':'var(--ok)'}"></i><u style="left:${15/40*100}%"></u><em style="left:${15/40*100}%">15%</em></div>
+ const inv=b.dL+b.fr,ip=q.preco?inv/q.preco*100:0,lim=q.preco*0.22,w=Math.min(100,ip/40*100);
+ $('q-reg').innerHTML=`<h3>Investimento por pedido</h3><p class="sub">Desconto pago pela loja mais o frete grátis, dividido pelo preço cheio. Meta da 99 em janeiro: até 22%, o que neste item dá até ${R(lim)} por pedido. Depois, 18% em fevereiro e 15% em março. Destino: 7%.</p>
+ <div class="gauge"><i style="width:${w}%;background:${ip>7?'var(--bad)':'var(--ok)'}"></i><u style="left:${22/40*100}%"></u><em style="left:${22/40*100}%">22%</em></div>
  <p style="margin:8px 0 0;font-size:15px"><b>${P1(ip)}</b> (${R(inv)} por pedido). ${ip>15?`Está <b class="bad-t">${P1(ip-15)} acima</b> da meta de janeiro. Para ficar dentro, o desconto pago pela loja teria de ser de no máximo ${Math.max(0,Math.floor((lim-b.fr)/q.preco/(q.quem/100)*100))}%.`:'<b class="ok-t">Dentro da meta de janeiro.</b>'}</p>`;
  const cs=it.of?l.camp.filter(c=>it.of.split(' | ').some(o=>o.trim()===c.n)):[];
  if(cs.length){const c=cs.sort((x,y)=>y.ped-x.ped)[0],ret=parseFloat(c.ret);
