@@ -3,6 +3,8 @@
  var h=document.querySelector('header.band');if(!h||h.classList.contains('ux'))return;
  var w=h.querySelector('.wrap')||h,top=w.querySelector('.top');if(!top)return;
  h.classList.add('ux');
+ // Ranking de lojas (Rafael, 20/12): o franqueado vê só a própria loja. A lista com todas fica só no link da franqueadora (?rede=1).
+ if(!new URLSearchParams(location.search).has('rede')){var rs=document.createElement('style');rs.textContent='nav.menu:has(#list){display:none!important}.wrap.grid:has(nav.menu #list){grid-template-columns:minmax(0,1fr)!important}';document.head.appendChild(rs)}
  var emb=false;try{emb=window.self!==window.top}catch(e){emb=true}
  if(emb)document.documentElement.classList.add('ux-emb');
  var r2=document.createElement('div');r2.className='ux-r2';top.after(r2);
