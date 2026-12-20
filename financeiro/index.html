@@ -123,6 +123,10 @@ details p{margin:0 0 12px;font-size:14.5px;color:var(--mute)}details p b{color:v
 .cfg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}@media(max-width:760px){.cfg{grid-template-columns:minmax(0,1fr)}}
 tr.go{cursor:pointer}tr.go:hover td{background:var(--soft)}
 footer{padding-block:20px 40px;color:var(--mute);font-size:13px}
+.app{display:inline-flex;background:rgba(0,0,0,.18);border-radius:999px;padding:4px;gap:4px;margin-top:18px}
+.app a,.app span{border-radius:999px;padding:8px 18px;font-weight:700;font-size:14px;color:inherit;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+.app span{background:var(--on);color:var(--brand)}body.mesh .app span{color:#1E1D19}
+.app a:hover{background:rgba(255,255,255,.12)}
 </style></head>
 <body>
 <header class="band"><div class="wrap">
@@ -131,7 +135,7 @@ footer{padding-block:20px 40px;color:var(--mute);font-size:13px}
    <div class="sel"><label for="s-loja">Loja</label><select id="s-loja"></select></div>
    <div class="sel br"><label>Marca</label><div class="seg" role="group" aria-label="Marca"><button id="b-usina" aria-pressed="true">Usina</button><button id="b-mesh" aria-pressed="false">Mesh</button></div></div>
   </div></div>
- <p class="tg">Só 99 · números de novembro de 2026</p>
+ <nav class="app" aria-label="App"><span aria-current="page">99</span><a id="goif" href="../financeiro-ifood/">iFood</a></nav>
  <h1>Financeiro 99</h1>
  <p>Escolha a sua loja. Mude os valores e veja na hora quanto do pedido vira dinheiro na conta, e se uma promoção se paga.</p>
  <div class="tabs" role="tablist"><button role="tab" id="t-conta" aria-selected="true">Repasse</button><button role="tab" id="t-promo" aria-selected="false">Promoções</button></div>
@@ -274,7 +278,7 @@ const L=()=>D.find(x=>x.p===S.p&&x.b===S.b)||{menu:[],camp:[],ex:[],mes:{log_med
 const LR=()=>ROWS.filter(r=>r.p===S.p&&r.b===S.b);
 const GR=()=>LR().filter(r=>r.tp==='Ganhos do pedido');
 function lojasDisp(){PR=[...new Set(ROWS.map(r=>r.p))].sort((a,b)=>a.localeCompare(b,'pt'));if(!PR.includes(S.p))S.p=PR[0];const bs=new Set(ROWS.filter(r=>r.p===S.p).map(r=>r.b));if(!bs.has(S.b))S.b=[...bs][0];
- $('s-loja').innerHTML=PR.map(p=>`<option ${p===S.p?'selected':''}>${p}</option>`).join('');
+ $('s-loja').innerHTML=PR.map(p=>`<option ${p===S.p?'selected':''}>${p}</option>`).join('');{const g=$('goif');if(g)g.href='../financeiro-ifood/?loja='+(S.b+'-'+S.p).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ /g,'-')}
  const has=b=>ROWS.some(r=>r.p===S.p&&r.b===b);$('b-usina').disabled=!has('Usina');$('b-mesh').disabled=!has('Mesh')}
 const short=n=>n.split(' | ')[0].replace(/ - Hambúrguer Artesanal| - Burger Artesanal/gi,'').replace(/Hamburguer |Hambúrguer /,'');
 function seg(id,val,fn){$(id).querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.v===String(val));b.onclick=()=>fn(b.dataset.v)})}
