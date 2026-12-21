@@ -81,17 +81,29 @@ th{font-size:13px;color:var(--mut)}
 footer{background:var(--g);color:#cfc8b8;font-size:13px;padding:24px 0}
 @media(max-width:860px){.two,.nums,.nums.n4{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}}
+.q4 td,.q4 th{font-size:14px}
+.q4 td.x{color:var(--r);font-weight:700}
+.q4 td small{display:block;color:var(--mut);font-size:12.5px;font-weight:500}
+.q4 td a{font-size:13px;font-weight:600}
+.q4 th:first-child,.q4 td:first-child{min-width:200px}
+.wrap{overflow-x:auto}
+.ow{display:inline-block;font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 10px;margin:0 4px 4px 0}
+.ow.lo{background:var(--cr);color:var(--g)}.ow.re{background:var(--g);color:#fff}.ow.ap{background:#e9e4d8;color:var(--mut)}
+.lj{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px}
+.lj .c h3{font-size:17px}
+@media(max-width:860px){.lj{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.q4 td[data-l]::before{content:attr(data-l) ": ";font-weight:700;color:var(--mut)}}
 </style>
 </head>
 <body>
 <header><div class="in">
-  <div class="tag">Projeto Usina e Mesh · Semana 1 de 6 · atualizado em 20/12/2026 · dados de dezembro até 19/12</div>
+  <div class="tag">Projeto Usina e Mesh · Semana 1 de 6 · atualizado em 21/12/2026 · dados de dezembro até 19/12</div>
   <h1>Sala do projeto</h1>
   <div class="tese">Hoje a Usina gasta perto de <b>R$ 1 a cada R$ 3</b> vendidos no 99 para o pedido acontecer. Para hambúrguer, o saudável é até <b>R$ 7 a cada R$ 100</b>. O projeto ataca essa diferença por três caminhos: cardápio e preço certos, promoção que se paga e operação que não derruba a nota da loja.</div>
 </div></header>
 
 <nav><div class="in">
-  <a href="#semana">Esta semana</a><a href="#decisoes">O que precisamos de vocês</a><a href="#hoje">Onde estamos</a><a href="#metas">Aonde vamos chegar</a><a href="#combinado">O que já foi combinado</a><a href="#cardapio">Cardápio e preço</a><a href="#operacao">Operação e avaliações</a><a href="#dinheiro">Dinheiro, promoções e portal 99</a><a href="#pracas">As 10 praças</a><a href="#mais">Quem compra, concorrência e antes</a>
+  <a href="#semana">Esta semana</a><a href="#decisoes">O que precisamos de vocês</a><a href="#hoje">Onde estamos</a><a href="#metas">Aonde vamos chegar</a><a href="#combinado">O que já foi combinado</a><a href="#cardapio">Cardápio e preço</a><a href="#operacao">Operação e avaliações</a><a href="#dinheiro">Dinheiro, promoções e portal 99</a><a href="#quatro">As 4 lojas</a><a href="#pracas">As 10 praças</a><a href="#mais">Quem compra, concorrência e antes</a>
 </div></nav>
 
 <section id="semana"><div class="in">
@@ -167,6 +179,40 @@ footer{background:var(--g);color:#cfc8b8;font-size:13px;padding:24px 0}
   <h2>Dinheiro, promoções e portal 99</h2>
   <p class="sub">A maior reclamação do fórum foi o 99. Estas telas mostram para onde vai cada real e como fazer o dia a dia no portal.</p>
   <div class="pk" id="pk-dinheiro"></div>
+</div></section>
+
+<section id="quatro"><div class="in">
+  <h2>As 4 lojas que a rede pediu para olhar</h2>
+  <p class="sub">Usina Tijuca, Rio 2, Méier e Botafogo, tema por tema, ao lado da média da rede. Em vermelho, o que caiu de novembro para dezembro, está fora da meta ou acima da média da rede. Cada linha leva à tela onde o número aparece.</p>
+  <div class="box wrap" style="padding:8px 12px"><table class="stack q4"><thead><tr><th>Tema</th><th>Tijuca</th><th>Rio 2</th><th>Méier</th><th>Botafogo</th><th>Rede (média das 10 Usinas)</th></tr></thead><tbody>
+<tr><td><b>Pedidos por dia, 99 + iFood</b><small>novembro → 1 a 19/12</small><small>Ver em Resumo da praça: <a href="../tijuca/" target="_blank" rel="noopener">Tijuca</a> · <a href="../rio-2/" target="_blank" rel="noopener">Rio 2</a> · <a href="../meier/" target="_blank" rel="noopener">Méier</a> · <a href="../botafogo/" target="_blank" rel="noopener">Botafogo</a></small></td><td data-l="Tijuca" class="x">37,9 → 33,5</td><td data-l="Rio 2">20,7 → 22,0</td><td data-l="Méier">25,8 → 35,7</td><td data-l="Botafogo" class="x">19,3 → 13,6</td><td data-l="Rede (média das 10 Usinas)">30,5 → 30,2</td></tr>
+<tr><td><b>No 99, quanto do pedido vira desconto</b><small>1 a 19/12 (novembro). Meta de janeiro: até 22%</small><small>Ver em Resumo da praça: <a href="../tijuca/" target="_blank" rel="noopener">Tijuca</a> · <a href="../rio-2/" target="_blank" rel="noopener">Rio 2</a> · <a href="../meier/" target="_blank" rel="noopener">Méier</a> · <a href="../botafogo/" target="_blank" rel="noopener">Botafogo</a></small></td><td data-l="Tijuca" class="x">27,0%<small>nov 31,6%</small></td><td data-l="Rio 2" class="x">29,2%<small>nov 32,9%</small></td><td data-l="Méier">19,2%<small>nov 21,4%</small></td><td data-l="Botafogo" class="x">39,6%<small>nov 39,7%</small></td><td data-l="Rede (média das 10 Usinas)" class="x">30,4%<small>nov 33,0%</small></td></tr>
+<tr><td><b>No iFood, de cada 100 que entram, quantos pedem</b><small>novembro → 1 a 16/12. Bom: 18 ou mais</small><small>Ver em Funil da loja: <a href="../funil/?loja=usina-tijuca" target="_blank" rel="noopener">Tijuca</a> · <a href="../funil/?loja=usina-rio-2" target="_blank" rel="noopener">Rio 2</a> · <a href="../funil/?loja=usina-meier" target="_blank" rel="noopener">Méier</a> · <a href="../funil/?loja=usina-botafogo" target="_blank" rel="noopener">Botafogo</a></small></td><td data-l="Tijuca" class="x">22,8 → 18,1</td><td data-l="Rio 2" class="x">19,6 → 14,7</td><td data-l="Méier" class="x">10,8 → 13,4</td><td data-l="Botafogo" class="x">12,7 → 14,2</td><td data-l="Rede (média das 10 Usinas)">18,9 → 19,5</td></tr>
+<tr><td><b>Anúncio no iFood</b><small>gasto nos 30 dias até 19/12</small><small>Ver em Funil da loja: <a href="../funil/?loja=usina-tijuca" target="_blank" rel="noopener">Tijuca</a> · <a href="../funil/?loja=usina-rio-2" target="_blank" rel="noopener">Rio 2</a> · <a href="../funil/?loja=usina-meier" target="_blank" rel="noopener">Méier</a> · <a href="../funil/?loja=usina-botafogo" target="_blank" rel="noopener">Botafogo</a></small></td><td data-l="Tijuca">R$ 1.950<small>parou em 13/12</small></td><td data-l="Rio 2">R$ 3.140<small>parou em 18/12</small></td><td data-l="Méier">R$ 5.015<small>ligado</small></td><td data-l="Botafogo">R$ 387<small>só de 10 a 12/12</small></td><td data-l="Rede (média das 10 Usinas)">5 das 18 lojas<small>R$ 13.192 no total</small></td></tr>
+<tr><td><b>No 99, pedidos atrasados</b><small>1 a 19/12 (novembro)</small><small>Ver em Operação: <a href="../?loja=usina-tijuca" target="_blank" rel="noopener">Tijuca</a> · <a href="../?loja=usina-rio-2" target="_blank" rel="noopener">Rio 2</a> · <a href="../?loja=usina-meier" target="_blank" rel="noopener">Méier</a> · <a href="../?loja=usina-botafogo" target="_blank" rel="noopener">Botafogo</a></small></td><td data-l="Tijuca">0,5%<small>nov 0,8%</small></td><td data-l="Rio 2">3,3%<small>nov 3,8%</small></td><td data-l="Méier" class="x">23,2%<small>nov 5,7%</small></td><td data-l="Botafogo" class="x">21,0%<small>nov 43,4%</small></td><td data-l="Rede (média das 10 Usinas)">12,7%<small>nov 14,7%</small></td></tr>
+<tr><td><b>No 99, botão Pronto clicado</b><small>1 a 19/12. Meta: 8 de cada 10</small><small>Ver em Operação: <a href="../?loja=usina-tijuca" target="_blank" rel="noopener">Tijuca</a> · <a href="../?loja=usina-rio-2" target="_blank" rel="noopener">Rio 2</a> · <a href="../?loja=usina-meier" target="_blank" rel="noopener">Méier</a> · <a href="../?loja=usina-botafogo" target="_blank" rel="noopener">Botafogo</a></small></td><td data-l="Tijuca">83%</td><td data-l="Rio 2" class="x">40%</td><td data-l="Méier" class="x">22%</td><td data-l="Botafogo">78%</td><td data-l="Rede (média das 10 Usinas)" class="x">45%</td></tr>
+<tr><td><b>Cancelados pela loja, 99 + iFood</b><small>1 a 19/12</small><small>Ver em Operação: <a href="../?loja=usina-tijuca" target="_blank" rel="noopener">Tijuca</a> · <a href="../?loja=usina-rio-2" target="_blank" rel="noopener">Rio 2</a> · <a href="../?loja=usina-meier" target="_blank" rel="noopener">Méier</a> · <a href="../?loja=usina-botafogo" target="_blank" rel="noopener">Botafogo</a></small></td><td data-l="Tijuca">0<small>em 637 pedidos</small></td><td data-l="Rio 2">1<small>em 418 pedidos</small></td><td data-l="Méier" class="x">8<small>em 678 pedidos</small></td><td data-l="Botafogo" class="x">4<small>em 258 pedidos</small></td><td data-l="Rede (média das 10 Usinas)">0,7%<small>40 em 5.738 pedidos</small></td></tr>
+<tr><td><b>Nota dos clientes, 99 · iFood</b><small>dezembro</small><small>Ver em Avaliações: <a href="arquivos/avaliacoes-clientes.html" target="_blank" rel="noopener">Tijuca</a> · <a href="arquivos/avaliacoes-clientes.html" target="_blank" rel="noopener">Rio 2</a> · <a href="arquivos/avaliacoes-clientes.html" target="_blank" rel="noopener">Méier</a> · <a href="arquivos/avaliacoes-clientes.html" target="_blank" rel="noopener">Botafogo</a></small></td><td data-l="Tijuca">4,6 · 4,6</td><td data-l="Rio 2" class="x">4,5 · 4,3</td><td data-l="Méier">4,8 · 4,8</td><td data-l="Botafogo">4,6 · 4,5</td><td data-l="Rede (média das 10 Usinas)">4,6 · 4,6</td></tr>
+</tbody></table></div>
+  <div class="lj"><article class="c"><h3>Tijuca</h3><p>A melhor operação da rede no 99: 0,5% de atraso e Pronto em 8 de cada 10 pedidos. O que caiu foi a venda no 99, de 17,8 para 11,1 pedidos por dia, junto com o desconto (de 31,6% para 27%) e com o anúncio do iFood, que parou em 13/12. No iFood, de cada 100 que entram, 18 pedem (eram 23).</p><div class="bt"><a class="p" href="../tijuca/" target="_blank" rel="noopener">Link da praça</a></div></article><article class="c"><h3>Rio 2</h3><p>O iFood é o canal principal: 3 de cada 4 reais vendidos nos apps. Ali, de cada 100 que entram, 15 pedem (eram 20), e a nota foi de 4,4 para 4,3. O anúncio parou em 18/12. No 99, o Pronto é clicado em só 4 de cada 10 pedidos.</p><div class="bt"><a class="p" href="../rio-2/" target="_blank" rel="noopener">Link da praça</a></div></article><article class="c"><h3>Méier</h3><p>A melhor nota da rede e a loja que mais cresceu: de 25,8 para 35,7 pedidos por dia, puxada pelo anúncio do iFood. No 99, com motoboy próprio em todos os pedidos, o atraso subiu de 5,7% para 23% e a loja cancelou 7 pedidos.</p><div class="bt"><a class="p" href="../meier/" target="_blank" rel="noopener">Link da praça</a></div></article><article class="c"><h3>Botafogo</h3><p>O maior desconto da rede no 99: perto de 40% do pedido, quase o dobro da meta de janeiro. O atraso caiu de 43% para 21%, mas segue entre os mais altos. Os pedidos por dia caíram de 19,3 para 13,6.</p><div class="bt"><a class="p" href="../botafogo/" target="_blank" rel="noopener">Link da praça</a></div></article></div>
+  <h3 style="font-size:20px;font-weight:800;margin:30px 0 6px">Quem resolve cada problema</h3>
+  <p class="sub" style="margin-bottom:14px">Nem tudo é da loja. Parte é decisão da rede e parte é do próprio app.</p>
+  <div class="box" style="padding:8px 12px"><table class="stack"><thead><tr><th>Problema</th><th>Quem resolve</th><th>O número</th></tr></thead><tbody><tr><td><b>Desconto do 99 acima da meta</b></td><td><span class="ow re">Rede</span><span class="ow lo">Loja</span></td><td>A rede define o teto de cada loja e a loja aplica no portal. Usina: 30% em dezembro, meta de 22% em janeiro. Botafogo está em 40%.</td></tr><tr><td><b>Anúncio do iFood</b></td><td><span class="ow re">Rede</span></td><td>Só 5 das 18 lojas no iFood gastaram com anúncio nos últimos 30 dias (R$ 13.192). Seis aparecem com anúncio ligado e nenhuma visita: Usina Nova Iguaçu, Nilópolis e Campo Grande; Mesh Nova Iguaçu, Nilópolis e Botafogo. O plano do +10 conta com anúncio em todas as lojas.</td></tr><tr><td><b>Reclamação sem resposta</b></td><td><span class="ow re">Rede</span><span class="ow lo">Loja</span></td><td>A rede define quem responde e em quanto tempo; a loja responde. Em dezembro: 0 de 59 no 99 e 3 de 70 no iFood.</td></tr><tr><td><b>Atraso com motoboy da loja no 99</b></td><td><span class="ow lo">Loja</span></td><td>O Méier entrega tudo com motoboy próprio e atrasou 23%. Em Botafogo, atrasaram 45% dos pedidos do motoboy da loja e 15% dos do entregador do 99. Na Tijuca, 0,5%.</td></tr><tr><td><b>Botão Pronto não clicado no 99</b></td><td><span class="ow lo">Loja</span></td><td>Clicado em só 4 de cada 10 pedidos na Rio 2 e em 2 de cada 10 no Méier. A Tijuca clica em 8 de cada 10.</td></tr><tr><td><b>Pedido do 99 cancelado por demora para aceitar</b></td><td><span class="ow lo">Loja</span></td><td>79 pedidos da Usina de 1 a 19/12 ficaram 5 minutos ou mais sem a loja aceitar e caíram.</td></tr><tr><td><b>Cancelado em menos de 1 minuto no 99</b></td><td><span class="ow ap">App</span></td><td>129 pedidos de 1 a 19/12. Quase sempre é o cliente desistindo ou o pagamento recusado. Não depende da loja.</td></tr><tr><td><b>Cancelado pelo entregador ou pelo app</b></td><td><span class="ow ap">App</span></td><td>4 no 99 e 2 no iFood de 1 a 19/12, nas 10 Usinas.</td></tr></tbody></table></div>
+  <div class="two" style="margin-top:18px">
+   <div class="box"><h3>O que ainda não medimos</h3><ul class="clean">
+    <li>Caixa, salão e balcão. Ficam no sistema da loja, que o projeto não acessa. Por isso o peso de cada app é sobre 99 + iFood, sem o salão.</li>
+    <li>Tempo de cada etapa do preparo, estoque e cortesias. Também ficam no sistema da loja.</li>
+    <li>Chamados abertos no 99 e no iFood. Os apps não exportam.</li>
+    <li>Histórico de itens pausados e de loja fora do ar. O app só mostra o momento em que se olha: na foto de 11 a 18/12 eram 28 itens pausados na rede.</li>
+    <li>Tempo para responder as avaliações. O app não informa.</li>
+   </ul></div>
+   <div class="box"><h3>Como ler</h3><ul class="clean">
+    <li>Dezembro vai de 1 a 19/12 e é comparado por dia com novembro, para o mês incompleto não parecer queda.</li>
+    <li>As visitas do iFood só vão até 16/12.</li>
+    <li>Vendas pelo preço do cardápio, antes do desconto.</li>
+    <li>Anúncio: o que o portal do iFood mostra nos últimos 30 dias, sem o valor dia a dia.</li>
+   </ul></div>
+  </div>
 </div></section>
 
 <section id="pracas"><div class="in">

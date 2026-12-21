@@ -176,6 +176,17 @@ const dl=(a,b)=>{const d=(b/a-1)*100;return `<b class="${d<0?'dn':'up'}">${d<0?'
 const dp=(a,b)=>{const d=b-a;return `<b class="${d<0?'dn':'up'}">${d<0?'▼':'▲'} ${pc(Math.abs(d))} ${Math.abs(d)>=0.95&&Math.abs(d)<1.05?'ponto':'pontos'}</b>`};
 let MLAB='meta';const hero=(v,lab)=>{const bad=v<META;const t=MLAB==='meta'?(bad?'Abaixo da meta de '+pc(META):'Na meta de '+pc(META)):(bad?'Abaixo da concorrência ('+pc(META)+')':'Acima da concorrência ('+pc(META)+')');return `<div class="k hero"><small>${lab}</small><strong>${pc(v)}</strong><span>de cada 100 que entraram${MLAB!=='meta'?(v>=28?'. Excelente: 28 ou mais, e a loja chegou lá':'. Excelente: 28 ou mais'):''}</span><span class="pill${bad?' bad':''}">${t}</span></div>`};
 const fr=(lab,v,r,meta,worst,c)=>`<div class="fr${worst?' worst':''}"><span class="lb">${lab}</span><div class="tr"><i class="b" style="width:${v}%"></i>${r!=null?`<u style="left:${r}%"></u>`:''}${c!=null?`<u class="c" style="left:${c}%"></u>`:''}${meta?`<u class="m" style="left:${META}%"></u>`:''}</div><span class="vl">${pc(v)}${r!=null?`<small>rede ${pc(r)}</small>`:''}${c!=null?`<small style="color:#2F6FB0">concorrência ${pc(c)}</small>`:''}</span></div>`;
+const ADS={'Usina|Méier':{g:5015,v:4524,vd:23060,st:'Ligado desde 11/11'},'Usina|Rio 2':{g:3140,st:'Encerrado em 18/12. O custo por visita subiu de R$ 0,97 para R$ 1,29 entre 30/11 e 02/12'},'Usina|Tijuca':{g:1950,vd:2609,st:'Encerrado em 13/12. O orçamento do dia acabava entre 18h e 19h, antes do pico'},'Mesh|Campo Grande':{g:2700,vd:1484,st:'Ligado'},'Usina|Botafogo':{g:387,st:'Rodou de 10 a 12/12'},'Usina|Nova Iguaçu':{g:0,z:1},'Usina|Nilópolis':{g:0,z:1},'Usina|Campo Grande':{g:0,z:1},'Mesh|Nova Iguaçu':{g:0,z:1},'Mesh|Nilópolis':{g:0,z:1},'Mesh|Botafogo':{g:0,z:1}};
+const adsCard=(cv,b)=>{if(x!=='2026-12')return '';const a=ADS[m+'|'+p];const R$=v=>'R$ '+n(v);const cb=b&&b[0]?b[3]/b[0]*100:null;
+ const rede='Na rede, só 5 das 18 lojas com iFood gastaram com anúncio nos últimos 30 dias, R$ 13.192 no total.';
+ if(!a)return `<div class="card" style="margin-top:18px"><h3>Anúncio no iFood · 30 dias até 19/12</h3><p class="sub">${m} ${p}</p><p class="note"><b>Sem anúncio no período.</b> ${rede}</p></div>`;
+ if(a.z)return `<div class="card" style="margin-top:18px"><h3>Anúncio no iFood · 30 dias até 19/12</h3><p class="sub">${m} ${p}</p><div class="qd"><div class="k bad"><small>Situação</small><strong>Ligado, sem visita</strong><span>nenhuma visita e nenhum real gasto em 30 dias</span></div></div><p class="note" style="margin-top:12px"><b>Anúncio ligado que não roda.</b> Costuma ser orçamento zerado ou lance baixo. ${rede}</p></div>`;
+ const caiu=cb!=null&&cv<cb-1;
+ return `<div class="card" style="margin-top:18px"><h3>Anúncio no iFood · 30 dias até 19/12</h3><p class="sub">${m} ${p} · ${a.st}</p>
+ <div class="qd"><div class="k"><small>Gasto em anúncio</small><strong>${R$(a.g)}</strong><span>últimos 30 dias, lido no portal</span></div>
+ <div class="k"><small>Vendas que o iFood credita ao anúncio</small><strong>${a.vd?R$(a.vd):'–'}</strong><span>${a.vd?(a.vd<a.g*3?'menos de R$ 3 de venda para cada R$ 1':'R$ '+pc(a.vd/a.g)+' de venda para cada R$ 1'):'o portal não mostrou'}${a.v?' · '+n(a.v)+' visitas':''}</span></div>
+</div>
+ <p class="note" style="margin-top:12px">${caiu?'<b>O anúncio trouxe gente, mas menos gente pediu</b> (de cada 100 que entraram: '+pc(cb)+' em novembro, '+pc(cv)+' em dezembro). Visita paga que não vira pedido sai cara. Antes de pôr mais verba, acertar o que o cliente vê ao entrar: mais vendidos no topo, foto, preço e tempo de entrega.':'<b>O anúncio trouxe gente e a loja manteve a conversão.</b> Vale acompanhar quanto de venda volta para cada real.'} ${rede}</p></div>`};
 const vIf=()=>{const a=(D.F[m][p]||{})[x];if(!a||!a[0])return `<div class="card"><h3>Sem dados do iFood para ${m} ${p} em ${MES[x].toLowerCase()}</h3></div>`;
  const t=[0,0,0,0];Object.values(D.F[m]).forEach(l=>{const b=l[x];if(b)b.forEach((v,i)=>t[i]+=v)});
  const L=a.map(v=>v/a[0]*100),R=t.map(v=>v/t[0]*100),pass=i=>a[i]/a[i-1]*100,passR=i=>t[i]/t[i-1]*100;
@@ -200,7 +211,7 @@ const vIf=()=>{const a=(D.F[m][p]||{})[x];if(!a||!a[0])return `<div class="card"
   <div class="card"><h3>Onde a loja perde gente</h3><p class="sub">iFood · ${m} ${p} · ${PER(x)}</p>
   <div class="lgd"><span><i></i>Loja</span><span><u></u>Média da rede</span><span><u class="m"></u>${cc?'Meta: concorrência'+(cn?(x==='2026-12'?' de dezembro':''):' de novembro')+', '+pc(META):'Meta: '+META}</span></div>
   ${ST.map((s,i)=>fr(s,L[i],i?R[i]:null,i===3,!ok&&i===w,null)).join('')}
-  ${ok?'':`<p class="note" style="margin-top:14px"><b>Onde mais perde: ${ST[w].toLowerCase()}.</b> ${ACT[w]}</p>`}</div></div>`};
+  ${ok?'':`<p class="note" style="margin-top:14px"><b>Onde mais perde: ${ST[w].toLowerCase()}.</b> ${ACT[w]}</p>`}</div></div>`+adsCard(L[3],b)};
 const v99=()=>{const k=M99[x];const t=D.N[m][k];if(!t)return `<div class="card"><h3>O 99 só tem esse funil de outubro em diante</h3><p class="sub">Escolha outubro ou novembro.</p></div>`;
  const Q=[100,t[2]/t[1]*100,t[3]/t[1]*100];
  const dz=k==='dez',o=dz?D.N[m].novx:D.N[m].out,nv=dz?D.N[m].dez:D.N[m].nov,cv=v=>v[3]/v[1]*100,fo=dz?1/30:1,fn=dz?1/19:1;
