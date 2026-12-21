@@ -203,7 +203,7 @@ function col(o,m){
  if(!c)return `<h3>${name}</h3><p class="sub">Não usou no período.</p>`;
  const few=c.n<20?'<p class="sub">Poucos pedidos: veja só como referência.</p>':'';
  const custo=m==='prop'?S.m:0;const fica=c.real-custo;
- return `<h3>${name}</h3><p class="sub">${c.n} pedidos</p>${few}
+ return `<h3>${name}</h3><p class="sub">${c.n} pedidos, contando os cancelados</p>${few}
  <div class="big">R$ ${br(fica)}<small>fica para a loja por pedido${m==='prop'?`, já tirando R$ ${br(S.m)} do motoboy`:', já descontada a entrega da 99'}</small></div>
  <div class="row"><span>Pedido médio pago pelo cliente</span><b>R$ ${br(c.tic)}</b></div>
  ${m==='99'?`<div class="row"><span>Entrega da 99 + frete grátis bancado</span><b>R$ ${br(c.log+c.fg)}</b></div>`:''}
@@ -216,7 +216,7 @@ const MR=[
  ['Modelo de entrega',x=>x.prop+x.plat?(x.plat===0?'100% motoboy próprio':x.prop===0?'100% motoboy 99':Math.round(100*x.prop/(x.prop+x.plat))+'% próprio'):'–',null],
  ['Vendas',x=>'R$ '+Math.round(x.gmv).toLocaleString('pt-BR'),null],
  ['Pedidos',x=>x.okn,null],
- ['Pedidos por dia',(x,m)=>(x.okn/{out:31,nov:30,dez:16}[m]).toFixed(1).replace('.',','),null],
+ ['Pedidos por dia',(x,m)=>(x.okn/{out:31,nov:30,dez:19}[m]).toFixed(1).replace('.',','),null],
  ['Ticket médio',x=>'R$ '+br(x.tic),null],
  ['Loja online',x=>pc(x.on),['on',97,'>=']],
  ['Cancelados pela loja',x=>x.canc==null?'–':x.canc.toFixed(2).replace('.',',')+'%',['canc',1,'<=']],
@@ -269,7 +269,7 @@ function render(){
  document.getElementById('d-sub').textContent=`${o.okn||0} pedidos entregues em ${MES[S.mes]} · ${o.prop} com motoboy da loja, ${o.plat} com motoboy da 99`;
  const pp=o.prop+o.plat?Math.round(100*o.prop/(o.prop+o.plat)):0;
  document.getElementById('obs').innerHTML=`<b>Modelo de entrega</b><p>${S.mes==='dez'?o0.obs:(o.prop+o.plat?`Em ${MES[S.mes]}: ${modelo(o)==='marketplace'?'100% marketplace (motoboy próprio)':modelo(o)==='full service'?'100% full service (entrega da 99)':'híbrida, '+pp+'% dos pedidos com motoboy da loja e '+(100-pp)+'% com o da 99'}.`:'Sem pedidos no mês.')+' Em 20/10, a exposição de todas as lojas da rede no 99 caiu cerca de 90% de um dia para o outro, sem mudança na operação. Compare pedidos com isso em mente.'}</p>`;
- document.getElementById('rs').innerHTML=`<div class="k"><small>Vendas</small><strong>R$ ${br(o.gmv)}</strong><span>pedidos entregues</span>${dl(o,'gmv',v=>'R$ '+br(v))}</div><div class="k"><small>Pedidos</small><strong>${o.okn}</strong><span>${(o.okn/{out:31,nov:30,dez:16}[S.mes]).toFixed(1).replace('.',',')} por dia</span>${dl(o,'okn',v=>v)}</div><div class="k"><small>Ticket médio</small><strong>R$ ${br(o.tic)}</strong><span>pago pelo cliente</span>${dl(o,'tic',v=>'R$ '+br(v))}</div><div class="k"><small>Horas abertas</small><strong>${o.horas==null?'–':o.horas.toFixed(1).replace('.',',')+' h'}</strong><span>por dia, em média</span>${dl(o,'horas',v=>v.toFixed(1).replace('.',',')+' h')}</div>`;
+ document.getElementById('rs').innerHTML=`<div class="k"><small>Vendas</small><strong>R$ ${br(o.gmv)}</strong><span>pedidos entregues</span>${dl(o,'gmv',v=>'R$ '+br(v))}</div><div class="k"><small>Pedidos</small><strong>${o.okn}</strong><span>${(o.okn/{out:31,nov:30,dez:19}[S.mes]).toFixed(1).replace('.',',')} por dia</span>${dl(o,'okn',v=>v)}</div><div class="k"><small>Ticket médio</small><strong>R$ ${br(o.tic)}</strong><span>pago pelo cliente</span>${dl(o,'tic',v=>'R$ '+br(v))}</div><div class="k"><small>Horas abertas</small><strong>${o.horas==null?'–':o.horas.toFixed(1).replace('.',',')+' h'}</strong><span>por dia, em média</span>${dl(o,'horas',v=>v.toFixed(1).replace('.',',')+' h')}</div>`;
  document.getElementById('kp').innerHTML=KP.map(k=>{const v=o[k.f];const e=enough(o,k.ap);const r=e?ok(o,k):null;
   const tj=TV[k.f];const cmp=(o0===TIJ||tj==null)?'':` · Tijuca: ${k.fmt(tj)}`;
   return `<div class="k ${!e||v==null?'na':r===true?'ok':r===false?'bad':''}"><small>${k.t}</small><strong>${v==null||(k.ap==='99'&&o.plat===0)?'–':k.fmt(v)}</strong><span>${!e&&v!=null?'poucos pedidos para avaliar':k.txt}${cmp}</span>${e&&!(k.ap==='99'&&o.plat===0)?dl(o,k.f,k.fmt):''}</div>`}).join('');
