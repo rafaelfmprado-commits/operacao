@@ -244,7 +244,7 @@ footer{background:var(--g);color:#cfc8b8;font-size:13px;padding:24px 0}
 
 <section id="pracas"><div class="in">
   <h2>As 10 praças</h2>
-  <p class="sub">Cada franqueado recebe só o link da praça dele. Aqui estão todos, com os dois PDFs de cada praça.</p>
+  <p class="sub">Cada franqueado recebe só o link da praça dele. Aqui estão todos, com o PDF de avaliações de cada praça.</p>
   <div class="pr" id="pr"></div>
 </div></section>
 
@@ -309,7 +309,7 @@ const $=i=>document.getElementById(i);
 $('dec').innerHTML=D.map((d,i)=>`<article class="d"><span class="n">${i+1} de ${D.length}</span><h3>${d.t}</h3><p>${d.p}</p><p class="se"><b>Se ficar sem resposta:</b> ${d.se}</p><span class="qd">${d.q}</span></article>`).join('');
 $('comb').innerHTML=C.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('');
 Object.entries(P).forEach(([k,a])=>{$('pk-'+k).innerHTML=a.map(c=>`<article class="c"><span class="st ${ST[c.st][0]}">${ST[c.st][1]}</span><h3>${c.t}</h3><p>${c.p}</p>${c.se?`<p class="se">${c.se}</p>`:''}${c.q?`<p class="pq">${c.q.split('|').map(x=>`<span class="qu ${x==='Franqueado'?'fq':''}">${x}</span>`).join('')}Serve para ${c.sv}</p>`:''}<div class="bt">${c.l.map(([t,h,p])=>`<a class="${p?'p':''}" href="${h}" target="_blank" rel="noopener">${t}</a>`).join('')}</div></article>`).join('')});
-$('pr').innerHTML=PR.map(([n,s])=>`<div><b>${n}</b><a class="p" href="../${s}/" target="_blank" rel="noopener">Link da praça</a><a href="../docs/praca-${s}.pdf" target="_blank" rel="noopener">PDF: como está a praça</a><a href="../docs/avaliacoes-${s}.pdf" target="_blank" rel="noopener">PDF: avaliações</a></div>`).join('');
+$('pr').innerHTML=PR.map(([n,s])=>`<div><b>${n}</b><a class="p" href="../${s}/" target="_blank" rel="noopener">Link da praça</a><a href="../docs/avaliacoes-${s}.pdf" target="_blank" rel="noopener">PDF: avaliações</a></div>`).join('');
 }
 </script>
 </body>

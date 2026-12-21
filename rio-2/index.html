@@ -160,8 +160,7 @@ function indicadores(){const rows=IND.I.map(i=>`<div class="ir"><div><h5>${i.t}<
 let RZ=false;
 function resumo(){if(RZ)return;RZ=true;const slug='rio-2';
  const pri=R.pri.map((p,i)=>`<div><n>${i+1}</n><p style="margin:0"><b>${p[0]}</b><span>${p[1]}</span></p></div>`).join('');
- const docs=[['PDF','Avaliações dos clientes',`O que o cliente ${DE2} ${PRACA} diz no 99 e no iFood, de quem é a culpa e a praça perto das outras nove. 7 páginas.`,`../docs/avaliacoes-${slug}.pdf`],
-  ['PDF','Diagnóstico da praça (novembro)','As 3 prioridades, a nota da 99, os 8 indicadores de Usina e Mesh e o dinheiro de cada app.',`../docs/praca-${slug}.pdf`]];
+ const docs=[['PDF','Avaliações dos clientes',`O que o cliente ${DE2} ${PRACA} diz no 99 e no iFood, de quem é a culpa e a praça perto das outras nove. 7 páginas.`,`../docs/avaliacoes-${slug}.pdf`]];
  const passos=PASSOS.map(p=>`<div class="st ${p[0]}"><small>${p[1]}</small><b>${p[2]}</b><span>${p[3]}</span></div>`).join('');
  document.getElementById('resumo').innerHTML=`<div class="rz">
  <div class="ver"><small>${PRACA} · dezembro, de 1 a 19 · 99 e iFood</small><p>${veredito()}</p></div>
