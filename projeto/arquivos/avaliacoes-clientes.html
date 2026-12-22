@@ -21,6 +21,7 @@ header{background:var(--brand);color:var(--on);padding-block:22px 26px}
 .seg{display:inline-flex;background:rgba(0,0,0,.18);border-radius:999px;padding:4px;gap:4px;height:52px;align-items:center}
 .seg button{border:0;background:transparent;color:inherit;border-radius:999px;padding:10px 18px;min-height:44px;font-weight:600;font-size:15px}
 .seg button[aria-pressed=true]{background:var(--on);color:var(--brand)}body.mesh .seg button[aria-pressed=true]{color:#1E1D19}
+.tabs{display:flex;gap:6px;margin-top:22px}header.band:has(.tabs){padding-bottom:0}.tabs a,.tabs span{flex:0 0 auto;white-space:nowrap;border-radius:16px 16px 0 0;padding:10px 16px;min-height:44px;font-weight:600;font-size:15px;text-decoration:none;color:var(--on);background:rgba(0,0,0,.18);display:inline-flex;align-items:center}.tabs span{background:var(--bg);color:var(--ink)}
 @media(max-width:620px){.ctrls{width:100%}.sel{flex:1 1 100%}.sel select{width:100%}.seg{width:100%}.seg button{flex:1}}
 h1{font-size:clamp(28px,4.2vw,46px);line-height:1.05;margin:20px 0 8px;font-weight:700;max-width:24ch}
 header p{margin:0;max-width:70ch;opacity:.9}
@@ -70,6 +71,7 @@ table.rk{width:100%;border-collapse:collapse;font-size:14px}.rk th,.rk td{paddin
   </div></div>
  <h1>O que o cliente está dizendo de cada loja</h1>
  <p>Toda avaliação de outubro a dezembro no 99 e no iFood. Escolha o app, a marca e a loja: a nota, do que reclamam, de quem é a culpa e o que o cliente escreveu, sempre ao lado da média da rede.</p>
+ <nav class="tabs" aria-label="Avaliações"><span aria-current="page">O que o cliente diz</span><a id="goresp" href="../../respostas/" rel="noreferrer">Responder</a></nav>
 </div></header>
 <main class="band"><div class="wrap grid">
  <nav class="menu" aria-label="Lojas"><h2>Lojas</h2><div id="list"></div></nav>
@@ -171,7 +173,7 @@ function redeBoth(){const A=rede('99',S.b),B=rede('if',S.b);
  rows+=`<tr class="tot"><td>Rede</td><td>${br(A.nota)}</td><td>${pc(A.n13/A.n*100,1)}</td><td>${pc(lojaShare(A.own))}</td><td>${br(B.nota)}</td><td>${pc(B.n13/B.n*100,1)}</td><td>${pc(lojaShare(B.own))}</td></tr>`;
  h+=`<div class="col"><h3>As 10 lojas nos dois apps</h3><p class="sub">Em vermelho: nota abaixo de 4,5 ou reclamações 20% acima da rede. Em cinza: menos de 20 avaliações.</p><div class="tw"><table class="rk"><thead><tr><th rowspan="2">Loja</th><th colspan="3" class="ga">99</th><th colspan="3" class="ga gi">iFood</th></tr><tr><th>Nota</th><th>Reclamações</th><th>Culpa da loja</th><th class="gl">Nota</th><th>Reclamações</th><th>Culpa da loja</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
  return h}
-function draw(){logo();list();const d=document.getElementById('det');d.innerHTML=S.app==='both'?(S.l?storeBoth(S.l):redeBoth()):(S.l?storeView(S.l):redeView());
+function draw(){logo();list();document.getElementById('goresp').href='../../respostas/?m='+S.b+(S.app==='if'?'&app=if':'')+(S.l?'&loja='+S.b+'-'+S.l.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ /g,'-'):'')+(new URLSearchParams(location.search).has('rede')?'&rede=1':'');const d=document.getElementById('det');d.innerHTML=S.app==='both'?(S.l?storeBoth(S.l):redeBoth()):(S.l?storeView(S.l):redeView());
  d.querySelectorAll('#fl button').forEach(b=>b.onclick=()=>{S.f=b.dataset.f||null;draw()});
  d.querySelectorAll('.rk tbody tr[data-l]').forEach(r=>r.onclick=()=>{S.l=r.dataset.l;draw();window.scrollTo({top:0,behavior:'smooth'})});
  ['99','if','both'].forEach(a=>document.getElementById('a-'+a).setAttribute('aria-pressed',S.app===a));['usina','mesh'].forEach(b=>document.getElementById('b-'+b).setAttribute('aria-pressed',S.b===b))}
