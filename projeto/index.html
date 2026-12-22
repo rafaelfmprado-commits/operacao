@@ -1,324 +1,42 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>Projeto Usina e Mesh</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{--r:#CD1517;--cr:#FCE5B3;--bg:#FFF6E3;--g:#1E1D19;--mut:#6f6656;--line:#eadfc6;--card:#fff;--ok:#1f6b3a;--okbg:#e3f3e8;--amb:#8a5a00;--ambbg:#fff1d6}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:70px}
-body{margin:0;background:var(--bg);color:var(--g);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{margin:0;line-height:1.1}
-a{color:var(--r)}
-.in{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
-header{background:var(--r);color:#fff;padding:22px 0 30px}
-.tag{font-size:13px;font-weight:600;opacity:.9}
-header h1{font-size:clamp(30px,4.4vw,46px);font-weight:800;margin:6px 0 14px}
-.tese{background:rgba(0,0,0,.18);border-radius:16px;padding:18px 20px;max-width:820px;font-size:clamp(17px,1.8vw,20px);font-weight:500;line-height:1.45}
-.tese b{color:var(--cr)}
-nav{position:sticky;top:0;z-index:5;background:var(--g)}
-nav .in{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
-nav a{flex:none;color:#fff;text-decoration:none;font-size:14px;font-weight:600;padding:8px 13px;border-radius:999px;background:rgba(255,255,255,.1)}
-nav a:hover,nav a:focus-visible{background:var(--r);outline:none}
-section{padding:36px 0}
-section+section{border-top:1px solid var(--line)}
-h2{font-size:clamp(24px,3vw,32px);font-weight:800}
-.sub{color:var(--mut);margin:6px 0 20px;max-width:72ch}
-.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px}
-.box{background:var(--card);border-radius:16px;padding:20px 22px;box-shadow:0 2px 10px rgba(30,29,25,.06)}
-.box h3{font-size:18px;font-weight:700;margin-bottom:10px}
-.sit{display:flex;gap:12px;align-items:flex-start;border-left:6px solid var(--amb);background:var(--card);border-radius:16px;padding:18px 20px;box-shadow:0 2px 10px rgba(30,29,25,.06);margin-bottom:18px}
-.sit b{display:inline-block;background:var(--ambbg);color:var(--amb);border-radius:999px;padding:3px 12px;font-size:14px;flex:none}
-.sit p{margin:0;font-size:17px;font-weight:500}
-ul.clean{list-style:none;margin:0;padding:0}
-ul.clean li{padding:9px 0;border-top:1px solid var(--line);font-size:15px}
-ul.clean li:first-child{border-top:0;padding-top:0}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:4px}
-.steps div{background:var(--bg);border-radius:12px;padding:12px}
-.steps b{display:block;color:var(--r);font-size:18px}
-.steps span{font-size:14px}
-.note{font-size:13px;color:var(--mut);margin-top:10px}
-.dec{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
-.d{background:var(--card);border-radius:16px;padding:18px 20px;box-shadow:0 2px 10px rgba(30,29,25,.06);border-top:5px solid var(--r);display:flex;flex-direction:column;gap:8px}
-.d .n{font-size:13px;font-weight:700;color:var(--r)}
-.d h3{font-size:18px;font-weight:700}
-.d p{margin:0;font-size:15px}
-.d .se{font-size:14px;color:var(--mut)}
-.d .qd{font-size:13px;font-weight:600;background:var(--cr);border-radius:999px;padding:3px 10px;align-self:flex-start}
-.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.num{background:var(--card);border-radius:16px;padding:20px;box-shadow:0 2px 10px rgba(30,29,25,.06)}
-.num small{display:block;font-size:13px;font-weight:600;color:var(--mut)}
-.num b{display:block;font-size:clamp(30px,4vw,42px);font-weight:800;color:var(--r);line-height:1.1;margin:6px 0}
-.num p{margin:0;font-size:14px}
-.nums.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.meta{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:8px 0 6px}
-.meta .de{font-size:18px;font-weight:700;color:var(--mut);text-decoration:line-through}
-.meta .pa{font-size:clamp(26px,3.4vw,36px);font-weight:800;color:var(--r);line-height:1.1}
-.ok li::before{content:"✓ ";color:var(--ok);font-weight:800}
-.pk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
-.c{background:var(--card);border-radius:16px;padding:18px 20px;box-shadow:0 2px 10px rgba(30,29,25,.06);display:flex;flex-direction:column;gap:8px}
-.c h3{font-size:18px;font-weight:700}
-.c p{margin:0;font-size:15px}
-.c .se{font-size:14px;color:var(--mut)}
-.st{font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 10px;align-self:flex-start}
-.st.ok2{background:var(--okbg);color:var(--ok)}.st.an{background:var(--ambbg);color:var(--amb)}
-.bt{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
-.bt a{font-size:14px;font-weight:600;text-decoration:none;border:2px solid var(--r);border-radius:10px;padding:7px 12px;min-height:40px;display:inline-flex;align-items:center}
-.bt a.p{background:var(--r);color:#fff}
-.bt a:focus-visible{outline:3px solid var(--g);outline-offset:2px}
-.pr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:10px}
-.pr div{background:var(--card);border-radius:14px;padding:14px 16px;box-shadow:0 2px 10px rgba(30,29,25,.06)}
-.pr b{display:block;font-size:17px;margin-bottom:8px}
-.pr a{display:block;font-size:14px;font-weight:600;text-decoration:none;padding:4px 0}
-.pr a.p{color:#fff;background:var(--r);border-radius:8px;padding:7px 10px;margin-bottom:4px}
-table{border-collapse:collapse;width:100%;font-size:14.5px}
-th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:13px;color:var(--mut)}
-footer{background:var(--g);color:#cfc8b8;font-size:13px;padding:24px 0}
-@media(max-width:860px){.two,.nums,.nums.n4{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}}
-.q4 td,.q4 th{font-size:14px}
-.q4 td.x{color:var(--r);font-weight:700}
-.q4 td small{display:block;color:var(--mut);font-size:12.5px;font-weight:500}
-.q4 td a{font-size:13px;font-weight:600}
-.q4 th:first-child,.q4 td:first-child{min-width:200px}
-.wrap{overflow-x:auto}
-.ow{display:inline-block;font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 10px;margin:0 4px 4px 0}
-.ow.lo{background:var(--cr);color:var(--g)}.ow.re{background:var(--g);color:#fff}.ow.ap{background:#e9e4d8;color:var(--mut)}
-.lj{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px}
-.lj .c h3{font-size:17px}
-@media(max-width:860px){.lj{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.q4 td[data-l]::before{content:attr(data-l) ": ";font-weight:700;color:var(--mut)}}
-.comece{background:var(--card);border-radius:16px;padding:22px;box-shadow:0 2px 10px rgba(30,29,25,.06);border-top:5px solid var(--g)}
-.cp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:14px}
-.cp a{display:flex;flex-direction:column;gap:4px;background:var(--bg);border-radius:12px;padding:14px;text-decoration:none;color:var(--g)}
-.cp a:hover,.cp a:focus-visible{outline:2px solid var(--r)}
-.cp b{color:var(--r);font-size:22px;font-weight:800;line-height:1}
-.cp strong{font-size:16px;line-height:1.25}
-.cp span{font-size:14px;color:var(--mut)}
-.leg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:13px;color:var(--mut);align-items:center}
-.pq{font-size:14px!important;border-top:1px solid var(--line);padding-top:8px}
-.qu{display:inline-block;font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 10px;margin-right:6px;background:var(--g);color:#fff}
-.qu.fq{background:var(--cr);color:var(--g)}
-@media(max-width:1000px){.cp{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:400px){.cp a{padding:12px}.cp strong{font-size:15px}.cp span{font-size:13px}}
-</style>
-</head>
-<body>
-<header><div class="in">
-  <div class="tag">Projeto Usina e Mesh · Semana 1 de 6 · atualizado em 21/12/2026 · dados de dezembro até 19/12</div>
-  <h1>Sala do projeto</h1>
-  <div class="tese">Hoje a Usina gasta perto de <b>R$ 1 a cada R$ 3</b> vendidos no 99 para o pedido acontecer. Para hambúrguer, o saudável é até <b>R$ 7 a cada R$ 100</b>. O projeto ataca essa diferença por três caminhos: cardápio e preço certos, promoção que se paga e operação que não derruba a nota da loja.</div>
-</div></header>
-
-<nav><div class="in">
-  <a href="#comece">Comece aqui</a><a href="#semana">Esta semana</a><a href="#decisoes">O que precisamos de vocês</a><a href="#hoje">Onde estamos</a><a href="#metas">Aonde vamos chegar</a><a href="#combinado">O que já foi combinado</a><a href="#cardapio">Cardápio e preço</a><a href="#operacao">Operação e avaliações</a><a href="#dinheiro">Dinheiro, promoções e portal 99</a><a href="#quatro">As 4 lojas</a><a href="#pracas">As 10 praças</a><a href="#mais">Quem compra, concorrência, antes e proposta</a>
-</div></nav>
-
-<section id="comece"><div class="in">
-  <div class="comece">
-    <h2>Comece aqui</h2>
-    <p class="sub" style="margin-bottom:0">Esta página é da franqueadora e reúne tudo do projeto, na ordem abaixo. O franqueado não recebe esta página: ele recebe só o link da praça dele.</p>
-    <div class="cp">
-      <a href="#semana"><b>1</b><strong>Esta semana</strong><span>O que ficou pronto e as próximas datas.</span></a>
-      <a href="#decisoes"><b>2</b><strong>O que precisamos de vocês</strong><span>4 definições com prazo, para janeiro não escorregar, e as contas de cada loja no DRE.</span></a>
-      <a href="#hoje"><b>3</b><strong>Onde estamos e aonde vamos</strong><span>O ponto de partida e as metas de janeiro.</span></a>
-      <a href="#combinado"><b>4</b><strong>O que já foi combinado</strong><span>As decisões tomadas até aqui, com data.</span></a>
-      <a href="#cardapio"><b>5</b><strong>Cardápio e preço</strong><span>Cardápio novo, planilha de implantação e o cardápio de hoje registrado.</span></a>
-      <a href="#operacao"><b>6</b><strong>Operação e avaliações</strong><span>Atraso, cancelamento, funil e o que o cliente reclama.</span></a>
-      <a href="#dinheiro"><b>7</b><strong>Dinheiro e promoções</strong><span>Quanto cai na conta, plano de promoções e o portal do 99.</span></a>
-      <a href="#quatro"><b>8</b><strong>As 4 lojas</strong><span>Tijuca, Rio 2, Méier e Botafogo ao lado da rede.</span></a>
-      <a href="#pracas"><b>9</b><strong>As 10 praças</strong><span>O link que cada franqueado recebe.</span></a>
-      <a href="#mais"><b>10</b><strong>Quem compra e mais</strong><span>Clientes do 99, concorrência, o antes e a proposta.</span></a>
-    </div>
-    <div class="leg"><span><span class="st ok2">Pronto</span> pode usar</span><span><span class="st an">Em andamento</span> ainda muda</span><span><span class="qu">Franqueadora</span> tela do time da rede</span><span><span class="qu fq">Franqueado</span> também está no link da praça</span></div>
-  </div>
-</div></section>
-
-<section id="semana"><div class="in">
-  <h2>Esta semana</h2>
-  <p class="sub">A semana 1 começou na reunião com os franqueados, em 17/12.</p>
-  <div class="sit"><b>Atenção</b><p>O nosso lado está no prazo. Duas definições da rede travam o começo da implantação nas lojas: quem sobe as mudanças nos apps e quem é o dono do projeto aqui dentro.</p></div>
-  <div class="two">
-    <div class="box ok"><h3>O que ficou pronto</h3><ul class="clean">
-      <li>Cardápio da Usina fechado com a lista do Usina +10 e a ficha técnica de 18/12, já no link do cardápio e na planilha de implantação.</li>
-      <li>Um link por praça, com resumo, cardápio, operação, avaliações dos clientes, financeiro do 99 e do iFood e o passo a passo do portal do 99.</li>
-      <li>Extras e acompanhamentos: o que o cliente leva junto em cada tipo de pedido, loja a loja, e as perguntas novas dos combos (bebida, porção e sobremesa), já no cardápio e na planilha.</li>
-      <li>Financeiro 99 e iFood na mesma tela, com o botão 99 | iFood: quanto de cada pedido cai na conta, o fechamento do mês e quando o dinheiro chega. No 99, cada franqueado importa a própria fatura.</li>
-      <li>Funil da loja dentro da aba Operação de cada praça: de cada 100 que entram, quantos pedem, comparado com a concorrência da própria loja no iFood.</li>
-      <li>Avaliações dos clientes em PDF, da rede e de cada praça, com de quem é cada reclamação.</li>
-      <li>Em 21/12: as 4 lojas que a rede pediu para olhar, o registro do cardápio de hoje, quem cancelou cada pedido e o horário de pico na Operação, o anúncio do iFood no Funil e o mês a mês de cada praça.</li>
-    </ul></div>
-    <div class="box"><h3>Próximos passos</h3>
-      <div class="steps">
-        <div><b>09/01</b><span>Cardápio e promoções fechados</span></div>
-        <div><b>16/01</b><span>Mudanças no ar nos apps, em todas as lojas</span></div>
-        <div><b>23/01</b><span>Rotina com o franqueado rodando</span></div>
-        <div><b>30/01</b><span>Antes e depois de cada loja</span></div>
-      </div>
-      <p class="note">Datas combinadas. Para valerem, as 4 definições com prazo abaixo precisam chegar até 23/12.</p>
-    </div>
-  </div>
-</div></section>
-
-<section id="decisoes"><div class="in">
-  <h2>O que precisamos de vocês</h2>
-  <p class="sub">Cada item tem o que falta, o prazo, quando existe, e o que acontece se ficar sem resposta.</p>
-  <div class="dec" id="dec"></div>
-</div></section>
-
-<section id="hoje"><div class="in">
-  <h2>Onde estamos</h2>
-  <p class="sub">O ponto de partida, congelado antes de qualquer mudança. É contra estes números que cada loja vai ser medida no fim.</p>
-  <div class="nums">
-    <div class="num"><small>Quanto a Usina gasta para vender no 99</small><b>R$ 1 a cada R$ 3</b><p>Promoção e frete grátis bancados pela loja, de setembro a novembro. O saudável é até R$ 7 a cada R$ 100. De 1 a 19/12: R$ 30 a cada R$ 100.</p></div>
-    <div class="num"><small>Quanto sobra por pedido da Usina</small><b>R$ 32,61</b><p>No 99, depois de app, promoção e custo do lanche. No iFood sobram R$ 40,66. Antes do motoboy e dos custos fixos.</p></div>
-    <div class="num"><small>Reclamações respondidas no 99</small><b>0 de 268</b><p>Notas de 1 a 3, de 1/10 a 19/12, nas 20 lojas. No iFood foram 7 de 223. Só em dezembro (1 a 19/12): 0 de 59 no 99 e 3 de 70 no iFood. Reclamação sem resposta pesa na vitrine.</p></div>
-  </div>
-</div></section>
-
-<section id="metas"><div class="in">
-  <h2>Aonde vamos chegar</h2>
-  <p class="sub">As metas de janeiro. No antes e depois de 30/01, cada loja é comparada com o ponto de partida acima e com estes alvos.</p>
-  <div class="nums n4">
-    <div class="num"><small>Quanto a Usina gasta para vender no 99</small><div class="meta"><span class="de">30%</span><span class="pa">22%</span></div><p>De 1 a 19/12, R$ 30 de cada R$ 100 vendidos foram para promoção e frete grátis (em novembro, R$ 33). Em janeiro, até R$ 22; em fevereiro, R$ 18; em março, R$ 15. Depois, rumo ao saudável, R$ 7 a cada R$ 100. No iFood a régua é até R$ 15 em janeiro, também rumo a R$ 7.</p></div>
-    <div class="num"><small>Extras na venda do 99</small><div class="meta"><span class="de">1,6%</span><span class="pa">4%</span></div><p>Hoje só R$ 1,60 de cada R$ 100 vem de molho, bacon, bebida e outros extras. A meta é R$ 4, com as perguntas novas nos combos.</p></div>
-    <div class="num"><small>Reclamações respondidas</small><div class="meta"><span class="pa">Todas em 48h</span></div><p>Notas de 1 a 3 no 99 e no iFood. De 1/10 a 19/12, 0 de 268 no 99 e 7 de 223 no iFood. Só em dezembro (1 a 19/12): 0 de 59 no 99 e 3 de 70 no iFood.</p></div>
-    <div class="num"><small>Pedidos com o botão Pronto clicado no 99</small><div class="meta"><span class="pa">8 de cada 10</span></div><p>Clicar Pronto na hora certa ajusta o prazo que o cliente vê e chama o entregador no tempo certo. Hoje varia muito de loja para loja.</p></div>
-  </div>
-</div></section>
-<section id="combinado"><div class="in">
-  <h2>O que já foi combinado</h2>
-  <p class="sub">Registro das decisões tomadas até aqui, para ninguém depender da memória de uma conversa.</p>
-  <div class="box" style="padding:8px 12px"><table class="stack"><thead><tr><th>Decisão</th><th>Quando</th></tr></thead><tbody id="comb"></tbody></table></div>
-</div></section>
-
-<section id="cardapio"><div class="in">
-  <h2>Cardápio e preço</h2>
-  <p class="sub">Mexe no custo do que sai da cozinha e em quanto o cliente coloca a mais no pedido.</p>
-  <div class="pk" id="pk-cardapio"></div>
-</div></section>
-
-<section id="operacao"><div class="in">
-  <h2>Operação e avaliações</h2>
-  <p class="sub">Nota baixa tira a loja da vitrine e obriga a pagar mais promoção para vender o mesmo. Por isso a operação entra na conta.</p>
-  <div class="pk" id="pk-operacao"></div>
-</div></section>
-
-<section id="dinheiro"><div class="in">
-  <h2>Dinheiro, promoções e portal 99</h2>
-  <p class="sub">A maior reclamação do fórum foi o 99. Estas telas mostram para onde vai cada real e como fazer o dia a dia no portal.</p>
-  <div class="pk" id="pk-dinheiro"></div>
-</div></section>
-
-<section id="quatro"><div class="in">
-  <h2>As 4 lojas que a rede pediu para olhar</h2>
-  <p class="sub">Usina Tijuca, Rio 2, Méier e Botafogo, tema por tema, ao lado da média da rede. Em vermelho, o que caiu de novembro para dezembro, está fora da meta ou acima da média da rede. Cada linha leva à tela onde o número aparece.</p>
-  <div class="box wrap" style="padding:8px 12px"><table class="stack q4"><thead><tr><th>Tema</th><th>Tijuca</th><th>Rio 2</th><th>Méier</th><th>Botafogo</th><th>Rede (média das 10 Usinas)</th></tr></thead><tbody>
-<tr><td><b>Pedidos por dia, 99 + iFood</b><small>novembro → 1 a 19/12</small><small>Ver em Resumo da praça: <a href="../tijuca/" target="_blank" rel="noopener">Tijuca</a> · <a href="../rio-2/" target="_blank" rel="noopener">Rio 2</a> · <a href="../meier/" target="_blank" rel="noopener">Méier</a> · <a href="../botafogo/" target="_blank" rel="noopener">Botafogo</a></small></td><td data-l="Tijuca" class="x">37,9 → 33,5</td><td data-l="Rio 2">20,7 → 22,0</td><td data-l="Méier">25,8 → 35,7</td><td data-l="Botafogo" class="x">19,3 → 13,6</td><td data-l="Rede (média das 10 Usinas)">30,5 → 30,2</td></tr>
-<tr><td><b>No 99, quanto do pedido vira desconto</b><small>1 a 19/12 (novembro). Meta de janeiro: até 22%</small><small>Ver em Resumo da praça: <a href="../tijuca/" target="_blank" rel="noopener">Tijuca</a> · <a href="../rio-2/" target="_blank" rel="noopener">Rio 2</a> · <a href="../meier/" target="_blank" rel="noopener">Méier</a> · <a href="../botafogo/" target="_blank" rel="noopener">Botafogo</a></small></td><td data-l="Tijuca" class="x">27,0%<small>nov 31,6%</small></td><td data-l="Rio 2" class="x">29,2%<small>nov 32,9%</small></td><td data-l="Méier">19,2%<small>nov 21,4%</small></td><td data-l="Botafogo" class="x">39,6%<small>nov 39,7%</small></td><td data-l="Rede (média das 10 Usinas)" class="x">30,4%<small>nov 33,0%</small></td></tr>
-<tr><td><b>No iFood, de cada 100 que entram, quantos pedem</b><small>novembro → 1 a 15/12. Meta: passar a concorrência da própria loja (lojas parecidas da região, segundo o iFood)</small><small>Ver em Funil da loja: <a href="../funil/?loja=usina-tijuca" target="_blank" rel="noopener">Tijuca</a> · <a href="../funil/?loja=usina-rio-2" target="_blank" rel="noopener">Rio 2</a> · <a href="../funil/?loja=usina-meier" target="_blank" rel="noopener">Méier</a> · <a href="../funil/?loja=usina-botafogo" target="_blank" rel="noopener">Botafogo</a></small></td><td data-l="Tijuca" class="x">22,8 → 16,9<small>concorrência 17,4</small></td><td data-l="Rio 2" class="x">19,6 → 13,6<small>concorrência 18,4</small></td><td data-l="Méier" class="x">10,8 → 12,6<small>concorrência 13,4</small></td><td data-l="Botafogo">12,7 → 13,4<small>concorrência 10,8</small></td><td data-l="Rede (média das 10 Usinas)" class="x">18,9 → 18,4</td></tr>
-<tr><td><b>Anúncio no iFood</b><small>gasto nos 30 dias até 19/12</small><small>Ver em Funil da loja: <a href="../funil/?loja=usina-tijuca" target="_blank" rel="noopener">Tijuca</a> · <a href="../funil/?loja=usina-rio-2" target="_blank" rel="noopener">Rio 2</a> · <a href="../funil/?loja=usina-meier" target="_blank" rel="noopener">Méier</a> · <a href="../funil/?loja=usina-botafogo" target="_blank" rel="noopener">Botafogo</a></small></td><td data-l="Tijuca">R$ 1.950<small>parou em 13/12</small></td><td data-l="Rio 2">R$ 3.140<small>parou em 18/12</small></td><td data-l="Méier">R$ 5.015<small>ligado</small></td><td data-l="Botafogo">R$ 387<small>só de 10 a 12/12</small></td><td data-l="Rede (média das 10 Usinas)">5 das 18 lojas (Usina e Mesh)<small>R$ 13.192 no total</small></td></tr>
-<tr><td><b>No 99, pedidos atrasados</b><small>1 a 19/12 (novembro). Meta: até 5%</small><small>Ver em Operação: <a href="../?loja=usina-tijuca" target="_blank" rel="noopener">Tijuca</a> · <a href="../?loja=usina-rio-2" target="_blank" rel="noopener">Rio 2</a> · <a href="../?loja=usina-meier" target="_blank" rel="noopener">Méier</a> · <a href="../?loja=usina-botafogo" target="_blank" rel="noopener">Botafogo</a></small></td><td data-l="Tijuca">0,5%<small>nov 0,8%</small></td><td data-l="Rio 2">3,3%<small>nov 3,8%</small></td><td data-l="Méier" class="x">23,2%<small>nov 5,7%</small></td><td data-l="Botafogo" class="x">21,0%<small>nov 43,4%</small></td><td data-l="Rede (média das 10 Usinas)" class="x">12,7%<small>nov 14,7%</small></td></tr>
-<tr><td><b>No 99, botão Pronto clicado</b><small>1 a 19/12. Meta: 8 de cada 10</small><small>Ver em Operação: <a href="../?loja=usina-tijuca" target="_blank" rel="noopener">Tijuca</a> · <a href="../?loja=usina-rio-2" target="_blank" rel="noopener">Rio 2</a> · <a href="../?loja=usina-meier" target="_blank" rel="noopener">Méier</a> · <a href="../?loja=usina-botafogo" target="_blank" rel="noopener">Botafogo</a></small></td><td data-l="Tijuca">83%</td><td data-l="Rio 2" class="x">40%</td><td data-l="Méier" class="x">22%</td><td data-l="Botafogo" class="x">78%</td><td data-l="Rede (média das 10 Usinas)" class="x">45%</td></tr>
-<tr><td><b>No 99, tempo até o cliente com o motoboy da 99</b><small>do pedido feito até a entrega, metade dos pedidos. 1 a 19/12 (novembro). Ainda sem meta</small><small>Ver em Operação: <a href="../?loja=usina-tijuca" target="_blank" rel="noopener">Tijuca</a> · <a href="../?loja=usina-rio-2" target="_blank" rel="noopener">Rio 2</a> · <a href="../?loja=usina-meier" target="_blank" rel="noopener">Méier</a> · <a href="../?loja=usina-botafogo" target="_blank" rel="noopener">Botafogo</a></small></td><td data-l="Tijuca">21,8 min<small>nov 21,8 min</small></td><td data-l="Rio 2" class="x">28,4 min<small>nov 24,2 min</small></td><td data-l="Méier">–<small>não usa o motoboy da 99</small></td><td data-l="Botafogo" class="x">30,6 min<small>nov 35,2 min</small></td><td data-l="Rede (média das 10 Usinas)">29,8 min<small>nov 31,2 min</small></td></tr>
-<tr><td><b>Cancelados pela loja, 99 + iFood</b><small>1 a 19/12. Meta: até 1%</small><small>Ver em Operação: <a href="../?loja=usina-tijuca" target="_blank" rel="noopener">Tijuca</a> · <a href="../?loja=usina-rio-2" target="_blank" rel="noopener">Rio 2</a> · <a href="../?loja=usina-meier" target="_blank" rel="noopener">Méier</a> · <a href="../?loja=usina-botafogo" target="_blank" rel="noopener">Botafogo</a></small></td><td data-l="Tijuca">0<small>em 637 pedidos</small></td><td data-l="Rio 2">1<small>em 418 pedidos</small></td><td data-l="Méier" class="x">8<small>em 678 pedidos</small></td><td data-l="Botafogo" class="x">4<small>em 258 pedidos</small></td><td data-l="Rede (média das 10 Usinas)">0,7%<small>40 em 5.738 pedidos</small></td></tr>
-<tr><td><b>Nota dos clientes, 99 · iFood</b><small>dezembro. Bom: 4,5 ou mais</small><small>Ver em Avaliações: <a href="arquivos/avaliacoes-clientes.html?rede=1#l=Tijuca" target="_blank" rel="noopener">Tijuca</a> · <a href="arquivos/avaliacoes-clientes.html?rede=1#l=Rio%202" target="_blank" rel="noopener">Rio 2</a> · <a href="arquivos/avaliacoes-clientes.html?rede=1#l=Méier" target="_blank" rel="noopener">Méier</a> · <a href="arquivos/avaliacoes-clientes.html?rede=1#l=Botafogo" target="_blank" rel="noopener">Botafogo</a></small></td><td data-l="Tijuca">4,6 · 4,6</td><td data-l="Rio 2" class="x">4,5 · 4,3</td><td data-l="Méier">4,8 · 4,8</td><td data-l="Botafogo">4,6 · 4,5</td><td data-l="Rede (média das 10 Usinas)">4,6 · 4,6</td></tr>
-</tbody></table></div>
-  <div class="lj"><article class="c"><h3>Tijuca</h3><p>A melhor operação da rede no 99: 0,5% de atraso e Pronto em 8 de cada 10 pedidos. O que caiu foi a venda no 99, de 17,8 para 11,1 pedidos por dia, junto com o desconto (de 31,6% para 27%) e com o anúncio do iFood, que parou em 13/12. No iFood, de cada 100 que entram, 17 pedem (eram 23).</p><div class="bt"><a class="p" href="../tijuca/" target="_blank" rel="noopener">Link da praça</a></div></article><article class="c"><h3>Rio 2</h3><p>O iFood é o canal principal: 3 de cada 4 reais vendidos nos apps. Ali, de cada 100 que entram, 14 pedem (eram 20), e a nota foi de 4,4 para 4,3. O anúncio parou em 18/12. No 99, o Pronto é clicado em só 4 de cada 10 pedidos.</p><div class="bt"><a class="p" href="../rio-2/" target="_blank" rel="noopener">Link da praça</a></div></article><article class="c"><h3>Méier</h3><p>A melhor nota da rede e a loja que mais cresceu: de 25,8 para 35,7 pedidos por dia, puxada pelo anúncio do iFood. No 99, com motoboy próprio em todos os pedidos, o atraso subiu de 5,7% para 23% e a loja cancelou 7 pedidos.</p><div class="bt"><a class="p" href="../meier/" target="_blank" rel="noopener">Link da praça</a></div></article><article class="c"><h3>Botafogo</h3><p>O maior desconto da rede no 99: perto de 40% do pedido, quase o dobro da meta de janeiro. O atraso caiu de 43% para 21%, mas segue entre os mais altos. Os pedidos por dia caíram de 19,3 para 13,6.</p><div class="bt"><a class="p" href="../botafogo/" target="_blank" rel="noopener">Link da praça</a></div></article></div>
-  <h3 style="font-size:20px;font-weight:800;margin:30px 0 6px">Quem resolve cada problema</h3>
-  <p class="sub" style="margin-bottom:14px">Nem tudo é da loja. Parte é decisão da rede e parte é do próprio app.</p>
-  <div class="box" style="padding:8px 12px"><table class="stack"><thead><tr><th>Problema</th><th>Quem resolve</th><th>O número</th></tr></thead><tbody><tr><td><b>Desconto do 99 acima da meta</b></td><td><span class="ow re">Rede</span><span class="ow lo">Loja</span></td><td>A rede define o teto de cada loja e a loja aplica no portal. Usina: 30% em dezembro, meta de 22% em janeiro. Botafogo está em 40%.</td></tr><tr><td><b>Anúncio do iFood</b></td><td><span class="ow re">Rede</span></td><td>Só 5 das 18 lojas no iFood gastaram com anúncio nos últimos 30 dias (R$ 13.192). Seis aparecem com anúncio ligado e nenhuma visita: Usina Nova Iguaçu, Nilópolis e Campo Grande; Mesh Nova Iguaçu, Nilópolis e Botafogo. O plano do +10 conta com anúncio em todas as lojas.</td></tr><tr><td><b>Reclamação sem resposta</b></td><td><span class="ow re">Rede</span><span class="ow lo">Loja</span></td><td>A rede define quem responde e em quanto tempo; a loja responde. Em dezembro: 0 de 59 no 99 e 3 de 70 no iFood.</td></tr><tr><td><b>Atraso com motoboy da loja no 99</b></td><td><span class="ow lo">Loja</span></td><td>O Méier entrega tudo com motoboy próprio e atrasou 23%. Em Botafogo, atrasaram 45% dos pedidos do motoboy da loja e 15% dos do entregador do 99. Na Tijuca, 0,5%.</td></tr><tr><td><b>Botão Pronto não clicado no 99</b></td><td><span class="ow lo">Loja</span></td><td>Clicado em só 4 de cada 10 pedidos na Rio 2 e em 2 de cada 10 no Méier. A Tijuca clica em 8 de cada 10.</td></tr><tr><td><b>Pedido do 99 cancelado por demora para aceitar</b></td><td><span class="ow lo">Loja</span></td><td>79 pedidos da Usina de 1 a 19/12 ficaram 5 minutos ou mais sem a loja aceitar e caíram.</td></tr><tr><td><b>Cancelado em menos de 1 minuto no 99</b></td><td><span class="ow ap">App</span></td><td>129 pedidos de 1 a 19/12. Quase sempre é o cliente desistindo ou o pagamento recusado. Não depende da loja.</td></tr><tr><td><b>Cancelado pelo entregador ou pelo app</b></td><td><span class="ow ap">App</span></td><td>4 no 99 e 2 no iFood de 1 a 19/12, nas 10 Usinas.</td></tr></tbody></table></div>
-  <div class="two" style="margin-top:18px">
-   <div class="box"><h3>O que ainda não medimos</h3><ul class="clean">
-    <li>Caixa, salão e balcão. Ficam no sistema da loja, que o projeto não acessa. Por isso o peso de cada app é sobre 99 + iFood, sem o salão.</li>
-    <li>Tempo de cada etapa do preparo, estoque e cortesias. Também ficam no sistema da loja.</li>
-    <li>Chamados abertos no 99 e no iFood. Os apps não exportam.</li>
-    <li>Histórico de itens pausados e de loja fora do ar. O app só mostra o momento em que se olha: na foto de 11 a 18/12 eram 28 itens pausados na rede.</li>
-    <li>Tempo para responder as avaliações. O app não informa.</li>
-   </ul></div>
-   <div class="box"><h3>Como ler</h3><ul class="clean">
-    <li>Dezembro vai de 1 a 19/12 e é comparado por dia com novembro, para o mês incompleto não parecer queda.</li>
-    <li>As visitas do iFood só vão até 15/12: o dia 16 veio incompleto e ficou de fora.</li>
-    <li>Vendas pelo preço do cardápio, antes do desconto.</li>
-    <li>Anúncio: o que o portal do iFood mostra nos últimos 30 dias, sem o valor dia a dia.</li>
-   </ul></div>
-  </div>
-</div></section>
-
-<section id="pracas"><div class="in">
-  <h2>As 10 praças</h2>
-  <p class="sub">Cada franqueado recebe só o link da praça dele. Aqui estão todos, com o PDF de avaliações de cada praça.</p>
-  <div class="pr" id="pr"></div>
-</div></section>
-
-<section id="mais"><div class="in">
-  <h2>Quem compra, concorrência, antes e proposta</h2>
-  <div class="pk" id="pk-mais" style="margin-top:16px"></div>
-</div></section>
-
-<footer><div class="in">Projeto Usina e Mesh. Números de setembro a dezembro de 2026, tirados dos portais do 99 e do iFood e da ficha técnica de 18/12. As planilhas baixam ao clicar.</div></footer>
-
-<script>
-{
-const D=[
- {t:'Quem sobe as mudanças nos apps',p:'Nome de quem faz as mudanças no portal do iFood e no portal do 99, loja a loja, seguindo a planilha de implantação.',se:'Sem esse nome, as cerca de 200 horas de portal da implantação não têm quem execute, e a data de 16/01 escorrega.',q:'Até 23/12'},
- {t:'Quem é o dono do projeto na rede',p:'Uma pessoa que recebe o status toda sexta, destrava o que parar e aprova qualquer mudança de escopo.',se:'Sem dono, cada pendência depende de uma conversa diferente e demora mais para fechar.',q:'Até 23/12'},
- {t:'Quantas pessoas vão ser treinadas',p:'Quem do time da franqueadora vai atender os franqueados no dia a dia e participar da capacitação (repasse do 99, telas e rotina), com nome e função de cada um.',se:'Sem essa resposta, a capacitação não tem formato nem data, e a rotina com o franqueado de 23/01 escorrega.',q:'Até 23/12'},
- {t:'Fichas do Cheeseburger e do Bacontime duplos',p:'As duas fichas que faltaram no arquivo de 18/12.',se:'Por enquanto o custo é estimado (simples mais uma carne). O preço sugerido dos duplos fica como provisório.',q:'Até 23/12'},
- {t:'Contas de cada loja no DRE',p:'Cada franqueado preenche as contas da própria loja no <a href="../dre/" target="_blank" rel="noopener">DRE</a>: aluguel, equipe, royalties, imposto e as outras.',se:'O DRE mostra quanto sobrou para pagar as contas, mas não diz se a loja deu lucro. O resto do projeto não depende disso.',q:''}
-];
-const C=[
- ['Um cardápio só para toda a rede, com o mesmo preço no 99 e no iFood.*<small style="display:block;color:var(--mut);font-size:13px;margin-top:4px">*Os itens são os mesmos nos dois apps. No 99, o preço precisa ser menor: onde o preço de hoje no iFood já é maior que o sugerido, o iFood fica com o de hoje (ex.: Bacontime, Trem Arretado e Termo Salad).</small>','15/12'],
- ['O preço sugerido vale onde a franqueadora der o ok.','15/12'],
- ['A parte das campanhas paga pelo parceiro sai do caixa de cada franqueado. Por isso o limite de gasto com promoção é loja a loja.','15/12'],
- ['Não há loja piloto: a mudança vai para todas as lojas de uma vez, e cada loja é comparada com ela mesma, antes e depois.','17/12'],
- ['Nada muda nos apps antes do alinhamento com os franqueados.','17/12'],
- ['Cardápio sugerido da Usina = lista do Usina +10, mais Usina Brie e Dupla Quarteiraço. Saem Chicken BBQ, Smash Onion BBQ, onion rings e gouda.','18/12'],
- ['Usina Brie a R$ 59,90 no preço cheio. O desconto segue a mesma regra dos outros itens.','18/12'],
- ['O tráfego pago do iFood que já roda nas lojas é decisão da rede. Ele aparece na medição separado do que o projeto mudou.','18/12']
-];
-const P={
-cardapio:[
- {t:'Cardápio interativo',q:'Franqueadora',sv:'decidir cardápio e preço vendo quanto sobra em cada pedido.',st:'ok',p:'O cardápio dentro de um celular, hoje x sugerido, com quanto sobra por pedido no 99 e no iFood, o que sai do cardápio e quanto cada tipo de pedido rende em extras, loja a loja.',l:[['Abrir','https://rafaelfmprado-commits.github.io/cardapio-proposta/',1]]},
- {t:'Sugestão de cardápio da Usina',q:'Franqueadora',sv:'aprovar a lista de itens e os preços da Usina.',st:'ok',p:'O que mais vende em cada app, as categorias, o preço sugerido e os complementos, com a lista do Usina +10.',l:[['Abrir','arquivos/cardapio-usina.html',1],['PDF','arquivos/cardapio-usina.pdf']]},
- {t:'Sugestão de cardápio da Mesh',q:'Franqueadora',sv:'aprovar a lista de itens e os preços da Mesh.',st:'ok',p:'Mesma lógica da Usina. O refrigerante vira adicional pago e o preço do combo fica igual.',l:[['Abrir','arquivos/cardapio-mesh.html',1],['PDF','arquivos/cardapio-mesh.pdf']]},
- {t:'Planilha de implantação',q:'Franqueadora',sv:'fazer a mudança nos apps loja a loja, marcando o que já foi feito.',st:'an',p:'Loja a loja e app a app: o que tirar, renomear, incluir e mudar de preço, com o texto pronto para copiar e o tempo de cada tarefa. Inclui as perguntas novas dos combos e onde cada loja oferece menos extras que a rede.',se:'Espera o nome de quem sobe as mudanças nos apps. Os preços dos extras novos são de exemplo e esperam o ok da rede.',l:[['Baixar planilha','arquivos/planilha-implantacao-cardapio.xlsx',1]]},
- {t:'O que mais vende (curva ABC)',q:'Franqueadora',sv:'saber o que não pode faltar e o que pode sair.',st:'ok',p:'Cada item da Usina e da Mesh, do que mais fatura para o que menos fatura, em cada app, de outubro a novembro. Os A não podem faltar, os C são candidatos a sair. Na Usina, diz se o item fica ou sai no cardápio novo.',l:[['Baixar planilha','arquivos/curva-abc-itens.xlsx',1]]},
- {t:'Cardápio de hoje, registrado em 21/12',q:'Franqueadora',sv:'comparar o antes e o depois de cada loja em 30/01.',st:'ok',p:'O registro oficial do cardápio antes da mudança: preço, custo de cada lanche e quanto sobra, em cada app, para Usina e Mesh. Serve de prova de como a rede vendia antes do projeto.',l:[['Abrir','arquivos/cardapio-registrado-21dez.html',1]]},
- {t:'Custo por item',q:'Franqueadora',sv:'conferir o custo de cada lanche antes de mexer no preço.',st:'an',p:'Custo de cada lanche e combo da Usina e da Mesh, pela ficha técnica de 18/12.',se:'Turbo e duplos ainda com custo estimado.',l:[['Baixar planilha','arquivos/custo-por-item-dez26.xlsx',1]]}
-],
-operacao:[
- {t:'Tela de operação',q:'Franqueadora|Franqueado',sv:'ver toda semana atraso, cancelamento e o botão Pronto de cada loja.',st:'ok',p:'Escolha a loja e o mês: loja aberta, cancelamento, atraso, clique em Pronto, motoboy da loja x entregador do app, quem cancelou cada pedido, o horário de pico e as avaliações, com de quem é cada reclamação. A Usina Tijuca é o padrão da rede.',l:[['Abrir','../?rede=1',1]]},
- {t:'Funil da loja',q:'Franqueadora|Franqueado',sv:'entender por que a loja tem visita e não tem pedido.',st:'ok',p:'De cada 100 pessoas que entram na loja, quantas olham um lanche, põem na sacola e pedem, de setembro a dezembro (no iFood, até 15/12). No iFood é loja a loja, e a meta é passar a concorrência da própria loja (as lojas parecidas da região, segundo o iFood). No 99, o app só mostra o funil da marca inteira. Em dezembro, mostra também quanto cada loja gastou com anúncio no iFood.',l:[['Abrir','../funil/?loja=usina-tijuca',1]]},
- {t:'Avaliações dos clientes, tela interativa',q:'Franqueadora|Franqueado',sv:'responder as reclamações e achar o problema que mais se repete.',st:'ok',p:'Escolha o app (99, iFood ou os dois), a marca e a loja: nota mês a mês, reclamações, respondidas, preparo atrasado, de quem é a culpa e os comentários reais, que dá para filtrar por motivo.',l:[['Abrir','arquivos/avaliacoes-clientes.html?rede=1',1]]},
- {t:'Respostas prontas para avaliações',q:'Franqueado',sv:'responder toda nota de 1 a 3 em até 48 horas.',st:'ok',p:'Cole o que o cliente escreveu e o texto sai pronto para copiar, com o nome da loja. São 20 problemas, com duas versões cada, e o que conferir antes de enviar. O iFood dá cerca de 5 dias para responder e o 99 cerca de 7.',l:[['Abrir','../respostas/?rede=1',1]]},
- {t:'Avaliações dos clientes da rede',q:'Franqueadora',sv:'levar para a conversa com cada franqueado.',st:'ok',p:'O que o cliente reclama, de quem é a culpa (cozinha, motoboy, app ou rede), as 10 lojas lado a lado e uma página por loja.',l:[['PDF','arquivos/avaliacoes-rede.pdf',1]]}
-],
-dinheiro:[
- {t:'Plano de promoções por loja',q:'Franqueadora|Franqueado',sv:'decidir até quanto cada loja gasta em promoção, mês a mês.',st:'an',p:'Quanto cada loja investe hoje e em qual promoção, no 99 e no iFood: o que fica, o que ajusta e o que desliga, com a régua de cada app (99: 22% em janeiro, 18% em fevereiro e 15% em março; iFood: 15% em janeiro; os dois rumo a 7%) e o calendário de janeiro a abril (Carnaval e Páscoa no meio). Já com os números de 1 a 19/12 e novembro ao lado.',se:'Rascunho para a franqueadora revisar. Fecha em 09/01 e entra no ar nas lojas junto com o cardápio, em 16/01.',l:[['Abrir','arquivos/promocoes-investimento.html',1]]},
- {t:'Financeiro 99 e iFood',q:'Franqueadora|Franqueado',sv:'conferir quanto caiu na conta e achar o pedido que deu prejuízo.',st:'ok',p:'Uma tela com o botão 99 | iFood e a mesma loja escolhida. No 99, o franqueado importa a fatura e vê o fechamento do mês, os pedidos que deram prejuízo, a busca por número do pedido, a conferência com o banco e a simulação de promoção. No iFood, um pedido real linha a linha, o fechamento de novembro, as datas de depósito e como baixar o relatório.',se:'A fatura do 99 é lida no navegador e não sai do computador.',l:[['Abrir 99','../financeiro/',1],['Abrir iFood','../financeiro-ifood/',1]]},
- {t:'DRE da loja',q:'Franqueadora|Franqueado',sv:'saber se a loja deu lucro depois de pagar todas as contas.',st:'ok',p:'Escolha a loja. As vendas, as taxas, as promoções, a comida e o motoboy de novembro já estão preenchidos, da Usina e da Mesh, no 99 e no iFood. O franqueado completa as contas do mês, como aluguel, equipe e imposto, e vê o resultado, quanto a equipe vende e quantos pedidos por dia pagam as contas.',se:'O que o franqueado digita fica só no aparelho dele. Para mostrar à franqueadora, ele toca em Baixar em planilha e envia o arquivo.',l:[['Abrir','../dre/',1]]},
- {t:'Passo a passo do portal do 99',q:'Franqueado',sv:'fazer o dia a dia no portal sem precisar perguntar.',st:'ok',p:'As 10 tarefas do dia a dia no portal, clicáveis, com um número da própria loja: pausar, clicar Pronto, contestar, responder avaliação, baixar a fatura, conferir o repasse e mais.',l:[['Abrir','../guia/',1]]},
- {t:'Conferência do 99, setembro a novembro',q:'Franqueadora',sv:'bater a fatura do 99 com o depósito no banco.',st:'ok',p:'Para o time da franqueadora: o caminho do dinheiro e cada pedido contra o extrato, loja a loja.',l:[['Baixar planilha','arquivos/conferencia-99-set-nov.xlsx',1]]}
-],
-mais:[
- {t:'Quem compra no 99',q:'Franqueadora',sv:'pensar a promoção em quem volta, e não só no primeiro pedido.',st:'ok',p:'Seis perfis de cliente da Usina e da Mesh, de setembro a novembro: quem volta, quem só compra com promoção forte, quem sumiu. Mostra que desconto de 50% traz o primeiro pedido, mas não faz o cliente voltar mais.',se:'Só 99. No iFood o app não informa os itens de cada pedido.',l:[['Abrir','arquivos/quem-compra-99.html',1]]},
- {t:'Concorrência: amostra de Vila Valqueire',q:'Franqueadora',sv:'ver preço e promoção de quem está em volta da loja.',st:'an',p:'Quem está ao redor, preço, promoção e posição no app. É o modelo que vai para cada praça.',se:'A coleta das outras praças está em andamento.',l:[['Abrir','arquivos/concorrencia-vila-valqueire.html',1],['PDF','arquivos/concorrencia-vila-valqueire.pdf']]},
- {t:'O cardápio de cada loja antes do projeto',q:'Franqueadora',sv:'provar como estava cada loja antes do projeto.',st:'ok',p:'Como estava o cardápio de cada loja em 11/12, nos dois apps. É a foto do "antes".',l:[['Abrir','arquivos/antes/index.html',1]]},
- {t:'Proposta e apresentação de 17/12',q:'Franqueadora',sv:'lembrar o que foi contratado.',st:'ok',p:'O que foi contratado e o que foi apresentado aos franqueados.',l:[['PDF','arquivos/proposta-usina-mesh.pdf',1]]}
-]};
-const PR=[['Botafogo','botafogo'],['Campo Grande','campo-grande'],['Freguesia','freguesia'],['Méier','meier'],['Nilópolis','nilopolis'],['Nova Iguaçu','nova-iguacu'],['Recreio','recreio'],['Rio 2','rio-2'],['Tijuca','tijuca'],['Vila Valqueire','vila-valqueire']];
-const ST={ok:['ok2','Pronto'],an:['an','Em andamento']};
-const $=i=>document.getElementById(i);
-$('dec').innerHTML=D.map((d,i)=>`<article class="d"><span class="n">${i+1} de ${D.length}</span><h3>${d.t}</h3><p>${d.p}</p><p class="se"><b>Se ficar sem resposta:</b> ${d.se}</p>${d.q?`<span class="qd">${d.q}</span>`:''}</article>`).join('');
-$('comb').innerHTML=C.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('');
-Object.entries(P).forEach(([k,a])=>{$('pk-'+k).innerHTML=a.map(c=>`<article class="c"><span class="st ${ST[c.st][0]}">${ST[c.st][1]}</span><h3>${c.t}</h3><p>${c.p}</p>${c.se?`<p class="se">${c.se}</p>`:''}${c.q?`<p class="pq">${c.q.split('|').map(x=>`<span class="qu ${x==='Franqueado'?'fq':''}">${x}</span>`).join('')}Serve para ${c.sv}</p>`:''}<div class="bt">${c.l.map(([t,h,p])=>`<a class="${p?'p':''}" href="${h}" target="_blank" rel="noopener">${t}</a>`).join('')}</div></article>`).join('')});
-$('pr').innerHTML=PR.map(([n,s])=>`<div><b>${n}</b><a class="p" href="../${s}/" target="_blank" rel="noopener">Link da praça</a><a href="../docs/avaliacoes-${s}.pdf" target="_blank" rel="noopener">PDF: avaliações</a></div>`).join('');
-}
-</script>
-</body>
-</html>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="light"><title>Área da franqueadora</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;font:400 16px/1.5 Poppins,system-ui,sans-serif;background:#FFF6E3;color:#1E1D19;color-scheme:light}
+main{background:#fff;border-radius:18px;border-top:6px solid #CD1517;padding:28px 24px;width:100%;max-width:420px;box-shadow:0 2px 10px rgba(0,0,0,.07)}h1{margin:0 0 6px;font-size:24px;line-height:1.2;font-weight:800;overflow-wrap:anywhere}p{margin:0 0 18px;color:#5f5746}
+label{font-weight:600;font-size:14px}input[type=text],input[type=password]{width:100%;font:inherit;padding:13px 14px;margin:6px 0 10px;border:2px solid #FCE5B3;border-radius:12px;background:#FFFBF2;color:#1E1D19}input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #1E1D19;outline-offset:2px}
+.l{display:flex;gap:8px;align-items:center;font-weight:400;margin-bottom:16px}.l input{width:18px;height:18px;accent-color:#CD1517}button,.bt{display:block;width:100%;font:600 16px Poppins,sans-serif;padding:14px;border:0;border-radius:12px;background:#CD1517;color:#FCE5B3;cursor:pointer;text-align:center;text-decoration:none;margin-bottom:10px}button:disabled{opacity:.6}.bt.b{background:#FCE5B3;color:#CD1517}
+#er{color:#B01012;font-weight:600;margin:0 0 12px}.f{border-top:1px solid #F1E4C6;margin:18px 0 0;padding-top:16px;font-size:14px}.f a{color:#CD1517;font-weight:600}</style></head>
+<body><main id="ab"><p style="margin:0">Abrindo…</p></main>
+<main id="pt" hidden><h1>Área da franqueadora</h1><p>O histórico da rede e o detalhe das promoções abrem com senha.</p>
+<form id="fo"><label for="se">Senha</label><input id="se" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required><label class="l"><input type="checkbox" id="ve">Mostrar a senha</label><label class="l"><input type="checkbox" id="le" checked>Lembrar neste aparelho</label><p id="er" role="alert" hidden></p><button id="ok">Abrir</button></form>
+<p class="f">É franqueado? <a id="fr" href="/operacao/pracas/" target="_top">Abra a página da sua praça</a>. Ela não pede senha.</p></main>
+<main id="aq" hidden><h1 id="nm"></h1><p>Arquivo pronto.</p><a class="bt" id="av" target="_blank" rel="noopener">Abrir</a><a class="bt b" id="bx">Baixar</a></main>
+<script type="text/plain" id="d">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</script>
+<script>(function(){
+var SAL='3pPF0OtG7x0vxrYSVFeQqw==',IT=600000,ARQ=false,PROVA='e+93yeD+oolLMVALOQdckyMRVwz9tTU4VSquFR6z',NK='uf_chave',$=function(i){return document.getElementById(i)};
+var b64=function(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})},h64=function(b){return btoa(String.fromCharCode.apply(null,new Uint8Array(b)))};
+var so=function(i){['ab','pt','aq'].forEach(function(x){$(x).hidden=x!==i})};
+var PR=['botafogo','campo-grande','freguesia','meier','nilopolis','nova-iguacu','recreio','rio-2','tijuca','vila-valqueire'];
+var lj=(new URLSearchParams(location.search).get('loja')||'').toLowerCase(),q=PR.filter(function(p){return lj===p||lj.endsWith('-'+p)})[0]||PR.filter(function(p){return location.pathname.indexOf('/rede/'+p+'/')>0})[0];
+if(q)$('fr').href='/operacao/'+q+'/'+(/^mesh/.test(lj)?'#marca=mesh':'');
+function ler(){try{return localStorage.getItem(NK)||sessionStorage.getItem(NK)}catch(e){return null}}
+function guarda(v){try{($('le').checked?localStorage:sessionStorage).setItem(NK,v)}catch(e){}}
+function apaga(){try{localStorage.removeItem(NK);sessionStorage.removeItem(NK)}catch(e){}}
+async function chave(raw){return crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt'])}
+async function deriva(s){var k=await crypto.subtle.importKey('raw',new TextEncoder().encode(s.normalize('NFC')),'PBKDF2',false,['deriveBits']);return crypto.subtle.deriveBits({name:'PBKDF2',salt:b64(SAL),iterations:IT,hash:'SHA-256'},k,256)}
+async function abre(raw,u){return crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},await chave(raw),u.slice(12))}
+async function mostra(raw){
+ if(!ARQ){var z=await abre(raw,b64($('d').textContent.trim()));var t=await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text();document.open();document.write(t);document.close();return}
+ var f=new URLSearchParams(location.search).get('f')||'';if(!/^(docs|projeto\/arquivos)\/[\w-]+\.(pdf|xlsx)$/.test(f))throw new Error('arquivo');
+ var r=await fetch('/operacao/'+f+'.enc');if(!r.ok)throw new Error('arquivo');
+ var p=await abre(raw,new Uint8Array(await r.arrayBuffer())),pdf=/pdf$/.test(f),n=f.split('/').pop(),u=URL.createObjectURL(new Blob([p],{type:pdf?'application/pdf':'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+ document.title=n;$('nm').textContent=n;$('bx').href=u;$('bx').download=n;$('av').href=u;$('av').hidden=!pdf;so('aq')}
+function erro(e){return e&&e.message==='arquivo'?'Este arquivo não existe mais. Volte para a sala do projeto.':'Este navegador é antigo demais para abrir a página. Atualize o navegador ou use o computador.'}
+function falha(e){so('pt');$('er').textContent=erro(e);$('er').hidden=false}
+async function certa(raw){try{await abre(raw,b64(PROVA));return true}catch(e){return false}}
+$('ve').onchange=function(){$('se').type=this.checked?'text':'password'};
+$('fo').onsubmit=async function(e){e.preventDefault();var b=$('ok');b.disabled=true;b.textContent='Conferindo…';$('er').hidden=true;
+ try{var raw=await deriva($('se').value.trim().toLowerCase());if(await certa(raw)){guarda(h64(raw));await mostra(raw)}else{$('er').textContent='Senha errada. Confira e tente de novo.';$('er').hidden=false;$('se').select()}}catch(x){falha(x)}
+ b.disabled=false;b.textContent='Abrir'};
+(async function(){var k=ler();if(!k){so('pt');return}
+ try{var raw=b64(k);if(!(await certa(raw))){apaga();so('pt');return}await mostra(raw)}catch(x){falha(x)}})();
+})()</script></body></html>

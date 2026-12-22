@@ -28,9 +28,9 @@
    var sel=document.getElementById('s-loja');
    if(PR.indexOf(sl)<0&&sel&&sel.value){sl=nm(sel.value);if(PR.indexOf(sl)<0&&sel.selectedIndex>=0)sl=nm(sel.options[sel.selectedIndex].text)}
    var mk=(document.body.classList.contains('mesh')||/^mesh-/.test(p))?'mesh':'usina';
-   return PR.indexOf(sl)>=0?'/operacao/'+sl+'/#marca='+mk:'/operacao/pracas/'};
+   return PR.indexOf(sl)>=0?(window.__sala?'/operacao/rede/':'/operacao/')+sl+'/#marca='+mk:(window.__sala?'/operacao/projeto/':'/operacao/pracas/')};
   b.href=go();b.addEventListener('click',function(){b.href=go()});
-  if(!new URLSearchParams(location.search).get('loja')&&!document.getElementById('s-loja'))b.textContent='‹ Todas as praças';
+  if(!new URLSearchParams(location.search).get('loja')&&!document.getElementById('s-loja'))b.textContent=window.__sala?'‹ Sala do projeto':'‹ Todas as praças';
   var rf='';try{rf=document.referrer?new URL(document.referrer):''}catch(e){}
   if(rf&&rf.host===location.host&&/\/operacao\/projeto\//.test(rf.pathname)){b.textContent='‹ Sala do projeto';go=function(){return rf.pathname+rf.hash};b.href=go()}
   w.insertBefore(b,top);
