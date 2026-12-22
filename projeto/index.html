@@ -269,7 +269,7 @@ const D=[
  {t:'Quem é o dono do projeto na rede',p:'Uma pessoa que recebe o status toda sexta, destrava o que parar e aprova qualquer mudança de escopo.',se:'Sem dono, cada pendência depende de uma conversa diferente e demora mais para fechar.',q:'Até 23/12'},
  {t:'Quantas pessoas vão ser treinadas',p:'Quem do time da franqueadora vai atender os franqueados no dia a dia e participar da capacitação (repasse do 99, telas e rotina), com nome e função de cada um.',se:'Sem essa resposta, a capacitação não tem formato nem data, e a rotina com o franqueado de 23/01 escorrega.',q:'Até 23/12'},
  {t:'Fichas do Cheeseburger e do Bacontime duplos',p:'As duas fichas que faltaram no arquivo de 18/12.',se:'Por enquanto o custo é estimado (simples mais uma carne). O preço sugerido dos duplos fica como provisório.',q:'Até 23/12'},
- {t:'Custos fixos por loja',p:'Aluguel, mão de obra e royalties de cada loja, para montar o resultado do mês por loja.',se:'Sem esses números, o resultado por loja sai da entrega. O resto do projeto não depende dele.',q:'Até 30/12'}
+ {t:'Contas de cada loja no DRE',p:'Cada franqueado preenche as contas da própria loja no <a href="../dre/" target="_blank" rel="noopener">DRE</a>: aluguel, equipe, royalties, imposto e as outras.',se:'O DRE mostra quanto sobrou para pagar as contas, mas não diz se a loja deu lucro. O resto do projeto não depende disso.',q:''}
 ];
 const C=[
  ['Um cardápio só para toda a rede, com o mesmo preço no 99 e no iFood.*<small style="display:block;color:var(--mut);font-size:13px;margin-top:4px">*Os itens são os mesmos nos dois apps. No 99, o preço precisa ser menor: onde o preço de hoje no iFood já é maior que o sugerido, o iFood fica com o de hoje (ex.: Bacontime, Trem Arretado e Termo Salad).</small>','15/12'],
@@ -314,7 +314,7 @@ mais:[
 const PR=[['Botafogo','botafogo'],['Campo Grande','campo-grande'],['Freguesia','freguesia'],['Méier','meier'],['Nilópolis','nilopolis'],['Nova Iguaçu','nova-iguacu'],['Recreio','recreio'],['Rio 2','rio-2'],['Tijuca','tijuca'],['Vila Valqueire','vila-valqueire']];
 const ST={ok:['ok2','Pronto'],an:['an','Em andamento']};
 const $=i=>document.getElementById(i);
-$('dec').innerHTML=D.map((d,i)=>`<article class="d"><span class="n">${i+1} de ${D.length}</span><h3>${d.t}</h3><p>${d.p}</p><p class="se"><b>Se ficar sem resposta:</b> ${d.se}</p><span class="qd">${d.q}</span></article>`).join('');
+$('dec').innerHTML=D.map((d,i)=>`<article class="d"><span class="n">${i+1} de ${D.length}</span><h3>${d.t}</h3><p>${d.p}</p><p class="se"><b>Se ficar sem resposta:</b> ${d.se}</p>${d.q?`<span class="qd">${d.q}</span>`:''}</article>`).join('');
 $('comb').innerHTML=C.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('');
 Object.entries(P).forEach(([k,a])=>{$('pk-'+k).innerHTML=a.map(c=>`<article class="c"><span class="st ${ST[c.st][0]}">${ST[c.st][1]}</span><h3>${c.t}</h3><p>${c.p}</p>${c.se?`<p class="se">${c.se}</p>`:''}${c.q?`<p class="pq">${c.q.split('|').map(x=>`<span class="qu ${x==='Franqueado'?'fq':''}">${x}</span>`).join('')}Serve para ${c.sv}</p>`:''}<div class="bt">${c.l.map(([t,h,p])=>`<a class="${p?'p':''}" href="${h}" target="_blank" rel="noopener">${t}</a>`).join('')}</div></article>`).join('')});
 $('pr').innerHTML=PR.map(([n,s])=>`<div><b>${n}</b><a class="p" href="../${s}/" target="_blank" rel="noopener">Link da praça</a><a href="../docs/avaliacoes-${s}.pdf" target="_blank" rel="noopener">PDF: avaliações</a></div>`).join('');
