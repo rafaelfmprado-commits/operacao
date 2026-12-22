@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Como fazer no portal da 99 · Nilópolis</title>
+<title>Como fazer no portal · 99 e iFood · Nilópolis</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
 <style>
@@ -147,6 +147,15 @@ body.mesh .bw .tr i{background:#1E1D19}
 .cv .pr{font-weight:700}.cv .pr s{color:var(--pm);font-weight:500;margin-left:6px}
 .nc{font-size:13px;color:var(--mute)}
 svg text{font-family:Poppins,sans-serif}
+.rg label span:last-child{white-space:nowrap}@media(max-width:560px){.mock.if .mw aside{padding-inline:4px}.mock.if .mi{font-size:10px;padding-inline:5px}.mock.if .mi.sub{padding-left:10px;font-size:10px}}
+/* prints reais do iFood */
+.prv{position:relative;overflow:hidden;background:#f4f4f4}.prv img{position:absolute;max-width:none;height:auto;display:block}
+.prv .alvo{position:absolute;border-radius:8px}.prv .alvo.on{box-shadow:0 0 0 3px var(--warn),0 0 0 7px color-mix(in srgb,var(--warn) 45%,transparent),0 0 0 2000px rgba(30,29,25,.24)}
+.prv .alvo.on::after{width:26px;height:26px;line-height:26px;top:calc(50% - 13px);right:-36px;font-size:14px}.prv .alvo.dn.on::after{top:-17px;right:8px}
+.prm{display:grid;grid-template-columns:96px auto;gap:12px;align-items:center;justify-content:start;width:100%;border:0;border-top:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 12px;font-weight:600;font-size:14px;text-align:left;cursor:pointer}
+.prm.op{grid-template-columns:minmax(0,1fr)}.prt{position:relative;display:block;border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}.prt img{display:block;width:100%}.prt i{position:absolute;box-shadow:0 0 0 2px var(--warn);background:rgba(255,194,75,.35);border-radius:2px}
+.prg{margin:18px;border:2px dashed var(--line);border-radius:14px;min-height:260px;display:grid;place-content:center;gap:6px;text-align:center;padding:24px;font-size:15px}.prg b{font-size:18px}
+.semif{background:var(--card);border-left:5px solid var(--warn);border-radius:14px;padding:14px 18px;font-size:15px}
 /* rotina de reembolso */
 .ro{display:grid;gap:8px}.ro label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:start;background:var(--soft);border-radius:14px;padding:12px 14px;cursor:pointer;font-size:15px}.ro input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--ok)}.ro small{display:block;color:var(--mute);font-size:13.5px}
 .ex{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ex div{border-radius:14px;padding:12px 14px;background:var(--soft)}.ex small,.ex span{display:block;font-size:13px;color:var(--mute)}.ex strong{font-size:26px;line-height:1.2;font-weight:800}.ex .r strong{color:var(--bad)}@media(max-width:420px){.ex strong{font-size:22px}}
@@ -158,14 +167,15 @@ svg text{font-family:Poppins,sans-serif}
  <div class="top"><div class="logo" id="logo"></div>
   <div class="ctrls"><div class="sel"><label for="s-loja">Loja</label><select id="s-loja"></select></div>
   <div class="sel"><label>Marca</label><div class="seg" role="group" aria-label="Marca"><button id="b-usina" aria-pressed="true">Usina</button><button id="b-mesh" aria-pressed="false">Mesh</button></div></div></div></div>
- <p class="tg">Só 99 · não vale para o iFood</p>
- <h1>Como fazer no portal da 99</h1>
- <p>As 10 tarefas que a loja faz no portal da 99, passo a passo. Escolha a tarefa, clique nos passos (ou onde está piscando na tela) e veja, logo acima, o número da sua loja que mostra por que aquilo importa.</p>
+ <div class="seg" role="group" aria-label="App" style="margin-top:12px"><button id="a-99" aria-pressed="true">99</button><button id="a-if" aria-pressed="false">iFood</button></div>
+ <h1 id="h-t">Como fazer no portal da 99</h1>
+ <p id="h-p">As 10 tarefas que a loja faz no portal da 99, passo a passo. Escolha a tarefa, clique nos passos (ou onde está piscando na tela) e veja, logo acima, o número da sua loja que mostra por que aquilo importa.</p>
  <div class="prog"><span id="pg-t"></span><div class="tr"><i id="pg-b"></i></div></div>
 </div></header>
 <main class="band"><div class="wrap grid">
  <nav class="menu" aria-label="Tarefas" id="menu"></nav>
  <section class="det" aria-live="polite">
+  <div class="semif" id="semif" hidden></div>
   <div class="dt"><h2 id="t-t"></h2><p id="t-p"></p><div class="path" id="t-path"></div></div>
   <div class="hero" id="hero"></div>
   <div class="play">
@@ -175,7 +185,7 @@ svg text{font-family:Poppins,sans-serif}
   <div class="tool" id="tool"></div>
   <div class="warnb" id="warn"></div>
   <div class="done"><label><input type="checkbox" id="dn"> Já sei fazer esta tarefa</label><button class="nx" id="nt">Próxima tarefa →</button></div>
-  <p class="nc">As telas são desenhos simplificados do portal e do app da 99, com os mesmos nomes de menus e botões. Se a 99 mudar algum nome, o caminho continua o mesmo. Números da loja: pedidos do 99 de 1 a 16/12/2026 e configuração lida em 11/12.</p>
+  <p class="nc" id="nc">As telas são desenhos simplificados do portal e do app da 99, com os mesmos nomes de menus e botões. Se a 99 mudar algum nome, o caminho continua o mesmo. Números da loja: pedidos do 99 de 1 a 16/12/2026 e configuração lida em 11/12.</p>
  </section>
 </div></main>
 <script>
@@ -198,7 +208,7 @@ function web(act,inner,sub){return `<div class="mock"><div class="bar"><i></i><i
 function app(o,inner,st,bg){st=st||{t:'Aberto',c:'#2F8F5B'};return `<div class="mock app"><div class="ah"><div class="burg ${bg?'hs" data-s="1':''}"><i></i><i></i><i></i></div><b>${esc(nm(o))}</b><span class="st" style="background:${st.c}">${st.t}</span></div><div class="ab">${inner}</div></div>`}
 const ORD=(n,it,t,x)=>`<div class="od ${x||''}"><div style="display:flex;justify-content:space-between"><b>#${n}</b><span style="color:#B6BAC2">${t}</span></div><span style="color:#B6BAC2">${it}</span></div>`;
 /* ================= TAREFAS ================= */
-const T=[
+let T=[
 /* 1 */{g:'Todo dia',t:'Abrir e pausar a loja',f:'No app Restaurantes, no tablet ou celular da loja',
  p:'Pausar serve para segurar pedidos por alguns minutos quando a cozinha travou ou faltou motoboy. Fechar é para o resto do dia. Toda pausa conta como tempo fora do ar.',
  path:['App Restaurantes','☰ menu','Pausar novos pedidos'],
@@ -453,11 +463,222 @@ const T=[
   A.forEach((a,i)=>document.getElementById('ar'+i).oninput=f);f()},
  warn:['Prazo de cada faixa = tempo real do motoboy, não o desejado. Faixa com prazo curto demais vira atraso.','Área de entrega própria grande demais com poucos motoboys é a origem dos cancelamentos por longa espera vistos em dezembro.','Mudança de modelo de entrega (loja ou 99) é decisão da rede. Combine antes.']}
 ];
+const slg=o=>(o.b+'-'+o.p).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ /g,'-');
+/* ================= TAREFAS DO IFOOD (22/12/2026) =================
+   Caminhos lidos no Portal do Parceiro em 22/12/2026, só leitura. Gestor de Pedidos: guias oficiais do iFood (blog-parceiros).
+   Sem histórico e sem número de rede: a tela é do franqueado. */
+/* Telas: prints reais do Portal (22/12/2026), tratados por prints.py. Medidas no quadro original, 1504 x 812.
+   m:[print, x, y, largura, altura do alvo, topo mínimo do recorte]  |  g:'o que o print do Gestor vai mostrar' */
+const PIF='/operacao/ux/ifood/',PW=1504,PH=812,cel=matchMedia('(max-width:560px)');
+cel.addEventListener('change',()=>{if(S.app==='if')step()});
+function tela(p,n){
+ if(p.g)return `<div class="mock pr"><div class="bar"><i></i><i></i><i></i><span>Gestor de Pedidos</span></div><div class="prg hs" data-s="${n}"><b>Falta o print desta tela</b><span>${p.g}</span></div></div>`;
+ const [k,x,y,w,h,y0]=p.m,cw=cel.matches?430:690,ch=cel.matches?400:455;
+ const pr=(v,t,max)=>Math.max(0,Math.min(v,max-t));
+ const cx=w>1200?(PW-cw)/2:w+36>cw?pr(x-18,cw,PW):pr(x+w/2-cw/2,cw,PW),cy=Math.max(y0||0,h+36>ch?pr(y-18,ch,PH):pr(y+h/2-ch/2,ch,PH));
+ const c=(v,t)=>(100*v/t).toFixed(2)+'%';
+ const box=(a,b,W,H,cls)=>`<div class="${cls}${x+w-a>W-48?' dn':''}" ${cls==='alvo hs'?`data-s="${n}"`:''} style="left:${c(Math.max(x-a,6),W)};top:${c(y-b,H)};width:${c(Math.min(w,a+W-x-4,W-12),W)};height:${c(Math.min(h,b+H-y-4),H)}"></div>`;
+ return `<div class="mock pr"><div class="bar"><i></i><i></i><i></i><span>${p.u||'portal.ifood.com.br'}</span></div>
+ <div class="prv" style="aspect-ratio:${cw}/${ch}"><img src="${PIF}${k}.webp" alt="" style="width:${c(PW,cw)};left:${c(-cx,cw)};top:${c(-cy,ch)}">${box(cx,cy,cw,ch,'alvo hs')}</div>
+ <button class="prm" aria-expanded="false" onclick="const a=this.classList.toggle('op');this.setAttribute('aria-expanded',a);this.lastElementChild.textContent=a?'Fechar a tela inteira':'Ver a tela inteira'"><span class="prt"><img src="${PIF}${k}.webp" alt=""><i style="left:${c(x,PW)};top:${c(y,PH)};width:${c(w,PW)};height:${c(h,PH)}"></i></span><span>Ver a tela inteira</span></button></div>`}
+const pill=(id,L)=>`<div class="chips" id="${id}">${L.map((x,i)=>`<button data-i="${i}" aria-pressed="${i===0}">${x}</button>`).join('')}</div>`;
+function pick(id,fn){const B=[...document.querySelectorAll('#'+id+' button')];B.forEach((b,i)=>b.onclick=()=>{B.forEach(x=>x.setAttribute('aria-pressed',x===b));fn(i)});fn(0)}
+const vd=(id,c,h)=>{const e=document.getElementById(id);e.className='vd '+c;e.innerHTML=h};
+const numb=v=>parseFloat(String(v||'0').replace(/\./g,'').replace(',','.'))||0;
+const TIF=[
+/* 1 */{g:'Todo dia',t:'Abrir e pausar a loja',f:'No Gestor de Pedidos e no Portal, em Configurações › Horários',
+ p:'Imprevisto de hoje se resolve no Gestor de Pedidos. Folga, feriado ou férias se programa antes, no Portal.',
+ path:['Portal','Configurações','Horários','Pausas e feriados'],
+ hero:o=>({c:'',v:'24 horas',l:'Até aqui, feche pelo Gestor',x:'Para ficar fechado mais que isso, crie uma pausa programada no Portal. A loja reabre sozinha quando a pausa termina.'}),
+ steps:[
+  {t:'Clique no <b>nome da loja</b>, no alto do Portal.',s:'Aparece se ela está aberta ou fechada. Confira se é a loja certa.',c:'Verde: a loja está recebendo pedido.',m:['loja',80,4,220,30]},
+  {t:'Imprevisto agora? No <b>Gestor de Pedidos</b>, clique nas lojas, no alto, e na <b>seta</b> da sua loja.',s:'',c:'A seta fica ao lado de Loja aberta.',u:'gestordepedidos.ifood.com.br',m:['gslista',554,319,28,30]},
+  {t:'Clique em <b>Fechar loja</b> e diga o motivo e o tempo.',s:'Os pedidos que já entraram continuam. Termine e entregue.',c:'Fechamento curto, para imprevisto.',u:'gestordepedidos.ifood.com.br',m:['gsfechar',445,444,137,54]},
+  {t:'Folga ou feriado? No Portal, clique em <b>Configurações</b>.',s:'',c:'Fica embaixo, à esquerda.',m:['inicio',8,750,174,27]},
+  {t:'Clique em <b>Horários</b>.',s:'',c:'Configurações abre um segundo menu.',m:['config',203,129,132,26]},
+  {t:'Abra a aba <b>Pausas e feriados</b>.',s:'Para Natal e Ano-Novo, use Editar feriado, na faixa preta.',c:'A aba ao lado de Horários.',m:['horarios',484,203,112,33]},
+  {t:'Clique em <b>Criar pausa</b>.',s:'',c:'As pausas que você já criou aparecem nesta coluna.',m:['pausas',330,675,238,33]},
+  {t:'Dê um nome e diga quando <b>começa</b> e quando <b>termina</b>.',s:'',c:'Dia e hora do começo e do fim.',m:['pausanova',332,240,236,182]},
+  {t:'Clique em <b>Salvar</b>.',s:'Depois confira se ela apareceu na lista de Pausas.',c:'O botão liga quando tudo está preenchido.',m:['pausanova',332,675,238,33]}],
+ tool:o=>`<h3>O que fazer agora?</h3><p class="sub">Toque no que está acontecendo na loja.</p>${pill('i1',['A cozinha travou','Faltou motoboy','Acabou um produto','Vou folgar','O horário mudou'])}<div class="vd" id="i1-o"></div>`,
+ init:o=>{const R=[['warn','Feche por 15 ou 30 minutos no Gestor','Termine o que já entrou e reabra. Se isso se repete todo sábado, crie um tempo de preparo maior para esse horário (tarefa 8).'],
+  ['warn','Primeiro tente a Entrega Sob Demanda','Dentro do pedido, no Gestor, dá para chamar um entregador do iFood. O valor do frete aparece antes de confirmar. Se não tiver entregador, feche por alguns minutos.'],
+  ['ok','Não feche a loja. Pause só o produto','A loja continua vendendo o resto do cardápio. O caminho está na tarefa 9.'],
+  ['ok','Crie uma pausa programada hoje mesmo','Portal › Configurações › Horários › Pausas e feriados. Não deixe para o dia: loja aberta sem ninguém para aceitar vira pedido cancelado.'],
+  ['ok','Mude o horário, não use pausa','Portal › Configurações › Horários › Editar todos os horários. Combine antes com a franqueadora.']];pick('i1',i=>vd('i1-o',R[i][0],`<b>${R[i][1]}</b>${R[i][2]}`))},
+ warn:['Usina e Mesh são duas lojas no portal. Se a cozinha travou, feche as duas.','Confira o nome da loja no alto do Portal antes de mudar qualquer coisa.','Muitos pedidos ignorados ou cancelados podem fazer o iFood fechar a loja por um tempo.']},
+/* 2 */{g:'Todo dia',t:'Avisar Pronto e despachar',f:'No Gestor de Pedidos, em cada pedido',
+ p:'O botão certo depende de quem entrega. Entregador do iFood: avise que ficou pronto. Motoboy da loja: despache quando ele sair.',
+ path:['Gestor de Pedidos','abrir o pedido','Avisar Pedido Pronto ou Despachar pedido'],
+ hero:o=>({c:'warn',v:'5 min',l:'Para aceitar um pedido novo',x:'Passou disso, o iFood cancela sozinho. O aceite automático, nas configurações do Gestor, resolve.'}),
+ steps:[
+  {t:'Pedido novo: clique em <b>Aceitar</b>.',s:'A barra vermelha do botão é o tempo que resta.',c:'O pedido novo toca e aparece na coluna Aceitar.',u:'gestordepedidos.ifood.com.br',m:['gsnovo',115,212,106,30]},
+  {t:'Clique no pedido e veja <b>quem entrega</b>.',s:'Isso decide o próximo botão.',c:'Entrega própria é o seu motoboy. Entrega parceira é a do iFood.',u:'gestordepedidos.ifood.com.br',m:['gspedido',1305,454,110,25]},
+  {t:'Entregador do iFood: saco fechado, clique em <b>Avisar Pedido Pronto</b> e confirme.',s:'O botão fica embaixo, dentro do pedido. É esse aviso que chama o entregador na hora certa.',c:'Depois do aviso, o pedido fica na coluna Pronto.',u:'gestordepedidos.ifood.com.br',m:['gspedido',520,126,416,184]},
+  {t:'Motoboy da loja: clique em <b>Despachar pedido</b> quando ele sair.',s:'Se aparecer o aviso de que o pedido poderá atrasar, clique em Pedido despachado só se ele já saiu.',c:'Este aviso aparece quando a loja demora a despachar.',u:'gestordepedidos.ifood.com.br',m:['gsnovo',1232,254,162,35]},
+  {t:'Na porta, o motoboy abre o link de confirmação no celular e toca em <b>Cheguei no local</b>.',s:'Endereço: confirmacao-entrega-propria.ifood.com.br. Salve na tela inicial do celular dele.',c:'Não precisa de senha.',u:'confirmacao-entrega-propria.ifood.com.br',m:['motochegou',46,674,1412,54]},
+  {t:'Digita o <b>localizador</b> da comanda, com 8 números, e depois o <b>código de entrega</b> que o cliente informa.',s:'Sem o código, se o cliente disser que não recebeu, a loja perde o direito de contestar.',c:'O código é a sua prova de que o pedido chegou.',u:'confirmacao-entrega-propria.ifood.com.br',m:['motolocal',580,515,344,64]}],
+ tool:o=>`<h3>Qual botão, em que hora?</h3>${pill('i2',['Entregador do iFood','Motoboy da loja'])}<div class="ro" id="i2-l"></div><div class="vd" id="i2-o"></div>`,
+ init:o=>{const R=[[['Saco fechado e lacrado','Clique em Avisar Pedido Pronto'],['O entregador chegou','Confira o número do pedido antes de entregar']],[['Saco fechado e lacrado','Ainda não clique: espere o motoboy'],['Motoboy saindo pela porta','Clique em Despachar pedido'],['Cliente recebeu','Motoboy digita o código de 4 números']]];
+  const M=[['bad','<b>Clicou antes da hora?</b>O entregador chega cedo e fica esperando no balcão. O iFood também aprende errado o tempo da sua cozinha.'],['bad','<b>Despachou com o saco ainda na loja?</b>O cliente vê "saiu para entrega", espera e reclama. Atraso na entrega da loja não dá para contestar.']];
+  pick('i2',i=>{document.getElementById('i2-l').innerHTML=R[i].map(x=>`<div class="vd"><b>${x[0]}</b>${x[1]}</div>`).join('');vd('i2-o',...M[i])})},
+ warn:['Use o botão em todos os pedidos, não só no movimento forte.','Pedido vai atrasar? Fale com o cliente pelo chat antes de ele reclamar.']},
+/* 3 */{g:'Todo dia',t:'Reclamação e contestação',f:'No Gestor na hora; depois em Pedidos › Cancelados',
+ p:'Primeiro responda a reclamação no Gestor. Se mesmo assim o iFood cancelar, conteste no Portal.',
+ path:['Portal','Pedidos','Cancelados','abrir o pedido','Contestar cancelamento'],
+ hero:o=>({c:'bad',v:'7 dias',l:'Para contestar, e uma vez só',x:'Conta da data do cancelamento. O iFood não analisa duas vezes o mesmo pedido. Se a loja aceitou o cancelamento ou não respondeu, não dá para contestar.'}),
+ steps:[
+  {t:'Chegou reclamação no Gestor? <b>Responda em até 5 minutos</b>.',s:'Sem resposta no tempo, o iFood cancela o pedido. Depois da entrega ele dá alguns minutos a mais, mas não conte com eles.',c:'A reclamação chega no chat do pedido.',u:'gestordepedidos.ifood.com.br',m:['gsreclama',1008,144,334,180]},
+  {t:'Escolha a resposta. Atrasou? <b>Propor novo tempo de entrega</b>.',s:'Veio item errado ou faltando? Veja a foto e escolha negociar, discordar ou aceitar. Faltou só a bebida? Ofereça só o valor da bebida, um cupom ou o reenvio.',c:'Neste exemplo, o cliente reclamou de atraso.',u:'gestordepedidos.ifood.com.br',m:['gsreclama',1008,324,334,42]},
+  {t:'Uma vez por dia, no Portal, clique em <b>Pedidos</b>.',s:'',c:'É o segundo item do menu.',m:['inicio',8,72,174,27]},
+  {t:'Filtre os <b>Cancelados</b>.',s:'Olhe também Cancelamento parcial.',c:'Cancelado de hoje, conferido hoje.',m:['cancelados',596,361,86,34]},
+  {t:'Clique no pedido para abrir.',s:'',c:'A seta no fim da linha também abre.',m:['cancelados',370,545,948,37]},
+  {t:'Procure o aviso <b>Este cancelamento é contestável</b>.',s:'Se não der para contestar, um aviso amarelo explica o motivo.',c:'Com este aviso preto, ainda dá tempo.',m:['pedido',924,284,540,140,252]},
+  {t:'Clique em <b>Expandir histórico</b> e leia o que aconteceu.',s:'Ali aparece quem cancelou e o motivo.',c:'Leia antes de contestar.',m:['pedido',1130,539,126,25,252]},
+  {t:'Tem razão? Clique em <b>Contestar cancelamento</b>.',s:'A conversa é por chat e a análise leva de 10 a 30 minutos. A foto é opcional, mas mande: lanche pronto ao lado da comanda.',c:'Você tem uma chance por pedido. Capriche.',m:['pedido',1344,761,136,32,252]}],
+ tool:o=>`<h3>Dá para contestar este cancelamento?</h3><p class="sub">Regras da política de cancelamento do iFood, lida em 22/12/2026.</p><div class="f2"><div class="fld"><label for="i3a">O que aconteceu</label><select id="i3a"></select></div><div class="fld"><label for="i3b">Quando foi cancelado</label><select id="i3b"><option value="0">Nos últimos 7 dias</option><option value="1">Há mais de 7 dias</option></select></div></div><div class="vd" id="i3-o"></div>`,
+ init:o=>{const R=[['Item errado ou danificado, a loja discordou e o iFood cancelou',1,'Mande foto do pedido pronto ao lado da comanda e explique como confere o saco.'],
+  ['Cliente disse que estava impróprio, a loja discordou e o iFood cancelou',1,'Explique como o lanche é feito e guardado. Temperatura, sabor e tamanho da porção não são motivo aceito para cancelar.'],
+  ['O entregador do iFood cancelou (loja fechada, endereço errado, pedido não pronto)',1,'Mostre que a loja estava aberta e o pedido, pronto.'],
+  ['A loja cancelou porque não achou o cliente',1,'Guarde o print do chat e das ligações.'],
+  ['A loja aceitou o cancelamento',0,'Quem aceita não contesta. Da próxima vez, negocie só o valor do item.'],
+  ['A loja não respondeu a reclamação',0,'Deixe o som do Gestor ligado e combine quem responde em cada turno.'],
+  ['Atrasou na entrega do motoboy da loja',0,'Avise o cliente pelo chat e aumente o prazo da área nos dias cheios (tarefa 10).'],
+  ['Cliente diz que não recebeu e o motoboy não pegou o código',0,'O código de 4 números é a única prova. Combine isso com todos os motoboys.'],
+  ['A loja cancelou por falta de produto ou problema na cozinha',0,'Pause o produto antes de acabar (tarefa 9).']];
+  const a=document.getElementById('i3a'),b=document.getElementById('i3b');a.innerHTML=R.map((x,i)=>`<option value="${i}">${x[0]}</option>`).join('');
+  const f=()=>{const x=R[+a.value];if(b.value==='1')vd('i3-o','bad','<b>Não dá mais. O prazo é de 7 dias</b>Confira a lista de Cancelados todo dia para não perder o próximo.');else vd('i3-o',x[1]?'ok':'bad',`<b>${x[1]?'Pode contestar':'Não dá para contestar'}</b>${x[2]}`)};a.onchange=b.onchange=f;f()},
+ warn:['Não cancele porque o cliente ou o motoboy pediu. Conta como cancelamento da loja, sem direito a contestar.','O cliente tem até 48 horas depois da entrega para reclamar.','Em Configurações › Automações dá para o iFood responder sozinho às reclamações. Só ligue com o ok da franqueadora, porque ela pode dar reembolso ou cupom por você.']},
+/* 4 */{g:'Todo dia',t:'Responder avaliação',f:'No Portal, em Avaliações',
+ p:'A resposta aparece para todo cliente que abre a sua loja. Comece pelas notas de 1 a 3.',
+ path:['Portal','Avaliações','Avaliações e comentários','Enviar resposta'],
+ hero:o=>({c:'warn',v:'5 dias',l:'Para responder cada avaliação',x:'Depois disso o campo some. A lista mostra quantos dias faltam em cada uma.'}),
+ steps:[
+  {t:'No menu, clique em <b>Avaliações</b>.',s:'',c:'Fica no bloco Análise.',m:['inicio',8,196,174,27]},
+  {t:'Abra a aba <b>Avaliações e comentários</b>.',s:'',c:'A aba fica ao lado de Desempenho.',m:['avaliacoes',466,151,164,36]},
+  {t:'Em <b>Status da avaliação</b>, escolha <b>Não respondida</b>.',s:'',c:'Filtre para ver só o que falta.',m:['avfiltro',616,499,218,68]},
+  {t:'Clique em <b>Consultar</b>.',s:'',c:'A lista muda só depois deste clique.',m:['avlista',1086,496,228,38]},
+  {t:'Clique na avaliação para abrir.',s:'"4 dias para responder" é o prazo que resta.',c:'Comece pelas notas de 1 a 3.',m:['avlista',370,594,948,40]},
+  {t:'Escreva em <b>Sua resposta</b>, com até 300 letras.',s:'Em Ver detalhes aparece o que o cliente pediu.',c:'Curta, e diferente para cada cliente.',m:['avenvia',956,377,506,94]},
+  {t:'Releia e clique em <b>Enviar resposta</b>.',s:'O botão só aparece depois que você escreve. Dá para corrigir nos primeiros 10 minutos.',c:'Resposta enviada fica pública.',m:['avenvia',956,502,138,44]}],
+ tool:o=>`<h3>Confira a resposta antes de enviar</h3><div class="fld"><label for="i4">Cole ou escreva a resposta</label><textarea id="i4">Oi! Obrigado por avisar. Lanche frio não é o nosso padrão, e já acertamos a saída dos pedidos aqui na loja. Queremos fazer melhor no seu próximo pedido.</textarea></div><div class="vd" id="i4-o"></div><a class="cp" id="i4-l" style="text-decoration:none;display:inline-flex;align-items:center">Pegar uma resposta pronta</a>`,
+ init:o=>{document.getElementById('i4-l').href=T99[3].tool(o).match(/href="([^"]+)"/)[1]+'&app=if';const e=document.getElementById('i4');const f=()=>{const v=e.value.trim(),n=v.length;
+  if(n<10)return vd('i4-o','bad','<b>Muito curta</b>Escreva pelo menos uma frase.');if(n>300)return vd('i4-o','bad',`<b>Passou ${n-300} letra${n-300>1?'s':''} do limite</b>O iFood aceita até 300.`);
+  if(/(https?:|www\.|\.com|@|\d[\d .()-]{7,}\d)/i.test(v))return vd('i4-o','bad','<b>Tire o telefone, link ou @</b>Dado de contato pode invalidar a resposta. Use o chat do pedido.');
+  if(/reembols|devolv|estorn|gr[aá]tis/i.test(v))return vd('i4-o','warn','<b>Cuidado com a promessa</b>Todo mundo lê. Só prometa devolver ou dar algo se já estiver combinado com o cliente.');
+  vd('i4-o','ok',`<b>Pode enviar: ${n} de 300 letras</b>Antes, confira se você fez mesmo o que está escrito.`)};e.oninput=f;f()},
+ warn:['No iFood não apareceu botão para contestar avaliação. O próprio iFood tira as irregulares: elas aparecem como "Cancelada" e não contam na nota.','Avaliação sem comentário já entra como "Concluída". Não precisa responder.','Não discuta. Quem lê é o próximo cliente.','Caso grave (passou mal, objeto no lanche) quem responde é o dono.']},
+/* 5 */{g:'Toda semana',t:'Ler e baixar o financeiro',f:'No Portal, em Financeiro',
+ p:'Cinco quadros contam o mês: quanto vendeu, o que saiu e quanto ficou. O arquivo mostra pedido a pedido.',
+ path:['Portal','Financeiro','Exportar','Relatórios'],
+ hero:o=>({c:'',v:'5 quadros',l:'Para entender o mês',x:'Leia da esquerda para a direita: começa no que vendeu e termina no Total faturamento.'}),
+ steps:[
+  {t:'No menu, clique em <b>Financeiro</b>.',s:'',c:'Financeiro é o terceiro item do menu.',m:['inicio',8,99,174,27]},
+  {t:'Escolha o <b>mês</b>.',s:'',c:'Troque o mês aqui.',m:['financeiro',366,207,146,32]},
+  {t:'Leia os quadros de <b>Faturamento</b>, da esquerda para a direita.',s:'Embaixo desta tela, toque em cada quadro para saber o que é.',c:'Os cinco quadros do mês.',m:['financeiro',352,411,736,108]},
+  {t:'Clique em <b>Ver detalhes</b> para abrir cada cobrança.',s:'',c:'Ao lado do título Faturamento.',m:['financeiro',1002,360,84,28]},
+  {t:'Toque na seta de uma linha para ver mais.',s:'A comissão aparece separada por tipo de entrega.',c:'Os valores foram borrados no print.',m:['findetalhe',366,574,712,43]},
+  {t:'Volte e clique em <b>Exportar</b>.',s:'O iFood prepara o arquivo e isso leva alguns minutos.',c:'Exportar fica no alto, à direita.',m:['financeiro',1006,133,84,30]},
+  {t:'Clique em <b>Ver em Central de Relatórios</b>.',s:'O arquivo também chega no e-mail do seu login.',c:'A faixa verde confirma o pedido.',m:['exportar',908,270,170,32]},
+  {t:'Quando aparecer Disponível, clique em <b>Baixar</b>.',s:'O arquivo fica lá por 3 dias.',c:'Baixe e guarde numa pasta por mês.',m:['exportacoes',1036,377,124,29]}],
+ tool:o=>`<h3>O que é cada quadro</h3><div class="fl">${[['Valor das vendas','O que os clientes compraram, antes de qualquer desconto do iFood.'],['Taxas e comissões','A comissão do iFood e a taxa do pagamento pelo app. A comissão é menor quando o motoboy é da loja.'],['Serviços e promoções','Desconto e frete grátis que a loja banca, anúncios, mensalidade e Entrega Sob Demanda. É o quadro que você mais controla.'],['Ajustes','Reembolsos, cancelamentos e correções.'],['Total faturamento','O que sobrou das vendas do mês. Não é o que cai na conta neste mês, porque parte é paga depois (tarefa 6) e parte você já recebeu na porta.']].map((x,i)=>`<button class="fr ${i===4?'tt':''}" aria-expanded="false" data-i="${i}"><span>${x[0]}</span><b></b><span class="ar">›</span></button><div class="fx" id="fx${i}">${x[1]}</div>`).join('')}</div>`,
+ init:o=>document.querySelectorAll('.fr').forEach(b=>b.onclick=()=>{const x=document.getElementById('fx'+b.dataset.i);const op=!x.classList.contains('op');x.classList.toggle('op',op);b.setAttribute('aria-expanded',op)}),
+ warn:['Usina e Mesh têm financeiros separados. Troque de loja no alto da tela e baixe os dois.','Lanche, embalagem, motoboy e equipe não estão aqui. O Total faturamento ainda não é lucro.']},
+/* 6 */{g:'Toda semana',t:'Conferir o repasse',f:'No Portal, em Financeiro › Repasses do mês',
+ p:'Cada linha é uma semana de vendas, com a data em que o dinheiro cai.',
+ path:['Portal','Financeiro','Repasses do mês'],
+ hero:o=>({c:'',v:'Quarta',l:'Dia do repasse na conta',x:'Qual quarta depende do plano da loja: no plano de quatro semanas, a venda de hoje cai cerca de um mês depois. A data certa está em Previsão de pagamento.'}),
+ steps:[
+  {t:'No menu, clique em <b>Financeiro</b> e desça até <b>Repasses do mês</b>.',s:'',c:'Desça a tela do Financeiro.',m:['inicio',8,99,174,27]},
+  {t:'Ache a semana em <b>Período de apuração</b> e veja a <b>Previsão de pagamento</b>.',s:'',c:'Uma linha por semana.',m:['repasses',370,130,232,200]},
+  {t:'Olhe a <b>Situação</b>: Em aberto, Agendado ou Pago.',s:'Em aberto: a semana ainda está somando.',c:'Só "Pago" já deveria estar no banco.',m:['repasses',606,130,92,200]},
+  {t:'Compare o <b>Valor do repasse</b> com o extrato do banco.',s:'A coluna iFood Pago mostra o que foi descontado antes, como a antecipação.',c:'É este valor que tem que bater.',m:['repasses',938,130,100,200]},
+  {t:'Não bateu? Clique na <b>seta</b> da linha.',s:'',c:'A seta fica no fim da linha.',m:['repasses',1038,227,26,26]},
+  {t:'Abra <b>Depósitos</b>.',s:'No dia marcado, o dinheiro entra até as 18h30. A faixa preta mostra o horário.',c:'Depósitos mostra o que o iFood enviou.',m:['repasse',652,452,74,32]}],
+ tool:o=>`<h3>A semana confere?</h3><p class="sub">Troque os exemplos pelos valores da sua loja.</p><div class="f3"><div class="fld"><label for="i6a">Situação no Portal</label><select id="i6a"><option>Pago</option><option>Agendado</option><option>Em aberto</option></select></div><div class="fld"><label for="i6b">Valor do repasse</label><input id="i6b" inputmode="decimal" value="1.480,00"></div><div class="fld"><label for="i6c">Caiu no banco</label><input id="i6c" inputmode="decimal" value="1.480,00"></div></div><div class="vd" id="i6-o"></div>`,
+ init:o=>{const a=document.getElementById('i6a'),b=document.getElementById('i6b'),c=document.getElementById('i6c');const f=()=>{const d=numb(c.value)-numb(b.value);
+  if(a.value!=='Pago')return vd('i6-o','warn',`<b>Ainda não é hora de cobrar</b>${a.value==='Agendado'?'Espere a data da Previsão de pagamento.':'A semana não fechou, e o valor ainda muda.'}`);
+  if(Math.abs(d)<1)return vd('i6-o','ok','<b>Confere</b>O que caiu é igual ao valor do repasse.');
+  vd('i6-o','bad',`<b>Diferença de R$ ${br(Math.abs(d))}</b>${d<0?'Veja se o dinheiro ficou na conta do iFood Pago, se houve antecipação ou se os dados bancários mudaram.':'Pode ter caído junto o repasse de outra loja ou de outra semana.'}`)};a.onchange=b.oninput=c.oninput=f;f()},
+ warn:['Pedido pago em dinheiro ou vale na porta não entra no repasse: você já recebeu.','Antecipar custa. Antes de ligar, veja a taxa e pergunte se a loja precisa mesmo do dinheiro antes.','Se Usina e Mesh caem na mesma conta, some os dois repasses antes de comparar.']},
+/* 7 */{g:'Toda semana',t:'Entrar, pausar ou sair de campanha',f:'No Portal, em Minhas promoções',
+ p:'Minhas promoções mostra tudo o que está ligado na loja. Só entre, saia ou mude valor com o ok da franqueadora.',
+ path:['Portal','Minhas promoções','Campanha Inteligente','Editar'],
+ hero:o=>({c:'warn',v:'x 7',l:'O valor do dia vira gasto da semana',x:'O orçamento da Campanha Inteligente é por dia, em média. O que sobra num dia acumula até domingo e pode sair no fim de semana.'}),
+ steps:[
+  {t:'No menu, clique em <b>Minhas promoções</b>.',s:'',c:'Fica no bloco Central de Crescimento.',m:['inicio',8,391,174,27]},
+  {t:'Clique no <b>nome da campanha</b>.',s:'Bolinha verde: está rodando. Cinza: parada.',c:'Tudo o que está ligado na loja aparece aqui.',m:['minhas',374,560,154,32]},
+  {t:'Veja quem paga, no quadro <b>Investimento</b>.',s:'Ele separa Minha loja e iFood.',c:'Se "iFood" está em 0%, a loja paga tudo.',m:['campanha',856,447,470,216]},
+  {t:'Para dar um tempo, clique em <b>Pausar</b>.',s:'30 minutos, 1 hora, 3 horas ou até o fim do dia. Volta sozinha.',c:'Boa saída quando a cozinha enche.',m:['campausa',1252,142,70,32]},
+  {t:'Para gastar menos, clique em <b>Editar</b>.',s:'',c:'Fica ao lado de Pausar.',m:['campanha',1168,142,72,32]},
+  {t:'Escolha o <b>Orçamento diário médio</b>, ou digite em Outro valor.',s:'O máximo da semana aparece ao lado, na Prévia.',c:'O valor é por dia.',m:['orcamento',360,257,626,136]},
+  {t:'Clique em <b>Salvar alterações</b>.',s:'',c:'Sem salvar, nada muda.',m:['orcamento',1172,747,132,38]},
+  {t:'Quer sair de vez? Use <b>Sair do pacote</b>.',s:'Na campanha Desconto em itens, o botão se chama Sair da promoção.',c:'Sair desliga as promoções do pacote.',m:['orcamento',1034,747,132,38]},
+  {t:'Para criar outra: <b>Todas as promoções</b> › <b>Monte do seu jeito</b>.',s:'Só com o ok da franqueadora.',c:'Entrega, cupom, item e fidelidade.',m:['promotipos',368,350,960,170]}],
+ tool:o=>`<h3>Quanto essa campanha pode gastar?</h3><div class="rg"><label for="i7a"><span>Orçamento por dia</span><span id="i7a-v"></span></label><input type="range" id="i7a" min="10" max="400" step="10" value="50"></div><div class="rg"><label for="i7b"><span>Desconto que a loja paga por pedido</span><span id="i7b-v"></span></label><input type="range" id="i7b" min="1" max="25" step="1" value="8"></div><div class="rg"><label for="i7c"><span>Valor médio do pedido</span><span id="i7c-v"></span></label><input type="range" id="i7c" min="30" max="130" step="5" value="75"></div><div class="vd" id="i7-o"></div>`,
+ init:o=>{const g=i=>document.getElementById(i);const f=()=>{const a=+g('i7a').value,b=+g('i7b').value,c=+g('i7c').value,p=100*b/c;g('i7a-v').textContent='R$ '+a;g('i7b-v').textContent='R$ '+b;g('i7c-v').textContent='R$ '+c;
+  vd('i7-o',p<=7?'ok':p<=15?'warn':'bad',`<b>Até R$ ${r0(a*7)} por semana, e ${pc(p)} de cada pedido</b>${p<=7?'Dentro do destino de 7%.':p<=15?'Cabe na meta de janeiro (até 15%), mas ainda acima do destino de 7%.':'Acima da meta de janeiro, que é até 15%. Fale com a franqueadora antes de deixar ligada.'} O orçamento paga cerca de ${r0(a/b)} pedido${Math.round(a/b)===1?'':'s'} por dia. Some as outras promoções que caem no mesmo pedido.`)};['i7a','i7b','i7c'].forEach(i=>g(i).oninput=f);f()},
+ warn:['Em Todas as promoções o iFood sugere aumentar o valor. É sugestão dele, não obrigação.','O mesmo pedido pode levar mais de uma promoção. Some todas antes de achar barato.','O "retorno" que o iFood mostra é sobre a venda, não sobre o lucro.']},
+/* 8 */{g:'Quando precisar',t:'Mudar o tempo de preparo',f:'No Portal, em Configurações › Entrega',
+ p:'É o tempo da cozinha, do pedido aceito ao saco fechado.',
+ path:['Portal','Configurações','Entrega','Tempo de preparo'],
+ hero:o=>({c:'',v:'2 modos',l:'Inteligente ou Manual',x:'No Inteligente, o iFood calcula pelo que a sua cozinha vem fazendo. Só funciona bem se a loja avisa o Pronto na hora certa (tarefa 2).'}),
+ steps:[
+  {t:'No menu, clique em <b>Configurações</b>.',s:'',c:'Fica embaixo, à esquerda.',m:['inicio',8,750,174,27]},
+  {t:'Clique em <b>Entrega</b>.',s:'',c:'Configurações abre um segundo menu.',m:['config',203,154,132,26]},
+  {t:'Abra a aba <b>Tempo de preparo</b>.',s:'',c:'É a última aba.',m:['entrega',716,135,126,34]},
+  {t:'Escolha <b>Inteligente</b> ou <b>Manual</b>.',s:'',c:'No Inteligente, o iFood calcula sozinho.',m:['preparo',246,367,228,32]},
+  {t:'No Manual, ajuste em <b>− 5 min</b> e <b>+ 5 min</b>.',s:'No Inteligente estes botões ficam cinza.',c:'Cada clique muda 5 minutos.',m:['preparo',246,412,228,33]},
+  {t:'Sábado enche? Em Pré-configurações, clique em <b>Criar</b>.',s:'Você deixa um tempo maior salvo para os horários cheios.',c:'Um tempo para cada horário da semana.',m:['preparo',414,467,60,28]}],
+ tool:o=>`<h3>Qual tempo colocar no Manual</h3><p class="sub">Marque no relógio os próximos 10 pedidos e use o tempo em que 8 deles ficaram prontos.</p><div class="rg"><label for="i8a"><span>8 de 10 pedidos ficam prontos em</span><span id="i8a-v"></span></label><input type="range" id="i8a" min="5" max="45" value="20"></div><div class="rg"><label for="i8b"><span>Tempo no Portal</span><span id="i8b-v"></span></label><input type="range" id="i8b" min="5" max="45" step="5" value="20"></div><div class="vd" id="i8-o"></div>`,
+ init:o=>{const a=document.getElementById('i8a'),b=document.getElementById('i8b');const f=()=>{const x=+a.value,y=+b.value,t=Math.ceil(x/5)*5;document.getElementById('i8a-v').textContent=x+' min';document.getElementById('i8b-v').textContent=y+' min';
+  if(y<x)vd('i8-o','bad',`<b>Curto demais. Coloque ${t} min</b>A loja promete um prazo que a cozinha não cumpre.`);else if(y>x+5)vd('i8-o','warn',`<b>Longo demais. ${t} min já bastam</b>O cliente compara o prazo com o das outras lojas.`);else vd('i8-o','ok','<b>Tempo certo</b>A cozinha dá conta do que a loja promete.')};a.oninput=b.oninput=f;f()},
+ warn:['Entrega com motoboy da loja: acerte também o prazo da área (tarefa 10).','Usina e Mesh usam a mesma cozinha. Se uma enche, o tempo da outra também sobe.']},
+/* 9 */{g:'Quando precisar',t:'Pausar item e mudar preço',f:'No Portal, em Cardápio',
+ p:'Acabou um produto? Pause na hora, antes do próximo pedido. Preço só muda com o ok da franqueadora.',
+ path:['Portal','Cardápio','Buscar um item','❚❚'],
+ hero:o=>({c:'',v:'❚❚',l:'O botão que evita cancelamento',x:'Fica na linha de cada item. Pausou, o cliente não consegue mais pedir. Cancelar por falta de produto não dá direito a contestar.'}),
+ steps:[
+  {t:'No menu, clique em <b>Cardápio</b>.',s:'',c:'É o quarto item do menu.',m:['inicio',8,126,174,27]},
+  {t:'<b>Busque</b> o item.',s:'',c:'A busca fica no alto da lista.',m:['cardapio',370,221,350,34]},
+  {t:'Clique em <b>❚❚</b> na linha do item.',s:'O mesmo botão no título pausa a categoria inteira.',c:'O botão de pausa fica ao lado do preço.',m:['cardapio',1236,414,30,32]},
+  {t:'Faltou um adicional? Clique em <b>Personalizações</b>, na linha do item.',s:'É onde ficam molho, ponto da carne, bebida do combo e extras.',c:'Abre a lista de adicionais logo abaixo.',m:['personalizacoes',922,424,128,33]},
+  {t:'Clique em <b>❚❚</b> na linha do adicional.',s:'Adicional marcado como Reutilizado serve a vários itens.',c:'Cada adicional tem o próprio botão.',m:['personalizacoes',1257,536,30,32]},
+  {t:'Chegou o produto? <b>Ative de novo</b> no mesmo botão.',s:'Item pausado esquecido é venda perdida.',c:'Confira no fim do turno.',m:['cardapio',1236,414,30,32]},
+  {t:'Preço: clique no <b>valor</b>, na linha do item.',s:'Só com o ok da franqueadora.',c:'O preço riscado é o cheio. O outro já tem desconto.',m:['cardapio',1074,414,112,32]}],
+ tool:o=>`<h3>Acabou o quê?</h3><p class="sub">Um ingrediente costuma estar em mais de um lugar do cardápio.</p>${pill('i9',['Um pão','Bacon','Batata frita','Um refrigerante','Um molho'])}<div class="ro" id="i9-o"></div>`,
+ init:o=>{const R=[['Todos os burgers que usam esse pão','Os combos e o que é para dividir com esses burgers'],['Os burgers que levam bacon','O adicional de bacon, em Personalizações','Os combos com esses burgers'],['As fritas vendidas sozinhas','Os combos que vêm com fritas'],['A bebida vendida sozinha','A opção dessa bebida dentro dos combos, em Personalizações'],['O molho extra, em Personalizações','Os burgers que não saem sem ele']];
+  pick('i9',i=>document.getElementById('i9-o').innerHTML=[...R[i],'Tudo isso também na outra marca: Usina e Mesh dividem a cozinha'].map(x=>`<label><input type="checkbox"><span>${x}</span></label>`).join(''))},
+ warn:['No Gestor de Pedidos e no app iFood para Parceiros também dá para pausar item, sem abrir o Portal.','Foto, nome e descrição seguem o padrão da rede.','O iFood pode mostrar um Otimizador de cardápio. Não aceite sugestão de mudança sem falar com a franqueadora.']},
+/* 10 */{g:'Quando precisar',t:'Ajustar a área de entrega',f:'No Portal, em Configurações › Entrega',
+ p:'Só mexa aqui se a loja entrega com motoboy próprio. Onde o iFood entrega, área, prazo e taxa são dele.',
+ path:['Portal','Configurações','Entrega','Operação atual','Personalizar áreas'],
+ hero:o=>({c:'',v:'2 entregas',l:'A loja pode ter as duas juntas',x:'A Entrega própria cobre perto da loja. A Entrega parceira, do iFood, atende o que fica fora da sua área.'}),
+ steps:[
+  {t:'No menu, clique em <b>Configurações</b>.',s:'',c:'Fica embaixo, à esquerda.',m:['inicio',8,750,174,27]},
+  {t:'Clique em <b>Entrega</b>.',s:'',c:'Configurações abre um segundo menu.',m:['config',203,154,132,26]},
+  {t:'Veja <b>Tempo e taxa</b> e escolha a <b>Entrega própria</b>.',s:'Cada linha é um raio, com o prazo e a taxa.',c:'Entrega parceira é a do iFood.',m:['entrega',1114,243,310,42]},
+  {t:'Dia cheio? Use o <b>Ajuste Rápido</b>.',s:'Muda todas as linhas de uma vez. Depois clique em Salvar.',c:'5 minutos ou R$ 1 por clique.',m:['entrega',1112,330,274,32]},
+  {t:'Para mudar a área, clique em <b>Personalizar áreas</b>.',s:'',c:'O botão fica em cima do mapa.',m:['entrega',930,216,130,34]},
+  {t:'Escolha a <b>Distância de entrega</b> e salve.',s:'O lápis desenha a área à mão, rua por rua.',c:'A barra fica embaixo do mapa.',m:['areas',684,724,478,61]},
+  {t:'Quer deixar pronto para sexta e sábado? Use <b>Pré-configurações</b>.',s:'Salva outro prazo ou outra área para os horários cheios.',c:'A aba do meio.',m:['entrega',538,135,154,34]}],
+ tool:o=>`<h3>Até onde o seu motoboy dá conta?</h3><p class="sub">Conta com o motoboy a 20 km/h de média, já com sinal e portaria. Ajuste à sua região.</p><div class="rg"><label for="i10a"><span>Raio de entrega</span><span id="i10a-v"></span></label><input type="range" id="i10a" min="1" max="8" step="0.5" value="3"></div><div class="rg"><label for="i10b"><span>Motoboys no turno</span><span id="i10b-v"></span></label><input type="range" id="i10b" min="1" max="6" value="2"></div><div class="vd" id="i10-o"></div>`,
+ init:o=>{const a=document.getElementById('i10a'),b=document.getElementById('i10b');const f=()=>{const r=+a.value,m=+b.value,iv=Math.round(2*r/20*60)+5,h=Math.floor(m*60/iv);document.getElementById('i10a-v').textContent=String(r).replace('.',',')+' km';document.getElementById('i10b-v').textContent=m;
+  vd('i10-o',iv<=25?'ok':iv<=40?'warn':'bad',`<b>${iv} minutos para ir e voltar na ponta da área</b>Com ${m} motoboy${m>1?'s':''}, são cerca de ${h} entrega${h===1?'':'s'} por hora nessa distância, uma por viagem. ${iv<=25?'O lanche chega quente.':iv<=40?'Aperta no pico. Aumente o prazo nos horários cheios.':'Longe demais para o motoboy da loja. Deixe essa ponta com a entrega do iFood.'}`)};a.oninput=b.oninput=f;f()},
+ warn:['Atraso do motoboy da loja não dá para contestar. Prazo curto demais custa caro.','Trocar o modelo de entrega é decisão da rede. Combine antes.']}
+];
+TIF.forEach(t=>{t.cap=t.steps.map(x=>x.c);t.mock=(o,s)=>tela(t.steps[s],s+1)});
+
 /* ================= RENDER ================= */
+const T99=T,DN={'99':S.done,'if':{}};S.app='99';
+try{DN['if']=JSON.parse(localStorage.getItem('guiaif-feito')||'{}')}catch(e){}
+const TX99={t:document.getElementById('h-t').innerHTML,p:document.getElementById('h-p').innerHTML,n:document.getElementById('nc').innerHTML};
+const TXIF={t:'Como fazer no portal do iFood',p:'As 10 tarefas da loja no iFood, com a tela de verdade do portal. Escolha a tarefa e clique onde está piscando.',n:'Telas do Portal do Parceiro e do Gestor de Pedidos do iFood tiradas em 22/12/2026. Valores, clientes e nome da loja estão borrados. Na sua tela aparecem os da sua loja, e as opções podem mudar um pouco. Os preços e prazos que aparecem são de uma loja da rede.'};
+function setApp(a){S.app=a;T=a==='if'?TIF:T99;S.done=DN[a];S.s=0;const x=a==='if'?TXIF:TX99;document.getElementById('h-t').innerHTML=x.t;document.getElementById('h-p').innerHTML=x.p;document.getElementById('nc').innerHTML=x.n;document.getElementById('a-99').setAttribute('aria-pressed',a==='99');document.getElementById('a-if').setAttribute('aria-pressed',a==='if')}
 function lojas(){return G.map((o,i)=>({o,i})).filter(x=>x.o.b===S.b).sort((a,b)=>a.o.p.localeCompare(b.o.p,'pt'))}
 function menu(){let h='',g='';T.forEach((t,i)=>{if(t.g!==g){g=t.g;h+=`<h2>${g}</h2>`}h+=`<button class="tk ${S.done[i]?'dn':''}" data-i="${i}" aria-current="${i===S.t}"><span class="n">${S.done[i]?'✓':i+1}</span><b>${t.t}</b><i>${t.f}</i></button>`});
  const m=document.getElementById('menu');m.innerHTML=h;m.querySelectorAll('.tk').forEach(b=>b.onclick=()=>{S.t=+b.dataset.i;S.s=0;render();if(innerWidth<900)document.getElementById('t-t').scrollIntoView({behavior:'smooth'})});
- const n=Object.values(S.done).filter(Boolean).length;document.getElementById('pg-t').textContent=`Já sei fazer: ${n} de 10`;document.getElementById('pg-b').style.width=(n*10)+'%'}
+ const n=Object.values(S.done).filter(Boolean).length;document.getElementById('pg-t').textContent=`Já sei fazer: ${n} de ${T.length}`;document.getElementById('pg-b').style.width=(100*n/T.length)+'%'}
 function step(){const t=T[S.t],o=G[S.i];document.getElementById('mock').innerHTML=t.mock(o,S.s);document.getElementById('cap').textContent=t.cap[S.s]||'';
  document.getElementById('steps').innerHTML=t.steps.map((x,i)=>`<button class="sp" data-i="${i}" aria-current="${i===S.s}"><span class="c">${i+1}</span><span>${x.t}${x.s?`<small>${x.s}</small>`:''}</span></button>`).join('');
  document.querySelectorAll('.sp').forEach(b=>b.onclick=()=>{S.s=+b.dataset.i;step()});
@@ -473,17 +694,19 @@ function render(){document.body.className=S.b==='mesh'?'mesh':'';
  menu();const t=T[S.t],o=G[S.i];
  document.getElementById('t-t').textContent=(S.t+1)+'. '+t.t;document.getElementById('t-p').textContent=t.p;
  document.getElementById('t-path').innerHTML=t.path.map(x=>`<span>${x}</span>`).join('<em>›</em>');
- const h=t.hero(o);const he=document.getElementById('hero');he.className='hero '+(h.c||'');he.innerHTML=`<strong>${h.v}</strong><div><small>${h.l} · ${esc(nm(o))}</small><p>${h.x}</p></div>`;
+ const h=t.hero(o);const he=document.getElementById('hero');he.className='hero '+(h.c||'');he.innerHTML=`<strong>${h.v}</strong><div><small>${h.l}${S.app==='if'?'':' · '+esc(nm(o))}</small><p>${h.x}</p></div>`;
  document.getElementById('tool').innerHTML=t.tool(o);t.init(o);
  document.getElementById('warn').innerHTML=`<h3>Cuidado</h3><ul>${t.warn.map(w=>`<li>${w}</li>`).join('')}</ul>`;
- const dn=document.getElementById('dn');dn.checked=!!S.done[S.t];dn.onchange=()=>{S.done[S.t]=dn.checked;try{localStorage.setItem('guia99-feito',JSON.stringify(S.done))}catch(e){}menu()};
+ const dn=document.getElementById('dn');dn.checked=!!S.done[S.t];dn.onchange=()=>{S.done[S.t]=dn.checked;try{localStorage.setItem(S.app==='if'?'guiaif-feito':'guia99-feito',JSON.stringify(S.done))}catch(e){}menu()};
  document.getElementById('nt').onclick=()=>{S.t=(S.t+1)%T.length;S.s=0;render();document.getElementById('t-t').scrollIntoView({behavior:'smooth'})};
- step();const u=new URL(location.href);u.searchParams.set('loja',(o.b+'-'+o.p).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ /g,'-'));u.searchParams.set('tarefa',S.t+1);try{history.replaceState(null,'',u)}catch(e){}}
+ const nf=S.app==='if'&&o.b==='mesh'&&(o.p==='Recreio'||o.p==='Rio 2');const sf=document.getElementById('semif');sf.hidden=!nf;if(nf)sf.innerHTML=`<b>A ${esc(nm(o))} vende só no 99.</b> Use este passo a passo para a Usina ${esc(o.p)}.`;
+ step();const u=new URL(location.href);if(S.app==='if')u.searchParams.set('app','if');else u.searchParams.delete('app');u.searchParams.set('loja',(o.b+'-'+o.p).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ /g,'-'));u.searchParams.set('tarefa',S.t+1);try{history.replaceState(null,'',u)}catch(e){}}
+document.getElementById('a-99').onclick=()=>{setApp('99');render()};document.getElementById('a-if').onclick=()=>{setApp('if');render()};
 document.getElementById('b-usina').onclick=()=>{S.b='usina';render()};document.getElementById('b-mesh').onclick=()=>{S.b='mesh';render()};
 document.getElementById('s-loja').onchange=e=>{S.i=+e.target.value;render()};
 (function(){const q=new URLSearchParams(location.search);const l=q.get('loja');const slug=o=>(o.b+'-'+o.p).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ /g,'-');
  const k=l?G.findIndex(o=>slug(o)===l):-1;if(k>=0){S.i=k;S.b=G[k].b}else{S.i=0;S.b=G[0].b}
- const tt=+q.get('tarefa');if(tt>=1&&tt<=10)S.t=tt-1;render()})();
+ const tt=+q.get('tarefa');if(q.get('app')==='if')setApp('if');if(tt>=1&&tt<=T.length)S.t=tt-1;render()})();
 </script>
 <script src="/operacao/ux/padrao.js"></script>
 </body>
