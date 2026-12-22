@@ -37,3 +37,8 @@ html.ux-emb header.band.ux .top,html.ux-emb header.band.ux .ux-back,html.ux-emb 
 html.ux-emb header.band.ux .ux-r2{margin-top:0}
 html.ux-emb header.band.ux .ux-r2:empty{display:none}
 html.ux-emb header.band.ux .tabs{margin-top:10px}
+
+/* 22/12: telas sempre no tema claro (creme), mesmo com o celular no modo escuro. */
+:root{color-scheme:light}
+/* 22/12: no celular nenhuma aba fica escondida fora da tela: as abas quebram em duas linhas. */
+@media(max-width:480px){.tabs{flex-wrap:wrap!important;overflow:visible!important;row-gap:6px}.tabs>button,.tabs>a{flex:1 1 auto!important;text-align:center;padding:9px 10px!important;font-size:13.5px!important;white-space:nowrap}}
