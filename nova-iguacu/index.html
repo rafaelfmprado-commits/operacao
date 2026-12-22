@@ -104,6 +104,7 @@ nav button svg{display:none}
 /* Usina | Mesh no mesmo padrão das outras telas: creme da marca, letra vermelha (Mesh: claro e grafite) */
 .seg{background:rgba(0,0,0,.18);align-items:center;height:44px;gap:2px;flex:0 0 auto}.seg button{min-height:38px;font-size:14px;color:var(--cr)}body.mesh .seg button{color:#F1F0EC}.seg button[aria-pressed=true]{background:var(--cr);color:var(--r)}body.mesh .seg button[aria-pressed=true]{background:#F1F0EC;color:#1E1D19}
 @media(max-width:600px){.seg button{padding:6px 11px}}
+@media(max-width:480px){#main .subbar button{padding:8px 11px;font-size:13px}}
 </style>
 </head>
 <body>
@@ -123,7 +124,7 @@ const tela=(n,b)=>'t/'+n+'.html?loja='+b+'-'+SLUG;
 const TABS=[
  {id:'resumo',t:'Resumo',s:'a semana e as metas'},
  {id:'cardapio',t:'Cardápio',s:'99 e iFood · preço',u:b=>'https://rafaelfmprado-commits.github.io/cardapio-proposta/',loja:false},
- {id:'operacao',t:'Operação',s:'99 e iFood · indicadores e funil',u:b=>tela('operacao',b),sub:[['ind','Indicadores',b=>tela('operacao',b)],['funil','Funil da loja',b=>tela('funil',b)]]},
+ {id:'operacao',t:'Operação',s:'99 e iFood · indicadores e funil',u:b=>tela('operacao',b),sub:[['ind','Indicadores',b=>tela('operacao',b)],['funil','Funil da loja',b=>tela('funil',b)],['clientes','Clientes e concorrência',b=>tela('clientes',b)]]},
  {id:'dinheiro',t:'Dinheiro',s:'99 e iFood · simulador, DRE e promoções',u:b=>tela('financeiro',b),sub:[['fin','Financeiro',b=>tela('financeiro',b)],['dre','DRE',b=>tela('dre',b)],['alav','Plano de promoções',b=>tela('promocoes',b)]]},
  {id:'avaliacoes',t:'Avaliações',s:'99 e iFood · o que corrigir e responder',u:b=>tela('avaliacoes',b),sub:[['ver','O que corrigir',b=>tela('avaliacoes',b)],['resp','Responder',b=>tela('respostas',b)]]},
  {id:'portal',t:'Como fazer',s:'99 e iFood · passo a passo',u:b=>tela('guia',b),extra:1}];
