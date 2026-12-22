@@ -127,7 +127,7 @@ const TABS=[
  {id:'operacao',t:'Operação',s:'99 e iFood · indicadores e funil',u:b=>tela('operacao',b),sub:[['ind','Indicadores',b=>tela('operacao',b)],['funil','Funil da loja',b=>tela('funil',b)],['clientes','Clientes e concorrência',b=>tela('clientes',b)]]},
  {id:'dinheiro',t:'Dinheiro',s:'99 e iFood · simulador, DRE e promoções',u:b=>tela('financeiro',b),sub:[['fin','Financeiro',b=>tela('financeiro',b)],['dre','DRE',b=>tela('dre',b)],['alav','Plano de promoções',b=>tela('promocoes',b)]]},
  {id:'avaliacoes',t:'Avaliações',s:'99 e iFood · o que corrigir e responder',u:b=>tela('avaliacoes',b),sub:[['ver','O que corrigir',b=>tela('avaliacoes',b)],['resp','Responder',b=>tela('respostas',b)]]},
- {id:'portal',t:'Como fazer',s:'99 e iFood · passo a passo',u:b=>tela('guia',b),extra:1}];
+ {id:'portal',t:'Como fazer',s:'só 99 · passo a passo',u:b=>tela('guia',b),extra:1}];
 const ALIAS={financeiro:'dinheiro'};
 const h=new URLSearchParams(location.hash.slice(1));
 const _a=ALIAS[h.get('aba')]||h.get('aba');const S={sub:h.get('sub')==='mes'?'metas':h.get('sub')||'',b:h.get('marca')==='mesh'?'mesh':'usina',t:TABS.some(x=>x.id===_a)?_a:'resumo'};
