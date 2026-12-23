@@ -8,16 +8,13 @@ label{font-weight:600;font-size:14px}input[type=text],input[type=password]{width
 <body><main id="ab"><p style="margin:0">Abrindo…</p></main>
 <main id="pt" hidden><h1>Área da franqueadora</h1><p>O histórico da rede e o detalhe das promoções abrem com senha.</p>
 <form id="fo"><label for="se">Senha</label><input id="se" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required><label class="l"><input type="checkbox" id="ve">Mostrar a senha</label><label class="l"><input type="checkbox" id="le" checked>Lembrar neste aparelho</label><p id="er" role="alert" hidden></p><button id="ok">Abrir</button></form>
-<p class="f">É franqueado? <a id="fr" href="/operacao/pracas/" target="_top">Abra a página da sua praça</a>. Ela não pede senha.</p></main>
+<p class="f">É franqueado? Esta área não é a sua. Abra a página da sua loja pelo link que a franqueadora mandou.</p></main>
 <main id="aq" hidden><h1 id="nm"></h1><p>Arquivo pronto.</p><a class="bt" id="av" target="_blank" rel="noopener">Abrir</a><a class="bt b" id="bx">Baixar</a></main>
 <script type="text/plain" id="d">AGGjPX7N/QfTCc5/4HfE2p+Em1oz7EKmt4goqH7DMPHgSqJSgoDRYtfbh+bIalX300liUWdR1VFM+qxSS4Uxs1fiAm1ZTokx1DGzn/jV8FnKLOD0H7/lILUSBuUlkVfSpscOaVvCHnMEMU2i7mH3BAezqhkR8BIsHMJMhNQQcMNSiIoJuX/thmuQxLmRqF/AwM/FrwdpkCzVlYZ+6hmHKOTZR3uTihSEqUwv9ifOX4bybVxs3E/zeTI9WIj/Et5cztPifrm1/8YmQdHSbJe80+GhnX+Dv5CKsM6wOXV13zA7v+GkbR8cUd4EoVJqurAbJ2ncvTS0tv141FQ01uHdYOj7NBWNtyjT9ss54e2aMBsHWXagYLIa4jwQ08nuT4ZR6SJp871wXOsacn1u9M+NLbf/RDxkhcA0MJuyDhzCIY3V+UK8oZMl3ytXt9Xh7VpNDYD96k6lKTBDYWnKSMbcuX7PmkSEMgsfuJQb2GSZyCMnskaerVuB1URnFFSZE/47E3eNn/PN3oPIqSSP9z3Ga7qmvSLAEjlyWruhvjX3NrbP4mNttwK8gj1UznK9bgBW7Ir5FemD8onKRyn5mZ4uSu6gJvXsEiY+TicUISDper2we5M/RT/X9fJMJ/GjBS5Xjjxu</script>
 <script>(function(){
 var SAL='3pPF0OtG7x0vxrYSVFeQqw==',IT=600000,ARQ=false,PROVA='ul4ifp647SV82EjmgudISD8lpRa3C4NZ2vpq8FzJ',NK='uf_chave',$=function(i){return document.getElementById(i)};
 var b64=function(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})},h64=function(b){return btoa(String.fromCharCode.apply(null,new Uint8Array(b)))};
 var so=function(i){['ab','pt','aq'].forEach(function(x){$(x).hidden=x!==i})};
-var PR=['botafogo','campo-grande','freguesia','meier','nilopolis','nova-iguacu','recreio','rio-2','tijuca','vila-valqueire'];
-var lj=(new URLSearchParams(location.search).get('loja')||'').toLowerCase(),q=PR.filter(function(p){return lj===p||lj.endsWith('-'+p)})[0]||PR.filter(function(p){return location.pathname.indexOf('/rede/'+p+'/')>0})[0];
-if(q)$('fr').href='/operacao/'+q+'/'+(/^mesh/.test(lj)?'#marca=mesh':'');
 function ler(){try{return localStorage.getItem(NK)||sessionStorage.getItem(NK)}catch(e){return null}}
 function guarda(v){try{($('le').checked?localStorage:sessionStorage).setItem(NK,v)}catch(e){}}
 function apaga(){try{localStorage.removeItem(NK);sessionStorage.removeItem(NK)}catch(e){}}
