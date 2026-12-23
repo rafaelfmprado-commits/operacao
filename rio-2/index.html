@@ -32,7 +32,7 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(
 iframe[hidden]{display:none}
 .ld{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;color:#8a7f6a}
 
-#main .subbar[hidden]{display:none!important}#main .subbar{position:absolute;top:0;left:0;right:0;height:52px;display:flex;gap:6px;align-items:center;justify-content:center;background:var(--bg);border-bottom:1px solid rgba(30,29,25,.08);z-index:2}#main .subbar button{border:0;border-radius:999px;padding:8px 18px;min-height:40px;font:600 14px Poppins,sans-serif;background:#fff;color:var(--g);box-shadow:0 1px 3px rgba(0,0,0,.08);cursor:pointer}#main .subbar button[aria-pressed=true]{background:var(--g);color:#fff}#main .subbar button{white-space:nowrap}@media(max-width:480px){#main .subbar button{padding:8px 13px;font-size:13px}}#main.hs iframe{top:52px;height:calc(100% - 52px)}
+#main .subbar[hidden]{display:none!important}#main .subbar{position:absolute;top:0;left:0;right:0;height:52px;display:flex;gap:6px;align-items:center;justify-content:center;background:var(--bg);border-bottom:1px solid rgba(30,29,25,.08);z-index:2}#main .subbar button{border:0;border-radius:999px;padding:8px 18px;min-height:40px;font:600 14px Poppins,sans-serif;background:#fff;color:var(--g);box-shadow:0 1px 3px rgba(0,0,0,.08);cursor:pointer}#main .subbar button[aria-pressed=true]{background:var(--g);color:#fff}#main .subbar button{white-space:nowrap}@media(max-width:480px){#main .subbar{gap:3px;justify-content:safe center;overflow-x:auto;scrollbar-width:none}#main .subbar button{flex:0 0 auto;padding:8px 6.5px;font-size:12px}}#main.hs iframe{top:52px;height:calc(100% - 52px)}
 #resumo{position:absolute;inset:0;overflow:auto;background:var(--bg)}#resumo[hidden]{display:none}
 .rz{max-width:1100px;margin:0 auto;padding:26px 20px 40px}
 .ver{background:#fff;border-radius:16px;padding:22px 24px;box-shadow:0 2px 10px rgba(30,29,25,.06);border-left:6px solid var(--r)}
@@ -104,7 +104,7 @@ nav button svg{display:none}
 /* Usina | Mesh no mesmo padrão das outras telas: creme da marca, letra vermelha (Mesh: claro e grafite) */
 .seg{background:rgba(0,0,0,.18);align-items:center;height:44px;gap:2px;flex:0 0 auto}.seg button{min-height:38px;font-size:14px;color:var(--cr)}body.mesh .seg button{color:#F1F0EC}.seg button[aria-pressed=true]{background:var(--cr);color:var(--r)}body.mesh .seg button[aria-pressed=true]{background:#F1F0EC;color:#1E1D19}
 @media(max-width:600px){.seg button{padding:6px 11px}}
-@media(max-width:480px){#main .subbar button{padding:8px 11px;font-size:13px}}
+@media(max-width:480px){#main .subbar button{padding:8px 6.5px;font-size:12px}}
 </style>
 </head>
 <body>
@@ -125,7 +125,7 @@ const TABS=[
  {id:'resumo',t:'Resumo',s:'a semana e as metas'},
  {id:'cardapio',t:'Cardápio',s:'99 e iFood · preço',u:b=>'https://rafaelfmprado-commits.github.io/cardapio-proposta/',loja:false},
  {id:'operacao',t:'Operação',s:'99 e iFood · indicadores e funil',u:b=>tela('operacao',b),sub:[['ind','Indicadores',b=>tela('operacao',b)],['funil','Funil da loja',b=>tela('funil',b)],['clientes','Clientes e concorrência',b=>tela('clientes',b)]]},
- {id:'dinheiro',t:'Dinheiro',s:'99 e iFood · simulador, DRE e promoções',u:b=>tela('financeiro',b),sub:[['fin','Financeiro',b=>tela('financeiro',b)],['dre','DRE',b=>tela('dre',b)],['alav','Plano de promoções',b=>tela('promocoes',b)]]},
+ {id:'dinheiro',t:'Dinheiro',s:'99 e iFood · simulador, DRE e promoções',u:b=>tela('financeiro',b),sub:[['fin','Financeiro',b=>tela('financeiro',b)],['dre','DRE',b=>tela('dre',b)],['alav','Plano de promoções',b=>tela('promocoes',b)],['sem','Semáforo',b=>tela('semaforo',b)]]},
  {id:'avaliacoes',t:'Avaliações',s:'99 e iFood · o que corrigir e responder',u:b=>tela('avaliacoes',b),sub:[['ver','O que corrigir',b=>tela('avaliacoes',b)],['resp','Responder',b=>tela('respostas',b)]]},
  {id:'portal',t:'Como fazer',s:'99 e iFood · passo a passo',u:b=>tela('guia',b),extra:1}];
 const ALIAS={financeiro:'dinheiro'};
