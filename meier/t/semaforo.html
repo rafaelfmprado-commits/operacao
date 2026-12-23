@@ -175,7 +175,7 @@ ol.ps{margin:0;padding-left:20px}ol.ps li{margin:0 0 8px}
    <div class="sel br"><div class="seg" role="group" aria-label="Marca"><button id="b-usina" aria-pressed="true">Usina</button><button id="b-mesh" aria-pressed="false">Mesh</button></div></div>
   </div></div>
  <h1>Semáforo do desconto</h1>
- <p>O desconto só desce mais um degrau quando o dinheiro que sobra na loja não caiu.</p>
+ <p>Ajuda a decidir se vale baixar mais o desconto, pelo dinheiro que sobra na loja. É uma sugestão: quem decide é o franqueado.</p>
  <div class="tabs" role="tablist" id="tabs"></div>
 </div></header>
 <main class="band"><div class="wrap" id="out"></div></main>
@@ -194,14 +194,14 @@ if(ql){m=ql.startsWith('mesh')?'Mesh':'Usina';p=PS.find(x=>sl(x)===ql.replace(/^
 if(TABS.some(t=>t[0]===q.get('aba')))tab=q.get('aba');
 const pill=c=>`<span class="pill ${c}"><i class="dot ${c}"></i>${COR[c]}</span>`;
 function frase(o,a){const n=NM[a];if(o.anun)return`<b>Sugestão: desligar o anúncio antes de janeiro.</b> Ele custou ${R0(o.ads)} para ${o.ped} pedidos em 19 dias.`;
- if(o.hoje-o.jan<1)return`<b>Já está na meta de janeiro.</b> Fica como está, não precisa subir.`;
- if(o.ped<20)return`<b>Janeiro: ${P(o.jan)}.</b> São poucos pedidos, então o corte pesa pouco no caixa.`;
- return`<b>Janeiro: ${P(o.jan)}.</b> Dá para perder até ${o.lim} de cada 100 pedidos do ${n} sem piorar o caixa.`}
+ if(o.hoje-o.jan<1)return`<b>Já está na meta de janeiro.</b> Sugerimos deixar como está.`;
+ if(o.ped<20)return`<b>Sugestão: ${P(o.jan)} em janeiro.</b> São poucos pedidos, então o corte pesa pouco no caixa.`;
+ return`<b>Sugestão: ${P(o.jan)} em janeiro.</b> Dá para perder até ${o.lim} de cada 100 pedidos do ${n} sem piorar o caixa.`}
 function barra(o){const x=v=>Math.min(100,100*v/Math.max(50,o.hoje)),alvo=o.hoje-o.jan>=1?o.jan:null,lim=v=>Math.max(12,Math.min(88,x(v)));
  return`<div class="esc" style="margin-bottom:12px" role="img" aria-label="Desconto hoje ${P(o.hoje)}${alvo!=null?', janeiro '+P(alvo):''}"><i style="width:${x(o.hoje)}%"></i>${alvo!=null?`<u style="left:${x(alvo)}%"></u><em class="a" style="left:${lim(alvo)}%">janeiro ${P(alvo)}</em>`:''}</div>`}
 function loja(){const v=V[p][m],A=Object.keys(v.apps),c=A.filter(a=>v.apps[a].hoje-v.apps[a].jan>=1);
  $('out').innerHTML=`<div class="lj"><div class="col">
- <div class="k hero n"><small>${m} ${p}, janeiro</small><strong>${c.length?c.map(a=>NM[a]+' a '+P(v.apps[a].jan)).join('<br>'):'Já está na meta'}</strong><span>${c.length?'É o máximo de desconto do mês em cada app.':'Mantém o desconto de hoje nos dois apps.'}</span></div>
+ <div class="k hero n"><small>${m} ${p}, sugestão de janeiro</small><strong>${c.length?c.map(a=>NM[a]+' a '+P(v.apps[a].jan)).join('<br>'):'Já está na meta'}</strong><span>${c.length?`Desconto máximo que sugerimos no mês. Quem decide é ${REDE?'o franqueado':'você'}.`:`Sugerimos manter o desconto de hoje. Quem decide é ${REDE?'o franqueado':'você'}.`}</span></div>
  <div class="k"><small>Quando sai a primeira cor</small><strong>Fevereiro</strong><span>Na primeira semana, com janeiro inteiro na conta.</span></div>
  </div><div class="col">
  <div class="card"><h3>Desconto de cada app</h3><p class="sub">De cada R$ 100 do cardápio, quanto a loja paga de promoção e anúncio.</p>
@@ -227,16 +227,16 @@ const CEL=o=>!o?'<span class="st mu">não vende</span>':o.hoje-o.jan<1?`${P(o.ho
 function rede(){}
 function regra(){const es=a=>`<div class="st2" role="img" aria-label="Degraus: ${DEG[a].map(x=>x[1]).join(', ')} por cento">${DEG[a].map(x=>`<div>${x[1]}%<i style="height:${x[1]*4}px"></i><small>${x[0]||"&nbsp;"}</small></div>`).join('')}</div>`;
  $('out').innerHTML=`<div class="tr">
- <div class="card">${pill('verde')}<strong>Desce um degrau</strong><p>O dinheiro que sobrou subiu, ficou igual ou caiu até 5%.</p></div>
- <div class="card">${pill('amarelo')}<strong>Segura mais um mês</strong><p>Caiu entre 5% e 15%. Descobre o motivo antes de cortar. No segundo amarelo seguido, vira vermelho.</p></div>
- <div class="card">${pill('vermelho')}<strong>Desfaz a última mudança</strong><p>Caiu mais de 15%. Se tinha cortado, volta para o desconto de antes. Se tinha aumentado o desconto, tira o aumento.</p></div></div>
- <section class="sec"><h2>Os degraus</h2><p>Janeiro começa em 22% no 99 e 15% no iFood. A partir de fevereiro, a cor decide se a loja desce. As datas são as mais rápidas possíveis.</p><div class="cs"><div class="card"><h3>99</h3>${es('99')}</div><div class="card"><h3>iFood</h3>${es('if')}</div></div></section>
+ <div class="card">${pill('verde')}<strong>Pode descer um degrau</strong><p>O dinheiro que sobrou subiu, ficou igual ou caiu até 5%.</p></div>
+ <div class="card">${pill('amarelo')}<strong>Melhor segurar mais um mês</strong><p>Caiu entre 5% e 15%. Vale descobrir o motivo antes de cortar. No segundo amarelo seguido, vira vermelho.</p></div>
+ <div class="card">${pill('vermelho')}<strong>Melhor desfazer a última mudança</strong><p>Caiu mais de 15%. Se a loja cortou, sugerimos voltar ao desconto de antes. Se aumentou, sugerimos tirar o aumento.</p></div></div>
+ <section class="sec"><h2>Os degraus</h2><p>A sugestão para janeiro é 22% no 99 e 15% no iFood. A partir de fevereiro, a cor mostra se vale descer. Quem decide e muda no portal é ${REDE?'o franqueado':'você'}.</p><div class="cs"><div class="card"><h3>99</h3>${es('99')}</div><div class="card"><h3>iFood</h3>${es('if')}</div></div></section>
  <section class="sec"><h2>Como decidir todo mês</h2><div class="card"><ol class="rg">
  <li><div><b>Olhe na primeira semana do mês, a partir de fevereiro</b><span>Compare as 4 últimas semanas fechadas com as 4 anteriores. Assim os dois lados têm o mesmo número de sextas e sábados.</span></div></li>
  <li><div><b>Some o 99 e o iFood da loja</b><span>Se o cliente troca de app, o dinheiro continua na loja. O que decide a cor é o total.</span></div></li>
  <li><div><b>Olhe o dinheiro, não só o percentual</b><span>Vender menos com mais sobra por pedido pode terminar o mês com menos dinheiro.</span></div></li>
- <li><div><b>Item quase de graça sai em qualquer cor</b><span>Se o pedido só com aquele item deixa menos de R$ 5 na loja, a promoção sai do ar.</span></div></li>
- <li><div><b>Loja com menos de 60 pedidos não muda sozinha</b><span>Com pouco pedido, dois clientes a mais já mudam a cor. Ela espera juntar mais semanas.</span></div></li></ol></div></section>`}
+ <li><div><b>Cuidado com item quase de graça</b><span>Se o pedido só com aquele item deixa menos de R$ 5 na loja, sugerimos tirar a promoção, em qualquer cor.</span></div></li>
+ <li><div><b>Loja com menos de 60 pedidos fica sem cor</b><span>Com pouco pedido, dois clientes a mais já mudam a cor. Vale esperar juntar mais semanas.</span></div></li></ol></div></section>`}
 function draw(){document.body.className=m==='Mesh'?'mesh':'';$('logo').innerHTML=`<img src="${LOGO[m]}" alt="${m}">`;$('b-usina').setAttribute('aria-pressed',m==='Usina');$('b-mesh').setAttribute('aria-pressed',m==='Mesh');
  $('s-loja').innerHTML=PS.map(x=>`<option ${x===p?'selected':''}>${x}</option>`).join('');
  $('tabs').innerHTML=TABS.map(([k,n])=>`<button role="tab" data-t="${k}" aria-selected="${k===tab}">${n}</button>`).join('');
