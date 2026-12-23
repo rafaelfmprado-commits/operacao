@@ -126,7 +126,7 @@ const SLUG='tijuca',LOGO='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAAEs
 const IC={resumo:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',cardapio:'<path d="M4 10a8 5 0 0 1 16 0zM3 14h18M5 17h14a2 2 0 0 1-2 3H7a2 2 0 0 1-2-3z"/>',operacao:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/>',dinheiro:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>',avaliacoes:'<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/>'};
 const tela=(n,b)=>'t/'+n+'.html?loja='+b+'-'+SLUG;
 const TABS=[
- {id:'resumo',t:'Resumo',s:'a semana e as metas'},
+ {id:'resumo',t:'Resumo',s:'a semana e as metas',u:b=>tela('antes-depois',b),sub:[['semana','Placar da semana'],['metas','Metas'],['antes','Antes e depois',b=>tela('antes-depois',b)]]},
  {id:'cardapio',t:'Cardápio',s:'99 e iFood · preço',u:b=>'https://rafaelfmprado-commits.github.io/cardapio-proposta/',loja:false},
  {id:'operacao',t:'Operação',s:'99 e iFood · indicadores e funil',u:b=>tela('operacao',b),sub:[['ind','Indicadores',b=>tela('operacao',b)],['funil','Funil da loja',b=>tela('funil',b)],['clientes','Clientes e concorrência',b=>tela('clientes',b)]]},
  {id:'dinheiro',t:'Dinheiro',s:'99 e iFood · simulador, DRE e promoções',u:b=>tela('financeiro',b),sub:[['fin','Financeiro',b=>tela('financeiro',b)],['dre','DRE',b=>tela('dre',b)],['alav','Plano de promoções',b=>tela('promocoes',b)],['sem','Semáforo',b=>tela('semaforo',b)]]},
@@ -251,9 +251,9 @@ function go(){
  document.getElementById('b-usina').setAttribute('aria-pressed',S.b==='usina');document.getElementById('b-mesh').setAttribute('aria-pressed',S.b==='mesh');
  document.getElementById('tabs').innerHTML=TABS.filter(x=>!x.extra).map(x=>`<button role="tab" data-t="${x.id}" aria-selected="${x.id===S.t}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[x.id]||''}</svg>${x.t}<span>${x.s}</span></button>`).join('');document.getElementById('b-como').setAttribute('aria-pressed',S.t==='portal');
  const x=TABS.find(x=>x.id===S.t);{const sg=document.querySelector('.top .seg');if(sg)sg.style.display=x.id==='resumo'&&S.sub==='metas'?'none':''}
- const pz=document.getElementById('placar'),sem=x.id==='resumo'&&S.sub!=='metas';pz.hidden=!sem;document.getElementById('per').textContent=sem?'Semana · '+PS.de+' a '+PS.ate:PER;
+ const pz=document.getElementById('placar'),sem=x.id==='resumo'&&S.sub!=='metas'&&S.sub!=='antes';pz.hidden=!sem;document.getElementById('per').textContent=sem?'Semana · '+PS.de+' a '+PS.ate:PER;
  const rz=document.getElementById('resumo');
- if(x.id==='resumo'){const sb=document.getElementById('subbar');sb.innerHTML=[['semana','Placar da semana'],['metas','Metas e próximos passos']].map(z=>`<button data-s="${z[0]}" aria-pressed="${(z[0]==='semana')===sem}">${z[1]}</button>`).join('');sb.hidden=false;sb.querySelectorAll('button').forEach(b=>b.onclick=()=>{S.sub=b.dataset.s;go()});document.getElementById('main').classList.add('hs');rz.hidden=sem;if(sem)placar();else resumo();Object.values(F).forEach(e=>e.hidden=true);document.getElementById('ld').hidden=true;history.replaceState(null,'','#aba='+S.t+'&marca='+S.b+(sem?'&sub=semana':'&sub=metas'));return}
+ if(x.id==='resumo'&&S.sub!=='antes'){const sb=document.getElementById('subbar');sb.innerHTML=[['semana','Placar da semana'],['metas','Metas'],['antes','Antes e depois']].map(z=>`<button data-s="${z[0]}" aria-pressed="${(z[0]==='semana')===sem}">${z[1]}</button>`).join('');sb.hidden=false;sb.querySelectorAll('button').forEach(b=>b.onclick=()=>{S.sub=b.dataset.s;go()});document.getElementById('main').classList.add('hs');rz.hidden=sem;if(sem)placar();else resumo();Object.values(F).forEach(e=>e.hidden=true);document.getElementById('ld').hidden=true;history.replaceState(null,'','#aba='+S.t+'&marca='+S.b+(sem?'&sub=semana':'&sub=metas'));return}
  rz.hidden=true;const sb=document.getElementById('subbar'),mn=document.getElementById('main');
  let key=x.id,src=x.u(S.b);
  if(x.sub){const it=x.sub.find(z=>z[0]===S.sub)||x.sub[0];key=x.id+'-'+it[0];src=it[2](S.b);
