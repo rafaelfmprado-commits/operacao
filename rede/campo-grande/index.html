@@ -22,6 +22,7 @@ async function chave(raw){return crypto.subtle.importKey('raw',raw,'AES-GCM',fal
 async function deriva(s){var k=await crypto.subtle.importKey('raw',new TextEncoder().encode(s.normalize('NFC')),'PBKDF2',false,['deriveBits']);return crypto.subtle.deriveBits({name:'PBKDF2',salt:b64(SAL),iterations:IT,hash:'SHA-256'},k,256)}
 async function abre(raw,u){return crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},await chave(raw),u.slice(12))}
 async function mostra(raw){
+ try{localStorage.setItem('uf_rede','1')}catch(e){}
  if(!ARQ){var z=await abre(raw,b64($('d').textContent.trim()));var t=await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text();document.open();document.write(t);document.close();return}
  var f=new URLSearchParams(location.search).get('f')||'';if(!/^(docs|projeto\/arquivos)\/[\w-]+\.(pdf|xlsx)$/.test(f))throw new Error('arquivo');
  var r=await fetch('/operacao/'+f+'.enc');if(!r.ok)throw new Error('arquivo');
