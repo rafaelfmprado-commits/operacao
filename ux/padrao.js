@@ -33,6 +33,9 @@
   if(!new URLSearchParams(location.search).get('loja')&&!document.getElementById('s-loja'))b.textContent='‹ Sala do projeto';
   var rf='';try{rf=document.referrer?new URL(document.referrer):''}catch(e){}
   if(rf&&rf.host===location.host&&/\/operacao\/projeto\//.test(rf.pathname)){b.textContent='‹ Sala do projeto';go=function(){return rf.pathname+rf.hash};b.href=go()}
+  var NP={'botafogo':'Botafogo','campo-grande':'Campo Grande','freguesia':'Freguesia','meier':'Méier','nilopolis':'Nilópolis','nova-iguacu':'Nova Iguaçu','recreio':'Recreio','rio-2':'Rio 2','tijuca':'Tijuca','vila-valqueire':'Vila Valqueire'};
+  var rot=function(){var m=/\/operacao\/(?:rede\/)?([a-z0-9-]+)\//.exec(go()||'');b.textContent=m&&NP[m[1]]?'‹ Página da praça: '+NP[m[1]]:'‹ Sala do projeto'};
+  rot();document.addEventListener('change',function(){setTimeout(rot,0)});document.addEventListener('click',function(){setTimeout(rot,0)});
   if(go())w.insertBefore(b,top); // página aberta sem praça definida não leva a lugar nenhum
  }
 })();
